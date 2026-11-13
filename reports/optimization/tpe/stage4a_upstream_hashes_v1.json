@@ -1,0 +1,111 @@
+{
+  "stage": "4A",
+  "purpose": "Upstream input-artefact hash inventory verified unchanged at Stage 4A closure.",
+  "generated_utc": "2026-11-12T16:12:48Z",
+  "artefacts": {
+    "canonical": {
+      "master_establishment.parquet": {
+        "path": "data/processed/master_establishment.parquet",
+        "sha256_16": "6730bb63a11807a0"
+      },
+      "SchemeMatch_Clustering_Matrix_v1.parquet": {
+        "path": "data/processed/final_outputs/SchemeMatch_Clustering_Matrix_v1.parquet",
+        "sha256_16": "069d9935a4e5ccc4"
+      },
+      "SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet": {
+        "path": "data/processed/cleaned/SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet",
+        "sha256_16": "f4ca86f64b938c46"
+      },
+      "SchemeMatch_Enterprise_Profiles_v1.parquet": {
+        "path": "data/processed/final_outputs/SchemeMatch_Enterprise_Profiles_v1.parquet",
+        "sha256_16": "4872aaa22d90d44c"
+      },
+      "SchemeMatch_FI_OptionB_Matrix_v1.parquet": {
+        "path": "data/processed/preprocessing/SchemeMatch_FI_OptionB_Matrix_v1.parquet",
+        "sha256_16": "2622ffb2d89893eb"
+      }
+    },
+    "stage1A": {
+      "general_clustering_split_manifest_v1.parquet": {
+        "path": "data/processed/general_clustering/general_clustering_split_manifest_v1.parquet",
+        "sha256_16": "f89eed2d35d17ea2"
+      }
+    },
+    "stage1B": {
+      "core3_discovery.parquet": {
+        "path": "data/processed/general_clustering/matrices/core3_discovery.parquet",
+        "sha256_16": "f56fd69046cd9e8f"
+      },
+      "core3_validation.parquet": {
+        "path": "data/processed/general_clustering/matrices/core3_validation.parquet",
+        "sha256_16": "46f7955aafb44509"
+      },
+      "core6_discovery.parquet": {
+        "path": "data/processed/general_clustering/matrices/core6_discovery.parquet",
+        "sha256_16": "3b6279775b796270"
+      },
+      "core6_validation.parquet": {
+        "path": "data/processed/general_clustering/matrices/core6_validation.parquet",
+        "sha256_16": "a4ee6bd49f40d8da"
+      },
+      "core3_scaler_params.json": {
+        "path": "data/processed/general_clustering/scalers/core3_scaler_params.json",
+        "sha256_16": "571c28a1fb55a398"
+      },
+      "core6_scaler_params.json": {
+        "path": "data/processed/general_clustering/scalers/core6_scaler_params.json",
+        "sha256_16": "113ebab2a2cbcfdd"
+      }
+    },
+    "stage2": {
+      "stage2_metrics_all_runs.csv": {
+        "path": "reports/general_clustering/baselines/stage2_metrics_all_runs.csv",
+        "sha256_16": "07562366b536d9d6"
+      },
+      "stage2_best_seed_per_k.json": {
+        "path": "reports/general_clustering/baselines/stage2_best_seed_per_k.json",
+        "sha256_16": "3f15d57b6221fe17"
+      },
+      "stage2_mbkm_baseline_v1.md": {
+        "path": "reports/general_clustering/baselines/stage2_minibatch_kmeans_baseline_v1.md",
+        "sha256_16": "12a4d6a992b5ac76"
+      },
+      "core3_discovery_labels.parquet": {
+        "path": "data/processed/general_clustering/baselines/stage2/core3_discovery_labels.parquet",
+        "sha256_16": "3189d569774f5bcc"
+      },
+      "core3_validation_labels.parquet": {
+        "path": "data/processed/general_clustering/baselines/stage2/core3_validation_labels.parquet",
+        "sha256_16": "8ee6d38b017b9035"
+      },
+      "core6_discovery_labels.parquet": {
+        "path": "data/processed/general_clustering/baselines/stage2/core6_discovery_labels.parquet",
+        "sha256_16": "7d44ad2da260ce62"
+      },
+      "core6_validation_labels.parquet": {
+        "path": "data/processed/general_clustering/baselines/stage2/core6_validation_labels.parquet",
+        "sha256_16": "fc9b29eaa38f332f"
+      }
+    },
+    "stage3": {
+      "stage3_matrix_shas.json": {
+        "path": "reports/optimization/stage3_matrix_shas.json",
+        "sha256_16": "1e6f193d9c6df80e"
+      },
+      "stage3_run_summary.csv": {
+        "path": "reports/optimization/stage3_run_summary.csv",
+        "sha256_16": "d7b03dc05c7bbf3a"
+      },
+      "stage3_pairwise_ari.csv": {
+        "path": "reports/optimization/stage3_pairwise_ari.csv",
+        "sha256_16": "e768ff3a30a0f919"
+      },
+      "stage3_baseline_comparison.csv": {
+        "path": "reports/optimization/stage3_baseline_comparison.csv",
+        "sha256_16": "0e5dc195ff2d91f4"
+      }
+    }
+  },
+  "any_missing": false,
+  "missing": []
+}

@@ -1,0 +1,10 @@
+table,raw_rows,raw_unique_keys,raw_unique_keys_in_L2,aggregate_rows,master_key_coverage_of_L2
+L5,4497572,694236,n/a (L2 inner-join done upstream),694236,97.416%
+L6,4321173,729054,n/a (L2 inner-join done upstream),712651,100.000%
+L7,215193,111442,n/a (L2 inner-join done upstream),111442,15.638%
+L8,2459852,712651,n/a (L2 inner-join done upstream),712651,100.000%
+L9,1678499,712651,n/a (L2 inner-join done upstream),712651,100.000%
+L10,683196,196650,n/a (L2 inner-join done upstream),196650,27.594%
+L11,4113262,699189,n/a (L2 inner-join done upstream),699189,98.111%
+L12,193922,74241,n/a (L2 inner-join done upstream),74241,10.418%
+L15,321855,321855,n/a (L2 inner-join done upstream),321855,45.163%

@@ -1,0 +1,4 @@
+variable,description,n_included,n_excluded,included_mean_unweighted,excluded_mean_unweighted,included_median_unweighted,excluded_median_unweighted,cohen_d_unweighted,included_mean_weighted,excluded_mean_weighted,included_median_weighted,excluded_median_weighted,cohen_d_weighted
+b2i217_months_operated,integer 1-12; 100% coverage,667520,45131,11.6317,11.8164,12.0,12.0,-0.135,11.6291,11.8203,12.0,12.0,-0.1389
+b2i218_hours_per_day,integer 0-24; 100% coverage,667520,45131,7.4623,2.7618,8.0,1.0,1.5716,7.3447,2.7159,8.0,1.0,1.6274
+b2i208_count_other_activities,integer 0-5; 95% coverage,657975,20073,0.3993,0.5186,0.0,0.0,-0.2173,0.3933,0.441,0.0,0.0,-0.0888

@@ -1,0 +1,4 @@
+pair_class,n_pairs,ari_full_mean,ari_full_min,ari_full_max,ari_non_noise_mean,noise_jaccard_mean,noise_jaccard_min,pct_rows_identical_mean,pct_rows_identical_min
+same_mcs_same_ms_diff_method,6,1.0,1.0,1.0,1.0,1.0,1.0,100.0,100.0
+diff_ms,36,0.952038,0.952038,0.952038,1.0,0.47619,0.47619,98.075,98.075
+diff_mcs_same_ms,24,1.0,1.0,1.0,1.0,1.0,1.0,100.0,100.0

@@ -1,0 +1,78 @@
+claim_id,claim_or_statistic,value,denominator,source_file,source_section,evidence_type,qualification
+E001,ASUSE 2025 L2 master row count,712651,L2 establishments,data/processed/master_establishment.parquet,parquet row count,direct,SHA-pinned: 6730bb63a11807a0...
+E002,NIC-K (Financial Intermediation) population,25897,712651 L2,data/processed/experiments/fi_option_c_hdbscan/matrix_manifest.json,giant_component_size derivation,direct,"FI = all establishments with b2i202a NIC division 64 or 66 → section K"
+E003,SHG count in FI population,23137,25897 FI,data/processed/preprocessing/SchemeMatch_FI_OptionB_Metadata_v1.parquet,is_shg=True count,direct,SHG = ownership_form == 'SHG'
+E004,NIC-K-only count in FI population,2760,25897 FI,data/processed/preprocessing/SchemeMatch_FI_OptionB_Metadata_v1.parquet,is_shg=False count,direct,"All SHGs are in NIC-K; NIC-K-only = NIC-K AND non-SHG"
+E005,SHG prevalence in FI population (unweighted),0.8934,25897 FI,derived from E003/E002,derived,derived,"23137 / 25897 = 0.8934"
+E006,FI Option B complete-case cohort size,25849,25897 FI,data/processed/preprocessing/fi_option_b_generation_config_v1.json,cohort.complete_case_rows,direct,Receipts + tenure + banking all non-null
+E007,FI Option B tenure-missing excluded,48,25897 FI,data/processed/preprocessing/fi_option_b_generation_config_v1.json,cohort.excluded_rows,direct,Preserved in Keys CSV with cohort_inclusion_flag=False
+E008,SHG complete-case in FI Option B,23094,25849 matrix,data/processed/preprocessing/fi_option_b_generation_config_v1.json,cohort.shg_complete_case,direct,
+E009,NIC-K-only complete-case in FI Option B,2755,25849 matrix,data/processed/preprocessing/fi_option_b_generation_config_v1.json,cohort.nic_k_only_complete_case,direct,
+E010,FI Option B matrix columns,5,matrix,data/processed/preprocessing/fi_option_b_generation_config_v1.json,feature_matrix.columns,direct,"5 encoded columns from 3 conceptual features"
+E011,FI Option B matrix SHA256 (first 16),2622ffb2d89893eb,matrix,data/processed/preprocessing/fi_option_b_generation_config_v1.json,feature_matrix.sha256,direct,
+E012,FI Option B receipts scaler center,7.888710,25849 fit cohort,data/processed/preprocessing/fi_option_b_scaler_params_v1.json,receipts.center,direct,log1p pre-transform
+E013,FI Option B receipts scaler scale (IQR),1.617054,25849 fit cohort,data/processed/preprocessing/fi_option_b_scaler_params_v1.json,receipts.scale,direct,
+E014,FI Option B tenure scaler center,2.645751,25849 fit cohort,data/processed/preprocessing/fi_option_b_scaler_params_v1.json,tenure.center,direct,sqrt pre-transform
+E015,FI Option B tenure scaler scale (IQR),1.464102,25849 fit cohort,data/processed/preprocessing/fi_option_b_scaler_params_v1.json,tenure.scale,direct,
+E016,FI Option B MBKM total runs,30,experiment,data/processed/experiments/fi_option_b/metrics_all_runs.csv,row count,direct,6 k × 5 seeds
+E017,FI Option B k=3 seed 20261109 cluster 0 size,7652,25849 matrix,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=0 n_rows,direct,Mature SHG profile
+E018,FI Option B k=3 seed 20261109 cluster 1 size,14984,25849 matrix,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=1 n_rows,direct,Nascent SHG profile
+E019,FI Option B k=3 seed 20261109 cluster 2 size,3213,25849 matrix,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 n_rows,direct,NIC-K-only asset-based profile
+E020,FI Option B k=3 cluster 0 pct SHG (unweighted),97.63,7652 cluster-0 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=0 pct_shg_unweighted,direct,
+E021,FI Option B k=3 cluster 1 pct SHG,99.53,14984 cluster-1 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=1 pct_shg_unweighted,direct,
+E022,FI Option B k=3 cluster 2 pct SHG,22.10,3213 cluster-2 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 pct_shg_unweighted,direct,
+E023,FI Option B k=3 cluster 0 median receipts (Rs),4650.0,7652 cluster-0 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=0 receipts_median_rs,direct,
+E024,FI Option B k=3 cluster 1 median receipts (Rs),1472.5,14984 cluster-1 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=1 receipts_median_rs,direct,
+E025,FI Option B k=3 cluster 2 median receipts (Rs),20000.0,3213 cluster-2 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 receipts_median_rs,direct,
+E026,FI Option B k=3 cluster 0 median tenure (yr),15.0,7652 cluster-0 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=0 tenure_median_years,direct,
+E027,FI Option B k=3 cluster 1 median tenure (yr),6.0,14984 cluster-1 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=1 tenure_median_years,direct,
+E028,FI Option B k=3 cluster 2 median tenure (yr),7.0,3213 cluster-2 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 tenure_median_years,direct,
+E029,FI Option B k=3 cluster 2 banking code 1 share,75.82,3213 cluster-2 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 banking_pct_code_1,direct,Institutional account
+E030,FI Option B k=3 cluster 2 fixed-assets median (Rs),118750.0,3213 cluster-2 rows,data/processed/experiments/fi_option_b/cluster_profiles/k3_s20261109.csv,cluster_id=2 fixed_assets_median_rs,direct,Descriptive only — not used in clustering distance
+E031,FI Option B k=3 mean pairwise ARI across 5 seeds,0.5645,10 seed pairs,data/processed/experiments/fi_option_b/stability_per_k.csv,k=3 ari_mean,direct,Moderate stability — same clusters different IDs
+E032,FI Option B k=3 mean pairwise NMI across 5 seeds,0.6310,10 seed pairs,data/processed/experiments/fi_option_b/stability_per_k.csv,k=3 nmi_mean,direct,
+E033,FI Option B k=3 silhouette mean,0.3222,5 seeds,data/processed/experiments/fi_option_b/metrics_all_runs.csv,k=3 mean,direct,Sampled on 2500 rows seed 20261109
+E034,FI Option B k=3 silhouette std across seeds,0.0082,5 seeds,data/processed/experiments/fi_option_b/metrics_all_runs.csv,k=3 std,direct,Lowest std among evaluated k
+E035,FI Option B k=2 silhouette mean,0.3349,5 seeds,data/processed/experiments/fi_option_b/metrics_all_runs.csv,k=2 mean,direct,Highest silhouette but worst stability
+E036,FI Option B k=2 silhouette std,0.0299,5 seeds,data/processed/experiments/fi_option_b/metrics_all_runs.csv,k=2 std,direct,
+E037,FI Option B k=2 worst-case ARI,0.1001,10 seed pairs,data/processed/experiments/fi_option_b/stability_per_k.csv,k=2 ari_min,direct,k=2 unstable
+E038,FI Option C W2 total weight (after zero-variance exclusion),5.732051,9 active features,reports/experiments/fi_option_c_audit/A_w2_summary.json,total_weight_after_exclusion,direct,"√3 + 1 + 1 + 2 ≈ 5.7321"
+E039,FI Option C W2 excluded feature (zero-variance),b2i220 (exporter),10 proposed,reports/experiments/fi_option_c_audit/A_w2_summary.json,features_excluded_zero_variance,direct,0% exporters in FI population
+E040,FI Option C sample seed,20261109,20000 sample,data/processed/experiments/fi_option_c/run_config.json,random_seed,direct,20k stratified sample
+E041,FI Option C 20k sample composition SHG,17868,20000 sample,data/processed/experiments/fi_option_c/sample_membership.csv,is_shg=True count,direct,Stratified ~86.9%
+E042,FI Option C 20k sample composition NIC-K-only,2132,20000 sample,data/processed/experiments/fi_option_c/sample_membership.csv,is_shg=False count,direct,
+E043,FI Option C 20k connected-component size (policy 0.50),19418,20000 sample,reports/experiments/fi_option_c_audit/D_connectivity_summary.json,"0.50 largest_component_size",direct,97.09% of sample
+E044,FI Option C isolated rows (policy 0.50),582,20000 sample,reports/experiments/fi_option_c_audit/D_connectivity_summary.json,"0.50 n_isolated_vertices",direct,Receive INSUFFICIENT_FINITE_NEIGHBOURS status
+E045,FI Option C 19418 Gower matrix SHA256 (first 16),f586ca5d6fdfb7e3,matrix,data/processed/experiments/fi_option_c_hdbscan/matrix_manifest.json,matrix_sha256,direct,float32 on D: mmap
+E046,FI Option C 19418 Gower matrix shape,[19418 19418],matrix,data/processed/experiments/fi_option_c_hdbscan/matrix_manifest.json,shape,direct,
+E047,FI Option C 19418 pct infinite pairs,8.06,19418² cells,data/processed/experiments/fi_option_c_hdbscan/matrix_manifest.json,pct_infinite_sample,direct,
+E048,FI Option C HDBSCAN 8k sample seed,20261111,8000 sample,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,sample_seed,direct,
+E049,FI Option C HDBSCAN 8k SHG count,7124,8000 sample,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,sample_shg,direct,
+E050,FI Option C HDBSCAN 8k NIC-K-only count,876,8000 sample,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,sample_nic_k_only,direct,
+E051,FI Option C HDBSCAN preregistered configurations,12,experiment,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,row count,direct,3 mcs × 2 ms × 2 methods
+E052,FI Option C HDBSCAN n_clusters (all 12 configs),2,12 configs,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,n_clusters,direct,Convergent — insensitive to mcs and method
+E053,FI Option C HDBSCAN noise at min_samples=10,140,8000 sample,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,noise_count where min_samples=10,direct,1.75%
+E054,FI Option C HDBSCAN noise at min_samples=30,294,8000 sample,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,noise_count where min_samples=30,direct,3.67%
+E055,FI Option C HDBSCAN cluster 0 size (ms=10),6885,8000 sample,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,max_cluster_size_observed ms=10,direct,SHG-core
+E056,FI Option C HDBSCAN cluster 1 size (ms=10),975,8000 sample,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_metrics.csv,min_cluster_size_observed ms=10,direct,NIC-K-only asset-based
+E057,"FI Option C HDBSCAN confusion mcs100_ms10_eom exclude_noise TP",6771,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise TP",direct,SHG majority in cluster 0
+E058,"FI Option C HDBSCAN confusion mcs100_ms10_eom exclude_noise FP",114,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise FP",direct,
+E059,"FI Option C HDBSCAN confusion mcs100_ms10_eom exclude_noise TN",649,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise TN",direct,NKO majority in cluster 1
+E060,"FI Option C HDBSCAN confusion mcs100_ms10_eom exclude_noise FN",326,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise FN",direct,
+E061,"FI Option C HDBSCAN balanced accuracy (exclude_noise)",0.9023,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise balanced_accuracy",direct,Baseline = 0.500
+E062,"FI Option C HDBSCAN balanced accuracy (noise_as_own_cluster)",0.9102,8000 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"noise_as_own_cluster balanced_accuracy",direct,
+E063,"FI Option C HDBSCAN raw accuracy (exclude_noise)",0.9440,7860 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"exclude_noise raw_accuracy",direct,Baseline on this population = 0.9029
+E064,"FI Option C HDBSCAN Cramér's V (noise as own cluster)",0.7417,8000 evaluated,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_final.csv,"noise_as_own_cluster cramers_v",direct,Strong association
+E065,"FI Option C HDBSCAN SHG noise rate (ms=10)",0.38,7124 SHG,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_subcohort.csv,"mcs100_ms10_eom SHG noise_pct",direct,27/7124
+E066,"FI Option C HDBSCAN NIC-K-only noise rate (ms=10)",12.90,876 NKO,data/processed/experiments/fi_option_c_hdbscan/hdbscan_8000_subcohort.csv,"mcs100_ms10_eom NIC_K_only noise_pct",direct,113/876
+E067,"Option B vs HDBSCAN ARI (shared 7996 exclude_noise)",0.2396,7856 shared (non-noise),reports/experiments/fi_option_c_hdbscan_audit/D_optb_comparison.csv,"exclude_noise mcs100_ms10_eom",direct,"Low because k=2 vs k=3 mismatch, not a disagreement on common clusters"
+E068,"Option B vs HDBSCAN ARI (shared 7996 noise included)",0.2488,7996 shared,reports/experiments/fi_option_c_hdbscan_audit/D_optb_comparison.csv,"all_shared_noise_as_own_cluster mcs100_ms10_eom",direct,
+E069,Option C 12-config pairwise stability within min_samples,1.0000,30 pairs (24+6),reports/experiments/fi_option_c_hdbscan_audit/B_pairwise_stability_by_class.csv,"diff_mcs_same_ms + same_mcs_same_ms_diff_method ari_full_mean",direct,"mcs and method have zero effect"
+E070,Option C 12-config pairwise stability across min_samples,0.9520,36 pairs,reports/experiments/fi_option_c_hdbscan_audit/B_pairwise_stability_by_class.csv,"diff_ms ari_full_mean",direct,
+E071,hdbscan package version (isolated venv),0.8.44,—,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,python_runtime.hdbscan_version,direct,
+E072,scikit-learn package version (isolated venv),1.9.1,—,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,python_runtime.scikit_learn_version,direct,
+E073,Python version (both venvs),3.11.9,—,data/processed/experiments/fi_option_c_hdbscan/run_config_8000.json,python_runtime.python_version,direct,
+E074,Canonical master SHA256 (first 16),6730bb63a11807a0,master parquet,reports/experiments/fi_option_c_hdbscan_audit/reconciliation_summary.json,source verification,direct,Unchanged throughout project
+E075,FI Option B MBKM implementation,numpy-only project-specific variant,—,src/schememmatch/clustering.py,module source,direct,"Not scikit-learn-equivalent — 5 documented differences in fi_option_b_implementation_and_notebook_audit.md"
+E076,Full-regression tests passing,502,502 tests,pytest tests/ output,regression history,direct,Confirmed 2026-11-10
+E077,FI Option C 19418 Gower matrix build time,97.7 sec,build pass,data/processed/experiments/fi_option_c_hdbscan/matrix_manifest.json,build_time_seconds,direct,Blockwise float32 computation on D:

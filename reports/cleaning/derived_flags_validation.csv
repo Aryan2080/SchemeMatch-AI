@@ -1,0 +1,7 @@
+flag,True,False,NA,notes
+has_registration_type_response,296882,415769,0,per the Phase 1 §D check
+receipts_below_operating_expenses,37538,656698,18415,nullable boolean — NA where source value NaN or inapplicable
+reported_zero_receipts,36796,675855,0,nullable boolean — NA where source value NaN or inapplicable
+has_negative_market_gva,280,707897,4474,nullable boolean — NA where source value NaN or inapplicable
+b2i215_year_validity,VALID=710483,INVALID=33,MISSING=2135,3-category status (not boolean)
+extreme_receipts_review_required,1,712650,0,"surgical flag for 1 establishment (fsu=89577, segno=9, sss=08, estno=001)"

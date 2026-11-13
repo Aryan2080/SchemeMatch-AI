@@ -1,0 +1,22 @@
+{
+  "env": {
+    "python_version": "3.11.9",
+    "python_executable": "D:\\Unsupervised\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "17.0.0",
+    "venv_detected": true
+  },
+  "relevant_installed_packages": {
+    "ipykernel": "6.29.5",
+    "jupyter": "1.1.1",
+    "matplotlib": "3.9.2",
+    "nbconvert": "7.16.4",
+    "nbformat": "5.11.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "17.0.0",
+    "scipy": "1.17.1"
+  }
+}

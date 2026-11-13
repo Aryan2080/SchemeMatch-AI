@@ -1,0 +1,28 @@
+{
+  "user_quoted_confusion_from_report_text": {
+    "TP": 6768,
+    "FP": 117,
+    "TN": 649,
+    "FN": 326,
+    "implied_shg_support": 7094,
+    "implied_nko_support": 766
+  },
+  "actual_values_from_saved_A_subgroup_metrics_csv": {
+    "TP": 6771,
+    "FP": 114,
+    "TN": 649,
+    "FN": 326,
+    "shg_support": 7097,
+    "nko_support": 763
+  },
+  "subcohort_noise_counts_from_hdbscan_8000_subcohort_csv": {
+    "noise_shg": 27,
+    "noise_nko": 113,
+    "non_noise_shg": 7097,
+    "non_noise_nko": 763
+  },
+  "root_cause": "The saved A_subgroup_metrics.csv has the CORRECT confusion matrix (TP=6771, FP=114, TN=649, FN=326), which is consistent with the hdbscan_8000_subcohort.csv noise counts (SHG non-noise = 7097, NKO non-noise = 763). The values quoted in the user's review (TP=6768, FP=117) came from the Addendum.A table text in fi_option_c_clustering_results.md, where the three cells were HAND-TYPED INCORRECTLY. This is a reporting transcription error, NOT a data discrepancy. No label, no metric, and no saved CSV is affected.",
+  "fix": "Correct the Addendum.A table in the clustering results report.",
+  "no_data_discrepancy": true,
+  "three_row_difference_explained": "The user calculated: 7094 (confusion) vs 7097 (subcohort) = 3-row SHG mismatch. This arises only because the report hand-typed the confusion-matrix cells as TP=6768/FP=117 instead of the actual TP=6771/FP=114. The 3-row 'difference' = (6771 - 6768) = 3 for TP, and (117 - 114) = 3 for FP. Both offsets are typos, not data."
+}

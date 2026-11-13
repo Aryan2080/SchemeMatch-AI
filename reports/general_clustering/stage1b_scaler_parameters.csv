@@ -1,0 +1,10 @@
+track,feature,pre_transform,center_median,scale_iqr,q25,q75,iqr_raw,fit_n_discovery,fit_cohort
+CORE_3,receipts_component_sum_rs,log1p,10.268165,2.517582,8.987322,11.504903,2.517582,475971,CORE_3 Discovery
+CORE_3,employment_total_headcount,log1p,0.693147,0.405465,0.693147,1.098612,0.405465,475971,CORE_3 Discovery
+CORE_3,tenure_under_current_owner_at_location,sqrt_nonneg,2.645751,1.605551,2.0,3.605551,1.605551,475971,CORE_3 Discovery
+CORE_6,receipts_component_sum_rs,log1p,10.308986,2.462879,9.082621,11.545499,2.462879,463255,CORE_6 Discovery
+CORE_6,employment_total_headcount,log1p,0.693147,0.405465,0.693147,1.098612,0.405465,463255,CORE_6 Discovery
+CORE_6,tenure_under_current_owner_at_location,sqrt_nonneg,2.645751,1.605551,2.0,3.605551,1.605551,463255,CORE_6 Discovery
+CORE_6,opex_total_rs,log1p,7.661998,2.022521,6.608001,8.630522,2.022521,463255,CORE_6 Discovery
+CORE_6,gross_value_added_market_rs,signed_log1p,9.451009,1.360339,8.730852,10.09119,1.360339,463255,CORE_6 Discovery
+CORE_6,fixed_assets_owned_market_value_rs,log1p,11.794345,1.779099,10.942014,12.721112,1.779099,463255,CORE_6 Discovery

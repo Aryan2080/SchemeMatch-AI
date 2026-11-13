@@ -1,0 +1,6 @@
+stratum,sub_seed,n_total,n_discovery,n_validation,n_holdout,pct_discovery,pct_validation,pct_holdout
+GENERAL_CORE3__is_shg=False,20263336,679959,475971,101994,101994,70.0,15.0,15.0
+TOTAL_ELIGIBLE,,679959,475971,101994,101994,70.0,15.0,15.0
+N/A_OUT_OF_CLUSTER_SCOPE,,2329,0,0,0,0.0,0.0,0.0
+N/A_SPECIALIST_FI,,25897,0,0,0,0.0,0.0,0.0
+N/A_SPECIALIST_NON_MARKET,,4466,0,0,0,0.0,0.0,0.0

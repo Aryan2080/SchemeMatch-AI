@@ -1,0 +1,11 @@
+feature,family,kind,active_or_excluded,family_size_before_exclusion,family_size_after_exclusion,weight_if_included_before,weight_after_exclusion,exclusion_reason
+receipts_component_sum_rs,scale,continuous,ACTIVE,3,3,0.57735,0.57735,
+tenure_under_current_owner_at_location,maturity,continuous,ACTIVE,1,1,1.0,1.0,
+b2i211,structural,nominal,ACTIVE,2,1,0.707107,1.0,
+b2i220,structural,nominal,EXCLUDED,2,1,0.707107,0.0,zero variance on fit cohort (≤ 1 unique category)
+opex_total_rs,scale,continuous,ACTIVE,3,3,0.57735,0.57735,
+fixed_assets_owned_market_value_rs,scale,continuous,ACTIVE,3,3,0.57735,0.57735,
+outstanding_loan_total_rs,credit,continuous,ACTIVE,4,4,0.5,0.5,
+outstanding_loan_interest_total_rs,credit,continuous,ACTIVE,4,4,0.5,0.5,
+loans_source_count,credit,continuous,ACTIVE,4,4,0.5,0.5,
+loans_collateral_free_or_subsidized_any,credit,nominal,ACTIVE,4,4,0.5,0.5,

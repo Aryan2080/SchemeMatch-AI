@@ -1,0 +1,23 @@
+{
+  "policy_A": "Policy A (standard Gower, approved 2026-11-09): primary range = IQR \u00d7 1.5; when IQR = 0 and span > 0, fall back to (max \u2212 min). Genuinely zero-range features (max == min) are caught by the n_unique \u2264 1 zero-variance test and excluded from the distance.",
+  "policy_B": "Policy B (historical, Option C v1 2026-11-09): primary range = IQR \u00d7 1.5; when IQR = 0 and span > 0, fall back to (max \u2212 min) \u00d7 0.5. Preserved for reproducibility of the original Option C PAM outputs; deprecated for new work.",
+  "loans_source_count_range_A": 2.0,
+  "loans_source_count_range_B": 1.0,
+  "spearman_correlation_ALL": 0.9993492878971508,
+  "pct_pair_distances_identical": 98.4053,
+  "max_abs_distance_difference_overall": 0.06988418102264404,
+  "mean_abs_distance_difference_overall": 0.0007919333293102682,
+  "pct_rank_unchanged": 0.3812622719287166,
+  "rank_difference_mean": 17096.630441846846,
+  "rank_difference_max": 1032848.0,
+  "lsc_contribution_A_mean": 0.00879317762432487,
+  "lsc_contribution_B_mean": 0.01758635524864974,
+  "validation": {
+    "both_policies_symmetric": true,
+    "both_diagonal_zero": true,
+    "both_non_negative_finite": true,
+    "both_finite_range_subset_of_0_1": true,
+    "eligibility_unchanged_pct_inf_A_equals_B": true,
+    "pct_pairs_infinite": 12.886
+  }
+}

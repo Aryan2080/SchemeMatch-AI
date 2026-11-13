@@ -1,0 +1,11 @@
+strategy,scenario,feature_count,eligible_rows,excluded_rows,pct_eligible
+A,"CORE_6 continuous (opex, receipts, GVA, employment, fixed_owned, tenure_sqrt)",6,667520,45131,93.667
+A,"CORE_6 + 3 operational (months, hours, count_other)",9,657975,54676,92.328
+A,CORE_6 + conditional pair (hired MV + net additions),8,44515,668136,6.246
+A,ALL continuous (11 cols),11,43809,668842,6.147
+A,CORE_6 + 50 core categoricals (ownership + 9 nominals + NIC section),56,667520,45131,93.667
+C,HWE / compensation cohort,~4 comp cols + CORE_6,196650,516001,27.594
+C,Detailed ICT cohort (any of 22 indicators present),22 ICT + CORE_6,321855,390796,45.163
+C,Loans cohort,~4 loan + CORE_6,74238,638413,10.417
+C,Non-market cohort,~4 NVA + CORE_6,4474,708177,0.628
+B,Mixed-data NaN-aware distance (HDBSCAN with Gower / custom metric),87,712651,0,100.0

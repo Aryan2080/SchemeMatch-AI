@@ -1,0 +1,10 @@
+cohort,n_rows,pct_of_L2
+included (complete-case on CORE_6),667520,93.6672
+excluded (missing ≥1 CORE_6 column),45131,6.3328
+L2 total,712651,100.0
+  (diagnostic) opex_total_rs null count,18415,2.584
+  (diagnostic) receipts_component_sum_rs null count,0,0.0
+  (diagnostic) gross_value_added_market_rs null count,4474,0.6278
+  (diagnostic) employment_total_headcount null count,20784,2.9164
+  (diagnostic) fixed_assets_owned_market_value_rs null count,14463,2.0295
+  (diagnostic) tenure_under_current_owner_at_location null count,2168,0.3042

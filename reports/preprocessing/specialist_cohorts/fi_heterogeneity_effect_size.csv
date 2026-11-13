@@ -1,0 +1,8 @@
+feature,cohen_d_weighted,verdict,shg_median,nickonly_median
+receipts_component_sum_rs,-0.079,negligible,2268.0,21000.0
+tenure_under_current_owner_at_location,-0.181,minor,8.0,8.0
+outstanding_loan_total_rs,-0.3398,MATERIAL,200000.0,575000.0
+outstanding_loan_interest_total_rs,-0.2827,MATERIAL,1750.0,6100.0
+loans_source_count,-0.2584,MATERIAL,1.0,1.0
+opex_total_rs,-0.1155,minor,120.0,3620.0
+fixed_assets_owned_market_value_rs,-0.56,MATERIAL,1700.0,123700.0

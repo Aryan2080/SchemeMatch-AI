@@ -1,0 +1,6 @@
+population_scope,assignment_rule,n_rows,pct_of_L2,weighted_sum_mlt
+FINANCIAL_INTERMEDIATION_SPECIALIST,nic_section == K,25897,3.6339,327377058.0
+NON_MARKET_SPECIALIST,is_non_market AND NOT FI,4466,0.6267,39475590.0
+GENERAL_CORE3,CORE_3 complete-case AND NOT FI AND NOT non-market,679959,95.4126,8000193485.0
+OUT_OF_CLUSTER_SCOPE,"Residual: not FI, not non-market, not CORE_3 complete-case",2329,0.3268,26830535.0
+TOTAL (partition check),sum of 4 scopes,712651,100.0,8393876668.0

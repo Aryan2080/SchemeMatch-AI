@@ -1,0 +1,11 @@
+category,features,rule,disposition
+Composite identifier,"fsu, segno, sss, estno","Rule 3-4: string dtype, never in clustering distance",EXCLUDED from CORE_3/CORE_6 features; retained in metadata only
+Survey multiplier,mlt,"Rule 9/11: mlt is a weight, not a feature",EXCLUDED; retained for post-clustering descriptive profiling only
+Sensitive attributes,"b2i204 (gender), b2i207 (social group)",Rules 13-14: never in clustering features; fairness audits post-hoc,EXCLUDED from CORE_3/CORE_6; retained in master for fairness auditing
+Held-out contextual,"b2i205, b2i206",Project exclusion list for initial clustering,EXCLUDED from CORE_3/CORE_6
+Cleaning diagnostic flags,"has_registration_type_response, b2i215_year_validity, receipts_below_operating_expenses, reported_zero_receipts, has_negative_market_gva, extreme_receipts_review_required",Diagnostic metadata; not representative business variables,EXCLUDED from clustering features; retained in Cleaned Profiles v1 for audit
+Administrative identifiers,"sch, sec, nssreg, dist, strm, sstrm, subrnd, sro",Rule 4 string admin codes; never in clustering distance,EXCLUDED
+Record-presence indicators,"l5_record_present, l6_record_present, l8_record_present, l9_record_present, l10_record_present, l11_record_present, l15_record_present",Diagnostic flags; redundant to the underlying NaN pattern,EXCLUDED from clustering distance
+Duplicate / redundant activity representations,"NIC code b2i202a, NIC description b2i202b, nic_division (derived)",Avoid double-counting industry in CORE_3/CORE_6; nic_section one-hot is a derived view only,NOT in CORE_3/CORE_6 (CORE representations are numerical only)
+Unapproved specialist-only variables,"outstanding_loan_total_rs, outstanding_loan_interest_total_rs, loans_source_count, loans_collateral_free_or_subsidized_any, compensation_total_rs, l15 ICT indicators","Approved for specialist cohorts (FI, HWE, ICT, Loans) only; NOT in general CORE_3/CORE_6",EXCLUDED from CORE_3/CORE_6; used in specialist matrices
+Categorical values incorrectly used as numerical,"ownership_form (numeric codes), b2i211 (banking), b2i220 (exporter), is_shg, nic_division integer, b2i209",Rule 12: no label-encoding of nominal categoricals; one-hot only when used,NOT in numerical CORE_3/CORE_6; available for mixed-data representation as proper nominal categoricals

@@ -1,0 +1,17 @@
+{
+  "BUILD_phase_description": "First medoid: argmin over points of (sum of finite row distances / count of finite neighbours). Subsequent medoids: greedy; each iteration picks the candidate minimizing score_val = n_unreach * 1e12 + sum_of_finite_min_distances. The 1e12 penalty forces BUILD to prioritize reducing the unreachable count.",
+  "SWAP_phase_description": "For each medoid slot (mi) and each non-medoid candidate (h), try replacing medoid[mi] with h; accept the single best swap per round that (a) does NOT increase n_unreach, and (b) reduces total cost by more than 1e-12. Terminate when no improving swap exists in a full round.",
+  "inf_treatment": "np.inf is preserved as a distance value throughout. _assign() labels any point whose closest-medoid distance is non-finite as -1. Cost is the sum of finite closest-medoid distances only \u2014 unreachable points contribute nothing to the cost.",
+  "empty_cluster_handling": "No explicit empty-cluster handling. A medoid with no other points assigned produces a singleton cluster (size 1 = just the medoid itself). These are preserved as-is.",
+  "convergence": "SWAP terminates when no swap in a full round improves cost. max_swap_rounds (default 100) is a hard upper bound.",
+  "deterministic_tie_breaking": "Numpy argmin ties: first-occurrence wins. Seed determines batch of candidates examined; ties within the inner for-loop break by first-encountered.",
+  "singleton_origin_diagnosis": "The singleton clusters at k=3 and k=4 arise because the finite-distance graph has many small components (isolated points or 2-3-point islands). BUILD's n_unreach penalty forces it to pick a medoid that reaches at least one previously-unreachable point. If an isolated point x has finite distance only to itself (D[x, x] = 0), then picking x as a medoid reduces n_unreach by exactly 1 \u2014 creating a singleton cluster {x}. This is NOT a PAM bug; it is a faithful consequence of the overlap-policy-induced infinite distances combined with the isolated-vertex graph structure.",
+  "silhouette_near_identical_across_k": "Each extra medoid at k=3 and k=4 only covers 1-2 previously-unreachable points (singleton or near-singleton clusters). The dominant 3398+495 partition is unchanged across k=2, 3, 4. The silhouette computation samples points; since only ~1-2 rows change label, the mean silhouette barely moves.",
+  "metric_treatment": {
+    "clustered_observations": "label >= 0 AND not a size-1 cluster",
+    "noise_label_minus_1": "label == -1 (excluded from cost, Cramer V, and silhouette)",
+    "singleton_clusters": "label >= 0 AND cluster size == 1 (included in n_clusters_nonempty but silhouette contribution is 0)",
+    "subcohort_breakdowns": "computed on valid (label >= 0) rows only"
+  },
+  "reliability_assessment_for_future_sensitivity_work": "RELIABLE FOR DIAGNOSTIC USE. The implementation faithfully honors the 'do not replace inf with large finite' constraint and produces honest outputs with transparent singleton/unreachable behaviour. For a future HDBSCAN comparison, singletons and unreachable labels should be mapped to HDBSCAN noise (-1) to allow fair cross-algorithm comparison."
+}

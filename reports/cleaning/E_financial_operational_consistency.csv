@@ -1,0 +1,9 @@
+invariant,n_checked,n_exact,max_abs_diff
+769 = 766 - 765,708177,708177,0.0
+GVA negatives (losses),708177,280,nan
+779 = 774 - 773,4474,4474,0.0
+receipts >= opex (going-concern heuristic),694236,656698,nan
+receipts < opex (potential loss-makers),694236,37538,nan
+receipts == 0,712651,36796,nan
+opex == 0,694236,0,nan
+employment_headcount == 0,691867,0,nan

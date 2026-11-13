@@ -1,0 +1,8 @@
+category,n_rows,pct_unweighted,pct_weighted,expected_from_docs,matches_expected
+CORE_3 included (complete-case),689744,96.7857,96.5377,689744,True
+CORE_3 excluded (any CORE_3 feature NaN),22907,3.2143,3.4623,22907,True
+CORE_6 included (complete-case),667520,93.6672,92.7522,667520,True
+CORE_6 excluded,45131,6.3328,7.2478,45131,True
+CORE_3-only (in CORE_3 but not CORE_6),22224,3.1185,,22224,True
+Nesting: rows in CORE_6 but not CORE_3,0,0.0,,0,True
+L2 total,712651,100.0,100.0,712651,True

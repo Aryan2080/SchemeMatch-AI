@@ -1,0 +1,11 @@
+{
+  "random_seed": 20261109,
+  "fit_cohort": "FI complete-case on the 4 Option B features",
+  "fit_cohort_size": 25849,
+  "receipts_transform": "log1p then RobustScaler",
+  "tenure_transform": "sqrt then RobustScaler",
+  "receipts_center": 7.888709524182015,
+  "receipts_scale": 1.6170543591545572,
+  "tenure_center": 2.6457513110645907,
+  "tenure_scale": 1.4641016151377544
+}

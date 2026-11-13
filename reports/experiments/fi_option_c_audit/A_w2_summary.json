@@ -1,0 +1,26 @@
+{
+  "features_total": 10,
+  "features_excluded_zero_variance": [
+    "b2i220"
+  ],
+  "features_active": 9,
+  "family_sizes_before_exclusion": {
+    "scale": 3,
+    "maturity": 1,
+    "structural": 2,
+    "credit": 4
+  },
+  "family_sizes_after_exclusion": {
+    "scale": 3,
+    "maturity": 1,
+    "structural": 1,
+    "credit": 4
+  },
+  "total_weight_before_exclusion": 6.146264,
+  "total_weight_after_exclusion": 5.732051,
+  "expected_before_exact": "\u221a3 + 1 + \u221a2 + 2 = 6.14626",
+  "expected_after_exact": "\u221a3 + 1 + 1 + 2 = 5.73205",
+  "derivation_of_change": "b2i220 excluded for zero variance (0 unique non-null categories on FI); structural family drops from 2 features to 1; remaining structural feature b2i211's per-feature weight recomputes from 1/\u221a2 \u2248 0.7071 to 1/\u221a1 = 1.0. Net change = -0.7071 (b2i220 drops) + (1.0 - 0.7071) (b2i211 upweighted) = -0.4142 = -(\u221a2 - 1).",
+  "resulting_change": 0.414214,
+  "matches_expected_change_sqrt2_minus_1": true
+}

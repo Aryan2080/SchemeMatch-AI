@@ -1,0 +1,18 @@
+check,actual,expected,verdict
+profile_rows,712651,712651,PASS
+profile_cols,61,61,PASS
+matrix_rows,712651,712651,PASS
+matrix_cols,87,87,PASS
+matrix_structural_binary+ownership,8,8,PASS
+matrix_categorical_onehot_total,68,68,PASS
+manifest_total_rows,148,148,PASS
+manifest_profile_coverage,equal,equal,PASS
+manifest_matrix_coverage,equal,equal,PASS
+SchemeMatch_Enterprise_Profiles_v1.csv_rows==parquet,csv=712651 parq=712651,712651,PASS
+SchemeMatch_Enterprise_Profiles_v1.csv_headers==parquet_schema,True,True,PASS
+SchemeMatch_Clustering_Matrix_v1.csv_rows==parquet,csv=712651 parq=712651,712651,PASS
+SchemeMatch_Clustering_Matrix_v1.csv_headers==parquet_schema,True,True,PASS
+entity_key_rows,712651,712651,PASS
+entity_key_header,"['row_id', 'fsu', 'segno', 'sss', 'estno']","['row_id','fsu','segno','sss','estno']",PASS
+canonical_master_sha,6730bb63a11807a0...,6730bb63a11807a0...,PASS
+raw_csv_sha_vs_baseline,16/16 match,16/16,PASS

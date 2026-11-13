@@ -1,0 +1,59 @@
+{
+  "version": "v1",
+  "seeds": [20261109, 20261110, 20261111, 20261112, 20261113],
+  "tracks": {
+    "core3": {
+      "k": 5,
+      "d": 3,
+      "sample_size_discovery_search": 15000,
+      "sample_seed": 20261311
+    },
+    "core6": {
+      "k": 4,
+      "d": 6,
+      "sample_size_discovery_search": 15000,
+      "sample_seed": 20261311
+    }
+  },
+  "pso": {
+    "n_particles": 30,
+    "n_iterations": 200,
+    "inertia_w": 0.72,
+    "cognitive_c1": 1.49,
+    "social_c2": 1.49,
+    "v_max_frac": 0.2,
+    "patience": 25,
+    "tol_improve": 1e-6
+  },
+  "ga": {
+    "population": 30,
+    "n_generations": 200,
+    "p_crossover": 0.8,
+    "p_mutation": 0.05,
+    "mutation_sigma": 0.1,
+    "tournament_size": 3,
+    "n_elite": 2,
+    "patience": 25,
+    "tol_improve": 1e-6,
+    "sbx_eta": 15.0
+  },
+  "refinement": {
+    "batch_size": 1024,
+    "max_iter": 100,
+    "tol": 1e-4,
+    "max_no_improvement": 10,
+    "reassignment_ratio": 0.01
+  },
+  "validation_eval": {
+    "silhouette_subsample": 15000,
+    "silhouette_sample_size": 1500,
+    "silhouette_seed": 20261200
+  },
+  "notes": [
+    "sample_size_discovery_search = 15,000 was chosen after preflight.",
+    "sample keys come from Discovery ONLY, stratified-uniform via deterministic seed.",
+    "PSO and GA receive the same sampled Discovery keys per paired replication.",
+    "Objective evaluation budgets: PSO 30 particles x (1 + n_iterations) evals; GA 30 pop + up to 28 offspring per generation x n_generations. Patience caps both.",
+    "Refinement uses supplied centroids with no re-init; project MBKM semantics via src.optimization.refinement."
+  ]
+}

@@ -1,0 +1,17 @@
+variable,kind,max_abs_weighted_gap_pp,cohen_d_weighted,verdict
+ownership_form,nominal,90.229,,MATERIAL
+b2i213_establishment_type,binary,11.799,,MATERIAL
+b2i216_nature_of_operation,nominal,0.74,,negligible
+b2i201_mixed_activity,binary,2.939,,minor
+b2i219_audited_books,binary,0.967,,negligible
+b2i220_is_exporter,binary,0.004,,negligible
+b2i222_uses_computer,binary,4.818,,minor
+b2i223_uses_internet,binary,34.162,,MATERIAL
+b2i227_has_any_registration,binary,49.746,,MATERIAL
+is_non_market_establishment,binary,3.12,,minor
+nic_section_letter,nominal,86.377,,MATERIAL
+nssreg,nominal,5.998,,MATERIAL
+sec,binary,30.259,,MATERIAL
+b2i217_months_operated,numerical,,-0.2414,MATERIAL
+b2i218_hours_per_day,numerical,,1.9762,MATERIAL
+b2i208_count_other_activities,numerical,,0.1386,minor

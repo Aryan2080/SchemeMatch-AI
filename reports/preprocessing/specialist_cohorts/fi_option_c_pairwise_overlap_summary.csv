@@ -1,0 +1,4 @@
+pair_type,n_pairs,min_overlap,p01_overlap,p05_overlap,median_overlap,mean_overlap,max_overlap,pct_pairs_overlap_lt_3,pct_pairs_overlap_lt_4
+SHG-SHG,1999000,3,4.0,4.0,6.0,7.036906453226614,10,0.0,0.028214107053526765
+NKO-NKO,1999000,3,5.0,6.0,6.0,6.026171585792897,10,0.0,0.00030015007503751874
+MIXED,4000000,3,4.0,4.0,6.0,5.7613095,10,0.0,0.0162

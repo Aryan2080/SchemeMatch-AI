@@ -1,0 +1,13 @@
+policy,pair_type,n_pairs,mean_dissimilarity,median_dissimilarity,p95_dissimilarity,pct_at_max_dissimilarity_1p0,pct_zero_dissimilarity
+A_full_range,SHG-SHG,48020,0.01742,0.0,0.0,0.0,96.516
+A_full_range,NKO-NKO,19,0.052632,0.0,0.5,0.0,89.4737
+A_full_range,MIXED,1959,0.044155,0.0,0.5,0.1021,91.2711
+A_full_range,ALL,49998,0.018481,0.0,0.0,0.004,96.3079
+B_half_range,SHG-SHG,48020,0.03484,0.0,0.0,3.484,96.516
+B_half_range,NKO-NKO,19,0.105263,0.0,1.0,10.5263,89.4737
+B_half_range,MIXED,1959,0.087289,0.0,1.0,8.7289,91.2711
+B_half_range,ALL,49998,0.036921,0.0,0.0,3.6921,96.3079
+C_p02_p98_range,SHG-SHG,48020,0.03484,0.0,0.0,3.484,96.516
+C_p02_p98_range,NKO-NKO,19,0.105263,0.0,1.0,10.5263,89.4737
+C_p02_p98_range,MIXED,1959,0.087289,0.0,1.0,8.7289,91.2711
+C_p02_p98_range,ALL,49998,0.036921,0.0,0.0,3.6921,96.3079

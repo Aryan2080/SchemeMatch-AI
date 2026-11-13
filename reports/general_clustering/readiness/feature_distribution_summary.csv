@@ -1,0 +1,7 @@
+feature,n_non_null,mean,median,std,min,max,p95,p99,max_over_p99_ratio,skew_raw,skew_log1p,n_negative,n_zero,recommended_transform
+receipts_component_sum_rs,712651,685831.15,26500.0,242450130.46,0.0,204149333435.0,628630.0,3340000.0,61122.55,837.8627,-1.7418,0,36796,"log1p (right-skewed, non-negative)"
+employment_total_headcount,691867,2.0,1.0,4.83,1.0,2111.0,5.0,15.0,140.73,142.7286,2.7767,0,0,"log1p (right-skewed count, non-negative)"
+tenure_under_current_owner_at_location,710483,9.55,7.0,8.46,0.0,113.0,26.0,40.0,2.83,1.8934,-0.2437,0,16898,"sqrt_nonneg (mild right-skew, non-negative)"
+opex_total_rs,694236,23071.0,2000.0,849287.53,1.0,305617581.0,21625.0,106063.0,2881.47,152.9997,0.0499,0,0,"log1p (right-skewed, non-negative)"
+gross_value_added_market_rs,708177,76942.28,11990.0,9936333.58,-4675232.0,6404289007.0,84750.0,346235.36,18496.92,572.4664,0.0776,280,125,signed_log1p (can be negative — market GVA)
+fixed_assets_owned_market_value_rs,698188,529987.44,131500.0,14361628.1,2.0,9808949690.0,1757000.0,6397983.22,1533.13,578.9396,-0.4774,0,0,"log1p (right-skewed, non-negative)"

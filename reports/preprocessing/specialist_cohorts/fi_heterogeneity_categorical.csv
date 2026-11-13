@@ -1,0 +1,17 @@
+feature,cohort,category,n_cohort,n_non_null,pct_coverage,pct_within_cohort_unweighted,pct_within_cohort_weighted
+loans_collateral_free_or_subsidized_any,SHG,False,23137,16232,70.156,26.685,26.242
+loans_collateral_free_or_subsidized_any,SHG,NA,23137,16232,70.156,0.0,22.837
+loans_collateral_free_or_subsidized_any,SHG,,23137,16232,70.156,29.844,0.0
+loans_collateral_free_or_subsidized_any,SHG,True,23137,16232,70.156,43.471,50.92
+loans_collateral_free_or_subsidized_any,NIC-K-only,False,2760,267,9.674,8.188,6.911
+loans_collateral_free_or_subsidized_any,NIC-K-only,NA,2760,267,9.674,0.0,91.892
+loans_collateral_free_or_subsidized_any,NIC-K-only,,2760,267,9.674,90.326,0.0
+loans_collateral_free_or_subsidized_any,NIC-K-only,True,2760,267,9.674,1.486,1.197
+b2i211,SHG,1,23137,23137,100.0,4.508,3.972
+b2i211,SHG,2,23137,23137,100.0,95.427,95.947
+b2i211,SHG,3,23137,23137,100.0,0.065,0.081
+b2i211,NIC-K-only,1,2760,2760,100.0,76.558,79.993
+b2i211,NIC-K-only,2,2760,2760,100.0,18.877,14.533
+b2i211,NIC-K-only,3,2760,2760,100.0,4.565,5.474
+b2i220,SHG,2,23137,23137,100.0,100.0,100.0
+b2i220,NIC-K-only,2,2760,2760,100.0,100.0,100.0

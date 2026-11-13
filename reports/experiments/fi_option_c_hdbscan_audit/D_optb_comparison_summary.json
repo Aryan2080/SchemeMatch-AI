@@ -1,0 +1,11 @@
+{
+  "n_8k_sample": 8000,
+  "n_shared_with_option_b_complete_case": 7996,
+  "n_missing_from_option_b": 4,
+  "explanation_of_144_absent": "Option B's complete-case cohort has 25,849 rows (excludes 48 FI rows with missing tenure). Of the 8,000 rows in this HDBSCAN sample, all were drawn from the 19,418 giant component of the 20,000 Option C sample \u2014 and the 20k sample already excluded the same 48 tenure-missing rows. Any gap between 8,000 and the shared count arises because some of the 48 missing-tenure rows landed in BOTH the 20k sample AND the giant component (via finite distance paths). Actual observed gap this pass: 4.",
+  "noise_handling_policies": {
+    "all_shared_noise_as_own_cluster": "All Option-B-covered rows included; HDBSCAN noise (-1) is kept as a separate 'cluster' in the contingency table. ARI penalises the noise rows as 'disagreeing' with Option B k=3 for ~2-4% of rows.",
+    "exclude_noise": "Drop HDBSCAN noise rows entirely; ARI/NMI computed only on non-noise rows that are also in Option B. This is the cleaner comparison of the two cluster taxonomies.",
+    "exclude_missing_optb_too": "Equivalent to all_shared_noise_as_own_cluster because Option B is the only side with potential NaN labels."
+  }
+}

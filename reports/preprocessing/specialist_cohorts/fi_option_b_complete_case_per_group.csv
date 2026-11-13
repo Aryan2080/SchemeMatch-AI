@@ -1,0 +1,4 @@
+scenario,cohort,n_cohort,complete_case,pct_unweighted,pct_weighted
+Option B all 4 features non-null,FI (all),25897,25849,99.8147,99.8923
+Option B all 4 features non-null,SHG,23137,23094,99.8142,99.8874
+Option B all 4 features non-null,NIC-K-only,2760,2755,99.8188,99.9401

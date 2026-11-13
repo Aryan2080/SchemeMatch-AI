@@ -1,0 +1,11 @@
+column_in_authorization,actually_in_master,in_profiles_v1,in_cleaned_profile,net_action,reason
+loans_advanced_total_rs,True,False,False,excluded from cleaned profile via v1 inheritance,Block 11.1 empty in raw source
+loans_advanced_from_1129,True,False,False,excluded from cleaned profile via v1 inheritance,Block 11.1 empty in raw source
+loans_advanced_from_components,True,False,False,excluded from cleaned profile via v1 inheritance,Block 11.1 empty in raw source
+loans_advanced_interest_total_rs,True,False,False,excluded from cleaned profile via v1 inheritance,Block 11.1 empty in raw source
+pct_receipts_761,True,False,False,excluded from cleaned profile via v1 inheritance,100% NaN in the Phase 2 extraction
+pct_receipts_762,True,False,False,excluded from cleaned profile via v1 inheritance,100% NaN in the Phase 2 extraction
+pct_receipts_763,True,False,False,excluded from cleaned profile via v1 inheritance,100% NaN in the Phase 2 extraction
+pct_receipts_764,True,False,False,excluded from cleaned profile via v1 inheritance,100% NaN in the Phase 2 extraction
+loans_advanced_from_1129_rs,FALSE (authorization used `_rs` suffix; actual master column is `loans_advanced_from_1129`),False,False,name discrepancy - actual column is `loans_advanced_from_1129` without `_rs` suffix,spelling difference between authorization and the aggregation module
+loans_advanced_from_components_rs,FALSE (authorization used `_rs` suffix; actual master column is `loans_advanced_from_components`),False,False,name discrepancy - actual column is `loans_advanced_from_components` without `_rs` suffix,spelling difference

@@ -1,0 +1,4 @@
+pair_type,n_pairs_accepted,mean_families_shared,pct_pairs_with_4_families,pct_pairs_with_ge3_families,pct_pairs_with_ge2_families
+SHG-SHG,1368992,3.71841398634908,71.84139863490802,100.0,100.0
+NKO-NKO,1955498,3.015285108959457,1.5285108959456875,100.0,100.0
+MIXED,2519329,3.1364391073972473,13.643910739724744,100.0,100.0

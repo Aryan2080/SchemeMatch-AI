@@ -1,0 +1,5 @@
+track,k,seed_best,cluster,n,share,receipts_component_sum_rs_median,receipts_component_sum_rs_p25,receipts_component_sum_rs_p75,receipts_component_sum_rs_nan_rate,employment_total_headcount_median,employment_total_headcount_p25,employment_total_headcount_p75,employment_total_headcount_nan_rate,tenure_under_current_owner_at_location_median,tenure_under_current_owner_at_location_p25,tenure_under_current_owner_at_location_p75,tenure_under_current_owner_at_location_nan_rate
+core3,4,20261112,0,22642,0.04757012507064506,0.0,0.0,0.0,0.0,1.0,1.0,2.0,0.0,9.0,5.0,16.0,0.0
+core3,4,20261112,1,244881,0.5144872271629994,23000.0,7500.0,63600.0,0.0,1.0,1.0,1.0,0.0,4.0,2.0,7.0,0.0
+core3,4,20261112,2,144539,0.30367186236136234,26450.0,10000.0,75000.0,0.0,1.0,1.0,2.0,0.0,15.0,11.0,20.0,0.0
+core3,4,20261112,3,63909,0.13427078540499315,216900.0,95000.0,680000.0,0.0,4.0,3.0,6.0,0.0,8.0,4.0,14.0,0.0

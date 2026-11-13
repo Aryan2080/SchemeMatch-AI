@@ -1,0 +1,7 @@
+feature,role,n_total,n_null,pct_null,pct_null_shg_only,pct_null_non_market_only,pct_null_nic_K_only
+receipts_component_sum_rs,CORE_6,712651,0,0.0,0.0,0.0,0.0
+employment_total_headcount,CORE_6,712651,20784,2.9164,84.7992,18.5516,75.8273
+tenure_under_current_owner_at_location,CORE_6,712651,2168,0.3042,0.1858,2.4139,0.1853
+opex_total_rs,CORE_6,712651,18415,2.584,18.9739,0.4694,17.029
+gross_value_added_market_rs,CORE_6,712651,4474,0.6278,0.0043,100.0,0.0309
+fixed_assets_owned_market_value_rs,CORE_6,712651,14463,2.0295,36.3185,0.1118,32.4864

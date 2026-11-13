@@ -1,0 +1,24 @@
+table,key,flavour,metric,raw_computed,aggregate_value,match
+L5,08573|1|13|001,min_nonmissing,opex_total_rs,1,1,PASS
+L5,76746|9|01|001,max_nonmissing,opex_total_rs,305617581,305617581,PASS
+L5,06063|1|14|002,median,opex_total_rs,2000,2000,PASS
+L5,90843|1|13|006,random,opex_total_rs,1705,1705,PASS
+L5,80543|1|15|002,random,opex_total_rs,30483,30483,PASS
+L8,00526|1|07|004,min_nonmissing,gross_value_added_market_rs,769=-4675232; 766-765=-4675232,-4675232,PASS (negative GVA preserved)
+L8,76746|9|01|001,max_nonmissing,gross_value_added_market_rs,769=6404289007,6404289007,PASS (extreme preserved)
+L8,91794|1|13|006,zero,gross_value_added_market_rs,769=0,0,PASS (zero preserved)
+L8,09802|2|18|006,median,gross_value_added_market_rs,769=11990,11990,PASS
+L8,08212|9|01|001,missing_headline,gross_value_added_market_rs,no 765/766/769 rows (non-market),NaN,PASS (NaN correctly propagated)
+L11,93977|1|14|005,min_nonmissing,fixed_assets_owned_market_value_rs,1019=NaN; VolII sum(1002..1012)=NaN; Stage2 wrong sum(1001..1007)=1,1,FAIL - headline took the WRONG fallback (Stage 2 bug; see correctness report)
+L11,05788|2|18|002,max_nonmissing,fixed_assets_owned_market_value_rs,1019=9808949690; VolII sum=9808949690; Stage2 wrong sum=75200,9808949690,PASS (headline uses 1019 - correct)
+L11,93291|1|14|002,median,fixed_assets_owned_market_value_rs,1019=131500; VolII sum=131500; Stage2 wrong sum=429000,131500,PASS (headline uses 1019; Stage2 wrong-sum fallback would have been 3.3x larger)
+L11,04113|1|03|001,missing_headline,fixed_assets_owned_market_value_rs,NaN,NaN,PASS
+L11,95641|2|14|003,random,fixed_assets_owned_market_value_rs,1019=11800; Stage2 wrong sum=10000,11800,PASS (headline uses 1019)
+L12,02012|1|03|003,min_nonmissing,outstanding_loan_total_rs,"1119=NaN, components sum to 0",0,PASS (legitimate 0 via component fallback)
+L12,76746|9|01|001,max_nonmissing,outstanding_loan_total_rs,1119=2542047085,2542047085,PASS
+L12,76773|2|03|002,zero,outstanding_loan_total_rs,"1119=NaN, components sum to 0",0,PASS
+L12,02795|2|18|004,median,outstanding_loan_total_rs,1119=92000,92000,PASS
+L12,04730|1|03|004,missing_headline,outstanding_loan_total_rs,NaN,NaN,PASS
+L9,n/a,formula_full_verification,employment_total_headcount,item 789 == sum(items 781..785) b8c9,"headline = 789 when present, sum components otherwise",PASS - 100% on all 691867 reporters (Phase 3 full scan)
+L10,n/a,formula_full_verification,compensation_total_rs,item 939 == item 909 + 919 + 929,"headline = 939 when present, sum (909,919,929) otherwise",PASS - 100% on all 196650 reporters (Phase 3 full scan)
+L15,n/a,full_scan,all ict_* columns,"raw codes 1=True, 2=False, else NA","strictly {True, False, NA}",PASS - all 22 columns conform

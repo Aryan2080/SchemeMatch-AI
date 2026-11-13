@@ -1,0 +1,86 @@
+# ==========================================
+# PYTHON ENVIRONMENTS
+# ==========================================
+.venv/
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# JUPYTER
+# ==========================================
+.ipynb_checkpoints/
+.jupyter/
+
+# ==========================================
+# DATASETS AND GENERATED MATRICES
+# ==========================================
+CSV_ASUSE2025/
+data/raw/
+data/interim/
+data/processed/
+
+# Generated numerical artefacts
+*.parquet
+*.npy
+*.npz
+
+# ==========================================
+# TRAINED MODELS AND EXPERIMENT OUTPUTS
+# ==========================================
+models/
+*.joblib
+*.pkl
+*.pickle
+
+# ==========================================
+# LOGS AND TEMPORARY FILES
+# ==========================================
+logs/
+.tmp/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# SECRETS AND LOCAL CONFIGURATION
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Claude configuration/state
+.claude/
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+Thumbs.db
+.DS_Store
+Desktop.ini
+# ==========================================
+# ADDITIONAL SCHEME MATCH PROTECTIONS
+# ==========================================
+
+# All original, intermediate and processed datasets
+/data/
+
+# Local Git backup
+.gitignore.backup
+
+# Large standalone conversion executable
+/txt2csv_asuse_2025/*.exe
+

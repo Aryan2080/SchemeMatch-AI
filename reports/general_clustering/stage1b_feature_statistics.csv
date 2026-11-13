@@ -1,0 +1,10 @@
+track,feature,pre_transform,n_discovery,n_validation,raw_disc_min,raw_disc_median,raw_disc_max,raw_val_min,raw_val_median,raw_val_max,scaled_disc_min,scaled_disc_median,scaled_disc_max,scaled_val_min,scaled_val_median,scaled_val_max
+CORE_3,receipts_component_sum_rs,log1p,475971,101994,0.0,28800.0,204149333435.0,0.0,28860.0,790637476.0,-4.0786,0.0,6.2655,-4.0786,0.0008,4.0595
+CORE_3,employment_total_headcount,log1p,475971,101994,1.0,1.0,2111.0,1.0,1.0,288.0,0.0,0.0,17.171,0.0,0.0,12.2656
+CORE_3,tenure_under_current_owner_at_location,sqrt_nonneg,475971,101994,0.0,7.0,113.0,0.0,7.0,78.0,-1.6479,0.0,4.973,-1.6479,0.0,3.8529
+CORE_6,receipts_component_sum_rs,log1p,463255,99255,0.0,30000.0,204149333435.0,0.0,30000.0,790637476.0,-4.1857,0.0,6.3881,-4.1857,0.0,4.1331
+CORE_6,employment_total_headcount,log1p,463255,99255,1.0,1.0,2111.0,1.0,1.0,288.0,0.0,0.0,17.171,0.0,0.0,12.2656
+CORE_6,tenure_under_current_owner_at_location,sqrt_nonneg,463255,99255,0.0,7.0,113.0,0.0,7.0,78.0,-1.6479,0.0,4.973,-1.6479,0.0,3.8529
+CORE_6,opex_total_rs,log1p,463255,99255,1.0,2125.0,305617581.0,1.0,2140.0,104569000.0,-3.4456,0.0,5.8718,-3.4456,0.0035,5.3415
+CORE_6,gross_value_added_market_rs,signed_log1p,463255,99255,-4675232.0,12720.0,6404289007.0,-74119.0,12760.0,143907414.0,-18.2372,0.0,9.6514,-15.1907,0.0023,6.8613
+CORE_6,fixed_assets_owned_market_value_rs,log1p,463255,99255,2.0,132500.0,6307609937.0,25.0,132950.0,9808949690.0,-6.0119,0.0,6.054,-4.7981,0.0019,6.3022

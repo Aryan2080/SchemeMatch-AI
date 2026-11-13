@@ -1,0 +1,9 @@
+feature,cohort,category,n_rows,pct_within_cohort_unweighted,pct_within_cohort_weighted
+b2i211,SHG,1,1043,4.5079,3.9724
+b2i211,SHG,2,22079,95.4272,95.9466
+b2i211,SHG,3,15,0.0648,0.081
+b2i211,NIC-K-only,1,2113,76.558,79.9926
+b2i211,NIC-K-only,2,521,18.8768,14.5333
+b2i211,NIC-K-only,3,126,4.5652,5.4741
+b2i220,SHG,2,23137,100.0,100.0
+b2i220,NIC-K-only,2,2760,100.0,100.0

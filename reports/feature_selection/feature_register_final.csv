@@ -1,0 +1,144 @@
+matrix,column,origin,transform,unit
+general,opex_total_rs_log1p,opex_total_rs,log1p,monetary (Rs.)
+general,receipts_component_sum_rs_log1p,receipts_component_sum_rs,log1p,monetary (Rs.)
+general,employment_total_headcount_log1p,employment_total_headcount,log1p,count
+general,fixed_assets_owned_market_value_rs_log1p,fixed_assets_owned_market_value_rs,log1p,monetary (Rs.)
+general,gross_value_added_market_rs_signedlog,gross_value_added_market_rs,signed_log1p,"monetary (Rs., may be negative)"
+general,tenure_years_raw,tenure_under_current_owner_at_location,identity,years
+general,tenure_years_sqrt,tenure_under_current_owner_at_location,sqrt,years^0.5
+general,fixed_assets_hired_market_value_rs_log1p,fixed_assets_hired_market_value_rs,log1p,monetary (Rs.)
+general,fixed_assets_net_additions_owned_rs_signedlog,fixed_assets_net_additions_owned_rs,signed_log1p,"monetary (Rs., may be negative)"
+general,count_other_activities_log1p,b2i208,log1p,count
+general,months_operated_raw,b2i217,identity,months
+general,hours_per_day_raw,b2i218,identity,hours
+general,ownership_PROPRIETARY,ownership_form,one_hot,0/1
+general,ownership_PARTNERSHIP_SAME_HOUSEHOLD,ownership_form,one_hot,0/1
+general,ownership_PARTNERSHIP_OTHER_HOUSEHOLDS,ownership_form,one_hot,0/1
+general,ownership_SHG,ownership_form,one_hot,0/1
+general,ownership_SOCIETY_TRUST_ASSOCIATION,ownership_form,one_hot,0/1
+general,ownership_COOPERATIVE,ownership_form,one_hot,0/1
+general,ownership_OTHER,ownership_form,one_hot,0/1
+general,is_exporter,is_exporter,boolean->Int8,0/1
+general,b2i201_1,b2i201,one_hot,0/1
+general,b2i201_2,b2i201,one_hot,0/1
+general,b2i209_1,b2i209,one_hot,0/1
+general,b2i209_2,b2i209,one_hot,0/1
+general,b2i209_3,b2i209,one_hot,0/1
+general,b2i211_1,b2i211,one_hot,0/1
+general,b2i211_2,b2i211,one_hot,0/1
+general,b2i211_3,b2i211,one_hot,0/1
+general,b2i213_1,b2i213,one_hot,0/1
+general,b2i213_2,b2i213,one_hot,0/1
+general,b2i216_1,b2i216,one_hot,0/1
+general,b2i216_2,b2i216,one_hot,0/1
+general,b2i216_3,b2i216,one_hot,0/1
+general,b2i219_1,b2i219,one_hot,0/1
+general,b2i219_2,b2i219,one_hot,0/1
+general,b2i222_1,b2i222,one_hot,0/1
+general,b2i222_2,b2i222,one_hot,0/1
+general,b2i223_1,b2i223,one_hot,0/1
+general,b2i223_2,b2i223,one_hot,0/1
+general,b2i227_1,b2i227,one_hot,0/1
+general,b2i227_2,b2i227,one_hot,0/1
+general,b2i210_1,b2i210,one_hot,0/1
+general,b2i210_2,b2i210,one_hot,0/1
+general,b2i212_1,b2i212,one_hot,0/1
+general,b2i212_2,b2i212,one_hot,0/1
+general,b2i212_3,b2i212,one_hot,0/1
+general,b2i212_4,b2i212,one_hot,0/1
+general,b2i212_5,b2i212,one_hot,0/1
+general,b2i212_6,b2i212,one_hot,0/1
+general,b2i228_1,b2i228,one_hot,0/1
+general,b2i228_2,b2i228,one_hot,0/1
+general,b2i228_3,b2i228,one_hot,0/1
+general,b2i229_1,b2i229,one_hot,0/1
+general,b2i229_2,b2i229,one_hot,0/1
+general,b2i229_3,b2i229,one_hot,0/1
+general,b2i230_1,b2i230,one_hot,0/1
+general,b2i230_2,b2i230,one_hot,0/1
+general,b2i230_3,b2i230,one_hot,0/1
+general,b2i231_1,b2i231,one_hot,0/1
+general,b2i231_2,b2i231,one_hot,0/1
+general,b2i231_3,b2i231,one_hot,0/1
+general,b2i232_1,b2i232,one_hot,0/1
+general,b2i232_2,b2i232,one_hot,0/1
+general,b2i232_3,b2i232,one_hot,0/1
+general,b2i233_1,b2i233,one_hot,0/1
+general,b2i233_2,b2i233,one_hot,0/1
+general,b2i233_3,b2i233,one_hot,0/1
+general,nic_section_A,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_B,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_C,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_D,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_E,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_F,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_G,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_H,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_I,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_J,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_K,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_L,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_M,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_N,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_O,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_P,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_Q,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_R,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_S,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_T,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,nic_section_U,b2i202a,NIC_2008_section_map_then_one_hot,0/1
+general,activity_group_manufacturing,b2pt1i251..b2pt1i264 (14 flags),multi_hot_group,0/1
+general,activity_group_trade,b2pt1i251..b2pt1i264 (14 flags),multi_hot_group,0/1
+general,activity_group_transport_logistics,b2pt1i251..b2pt1i264 (14 flags),multi_hot_group,0/1
+general,activity_group_accommodation_food,b2pt1i251..b2pt1i264 (14 flags),multi_hot_group,0/1
+general,activity_group_other_services,b2pt1i251..b2pt1i264 (14 flags),multi_hot_group,0/1
+general,activity_flag_i251,b2pt1i251,yes1_no2->1_0,0/1
+general,activity_flag_i252,b2pt1i252,yes1_no2->1_0,0/1
+general,activity_flag_i253,b2pt1i253,yes1_no2->1_0,0/1
+general,activity_flag_i254,b2pt1i254,yes1_no2->1_0,0/1
+general,activity_flag_i255,b2pt1i255,yes1_no2->1_0,0/1
+general,activity_flag_i256,b2pt1i256,yes1_no2->1_0,0/1
+general,activity_flag_i257,b2pt1i257,yes1_no2->1_0,0/1
+general,activity_flag_i258,b2pt1i258,yes1_no2->1_0,0/1
+general,activity_flag_i259,b2pt1i259,yes1_no2->1_0,0/1
+general,activity_flag_i260,b2pt1i260,yes1_no2->1_0,0/1
+general,activity_flag_i261,b2pt1i261,yes1_no2->1_0,0/1
+general,activity_flag_i262,b2pt1i262,yes1_no2->1_0,0/1
+general,activity_flag_i263,b2pt1i263,yes1_no2->1_0,0/1
+general,activity_flag_i264,b2pt1i264,yes1_no2->1_0,0/1
+hwe_comp,compensation_total_rs_log1p,compensation_total_rs,log1p,monetary (Rs.)
+hwe_comp,compensation_cash_kind_rs_log1p,compensation_cash_kind_rs,log1p,monetary (Rs.)
+hwe_comp,compensation_social_security_rs_log1p,compensation_social_security_rs,log1p,monetary (Rs.)
+hwe_comp,compensation_welfare_rs_log1p,compensation_welfare_rs,log1p,monetary (Rs.)
+hwe_comp,is_hired_worker_establishment,b2i213,(b2i213==1)->Int8,0/1
+ict_detailed,ict_has_web_presence,ict_has_web_presence,boolean->Int8,0/1
+ict_detailed,ict_has_intranet,ict_has_intranet,boolean->Int8,0/1
+ict_detailed,ict_received_orders_internet,ict_received_orders_internet,boolean->Int8,0/1
+ict_detailed,ict_placed_orders_internet,ict_placed_orders_internet,boolean->Int8,0/1
+ict_detailed,ict_connection_narrowband,ict_connection_narrowband,boolean->Int8,0/1
+ict_detailed,ict_connection_fixed_broadband,ict_connection_fixed_broadband,boolean->Int8,0/1
+ict_detailed,ict_connection_mobile_broadband,ict_connection_mobile_broadband,boolean->Int8,0/1
+ict_detailed,ict_has_lan,ict_has_lan,boolean->Int8,0/1
+ict_detailed,ict_has_extranet,ict_has_extranet,boolean->Int8,0/1
+ict_detailed,ict_item_1311,ict_item_1311,boolean->Int8,0/1
+ict_detailed,ict_item_1312,ict_item_1312,boolean->Int8,0/1
+ict_detailed,ict_item_1313,ict_item_1313,boolean->Int8,0/1
+ict_detailed,ict_item_1314,ict_item_1314,boolean->Int8,0/1
+ict_detailed,ict_item_1315,ict_item_1315,boolean->Int8,0/1
+ict_detailed,ict_item_1316,ict_item_1316,boolean->Int8,0/1
+ict_detailed,ict_item_1317,ict_item_1317,boolean->Int8,0/1
+ict_detailed,ict_item_1318,ict_item_1318,boolean->Int8,0/1
+ict_detailed,ict_item_1319,ict_item_1319,boolean->Int8,0/1
+ict_detailed,ict_recruitment_via_internet,ict_recruitment_via_internet,boolean->Int8,0/1
+ict_detailed,ict_staff_training,ict_staff_training,boolean->Int8,0/1
+ict_detailed,ict_item_1323,ict_item_1323,boolean->Int8,0/1
+ict_detailed,ict_item_1324,ict_item_1324,boolean->Int8,0/1
+loans,outstanding_loan_total_rs_log1p,outstanding_loan_total_rs,log1p,monetary (Rs.) or count
+loans,outstanding_loan_interest_total_rs_log1p,outstanding_loan_interest_total_rs,log1p,monetary (Rs.) or count
+loans,loans_source_count_log1p,loans_source_count,log1p,monetary (Rs.) or count
+loans,loans_collateral_free_or_subsidized_any,loans_collateral_free_or_subsidized_any,boolean->Int8,0/1
+non_market,is_non_market,b2i209=1 OR b2i202b=70100,composite boolean,0/1
+non_market,net_value_added_non_market_rs_signedlog,net_value_added_non_market_rs,signed_log1p,"monetary (Rs., may be negative)"
+non_market,emoluments_non_market_rs_log1p,emoluments_non_market_rs,log1p,monetary (Rs.)
+non_market,intermediate_consumption_non_market_rs_log1p,intermediate_consumption_non_market_rs,log1p,monetary (Rs.)
+non_market,subtotal_non_market_rs_log1p,subtotal_non_market_rs,log1p,monetary (Rs.)

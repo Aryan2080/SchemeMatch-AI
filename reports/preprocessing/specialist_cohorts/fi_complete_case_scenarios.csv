@@ -1,0 +1,13 @@
+scenario,cohort,n_cohort,complete_case,pct_complete
+full 10 FI features,FI (all),25897,9322,35.996
+full 10 FI features,SHG,23137,9070,39.201
+full 10 FI features,NIC-K-only,2760,252,9.13
+exclude loan features (receipts+tenure+banking+exporter+opex+fixed-owned),FI (all),25897,16389,63.285
+exclude loan features (receipts+tenure+banking+exporter+opex+fixed-owned),SHG,23137,13662,59.048
+exclude loan features (receipts+tenure+banking+exporter+opex+fixed-owned),NIC-K-only,2760,2727,98.804
+only receipts + tenure + banking + exporter,FI (all),25897,25849,99.815
+only receipts + tenure + banking + exporter,SHG,23137,23094,99.814
+only receipts + tenure + banking + exporter,NIC-K-only,2760,2755,99.819
+loan features only (outstanding + interest + source_count + cf),FI (all),25897,16181,62.482
+loan features only (outstanding + interest + source_count + cf),SHG,23137,15928,68.842
+loan features only (outstanding + interest + source_count + cf),NIC-K-only,2760,253,9.167

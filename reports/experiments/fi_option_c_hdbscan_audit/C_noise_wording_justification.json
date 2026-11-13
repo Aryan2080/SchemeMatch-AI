@@ -1,0 +1,12 @@
+{
+  "config_reference": "mcs100_ms10_eom",
+  "noise_receipts_median_rs": 25525.0,
+  "cluster_0_receipts_median_rs": 2400.0,
+  "cluster_1_receipts_median_rs": 14000.0,
+  "noise_loan_median_rs": 2000000.0,
+  "noise_fixed_assets_median_rs": 178661.0,
+  "noise_banking_code_3_pct": 35.71,
+  "noise_shg_pct": 19.2857,
+  "wording_high_value_noise_justified": true,
+  "clarification": "These are HDBSCAN noise observations (label=-1), NOT a discovered density cluster. They lie in a sparse region of mutual-reachability space where no density mode forms."
+}

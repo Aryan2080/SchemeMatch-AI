@@ -1,0 +1,201 @@
+column,arrow_dtype,source_layer,source_item,unit,role,n_missing,pct_missing,n_present,n_unique_approx,eligibility,recommended_treatment
+fsu,string,identifier,composite_key,n/a,composite_key,0,0.0,712651,23885,EXCLUDE,exclude from clustering candidate matrix
+sch,string,survey_design,sch,code,admin_code,0,0.0,712651,1,EXCLUDE,exclude from clustering candidate matrix
+sec,string,survey_design,sec,code,admin_code,0,0.0,712651,2,EXCLUDE,exclude from clustering candidate matrix
+nssreg,string,survey_design,nssreg,code,admin_code,0,0.0,712651,87,EXCLUDE,exclude from clustering candidate matrix
+dist,string,survey_design,dist,code,admin_code,0,0.0,712651,75,EXCLUDE,exclude from clustering candidate matrix
+strm,string,survey_design,strm,code,admin_code,0,0.0,712651,77,EXCLUDE,exclude from clustering candidate matrix
+sstrm,string,survey_design,sstrm,code,admin_code,0,0.0,712651,4,EXCLUDE,exclude from clustering candidate matrix
+subrnd,string,survey_design,subrnd,code,admin_code,0,0.0,712651,4,EXCLUDE,exclude from clustering candidate matrix
+sro,string,survey_design,sro,code,admin_code,0,0.0,712651,169,EXCLUDE,exclude from clustering candidate matrix
+segno,string,identifier,composite_key,n/a,composite_key,0,0.0,712651,3,EXCLUDE,exclude from clustering candidate matrix
+sss,string,identifier,composite_key,n/a,composite_key,0,0.0,712651,18,EXCLUDE,exclude from clustering candidate matrix
+estno,string,identifier,composite_key,n/a,composite_key,0,0.0,712651,367,EXCLUDE,exclude from clustering candidate matrix
+level,string,survey_design,level,code,admin_code,0,0.0,712651,1,EXCLUDE,exclude from clustering candidate matrix
+b2i201,int64,L2_base,b2i201,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i202a,int64,L2_base,b2i202a,code,nominal_categorical,0,0.0,712651,72,REVIEW,requires user decision on inclusion
+b2i202b,int64,L2_base,b2i202b,code,nominal_high_cardinality,0,0.0,712651,952,REVIEW,requires user decision on inclusion
+b2i203a,double,L2_base,b2i203a,code,nominal_categorical,686115,96.2764,26536,64,REVIEW,requires user decision on inclusion
+b2i203b,double,L2_base,b2i203b,code,nominal_high_cardinality,686115,96.2764,26536,478,REVIEW,requires user decision on inclusion
+b2i204,int64,L2_base,b2i204,code,nominal_sensitive,0,0.0,712651,9,EXCLUDE,exclude from clustering candidate matrix
+b2i205,double,L2_base,b2i205,code,ordinal_sensitive_borderline,34603,4.8555,678048,7,EXCLUDE,exclude from clustering candidate matrix
+b2i206,double,L2_base,b2i206,code,binary_sensitive_borderline,34603,4.8555,678048,3,EXCLUDE,exclude from clustering candidate matrix
+b2i207,double,L2_base,b2i207,code,nominal_sensitive,34603,4.8555,678048,6,EXCLUDE,exclude from clustering candidate matrix
+b2i208,double,L2_base,b2i208,code,numeric_discrete,34603,4.8555,678048,6,REVIEW,requires user decision on inclusion
+b2i209,int64,L2_base,b2i209,code,nominal_categorical,0,0.0,712651,3,REVIEW,requires user decision on inclusion
+b2i210,double,L2_base,b2i210,code,binary_categorical,708193,99.3744,4458,3,REVIEW,requires user decision on inclusion
+b2i211,int64,L2_base,b2i211,code,nominal_categorical,0,0.0,712651,3,REVIEW,requires user decision on inclusion
+b2i212,int64,L2_base,b2i212,code,nominal_categorical,0,0.0,712651,6,REVIEW,requires user decision on inclusion
+b2i213,int64,L2_base,b2i213,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i214,int64,L2_base,b2i214,code,ordinal_categorical,0,0.0,712651,4,REVIEW,requires user decision on inclusion
+b2i215,double,L2_base,b2i215,code,numeric_discrete,2135,0.2996,710516,80,REVIEW,requires user decision on inclusion
+b2i216,int64,L2_base,b2i216,code,nominal_categorical,0,0.0,712651,3,REVIEW,requires user decision on inclusion
+b2i217,int64,L2_base,b2i217,code,numeric_discrete,0,0.0,712651,12,REVIEW,requires user decision on inclusion
+b2i218,int64,L2_base,b2i218,code,numeric_discrete,0,0.0,712651,24,REVIEW,requires user decision on inclusion
+b2i219,int64,L2_base,b2i219,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i220,int64,L2_base,b2i220,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i221,double,L2_base,b2i221,code,nominal_categorical,712454,99.9724,197,3,REVIEW,requires user decision on inclusion
+b2i222,int64,L2_base,b2i222,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i223,int64,L2_base,b2i223,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2c224,int64,L2_base,b2c224,code,nominal_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i225,double,L2_base,b2i225,code,nominal_categorical,581954,81.6604,130697,10,REVIEW,requires user decision on inclusion
+b2i226,double,L2_base,b2i226,code,nominal_categorical,656207,92.0797,56444,10,REVIEW,requires user decision on inclusion
+b2i227,int64,L2_base,b2i227,code,ordinal_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2i228,double,L2_base,b2i228,code,binary_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i229,double,L2_base,b2i229,code,nominal_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i230,double,L2_base,b2i230,code,binary_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i231,double,L2_base,b2i231,code,nominal_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i232,double,L2_base,b2i232,code,nominal_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i233,double,L2_base,b2i233,code,nominal_categorical,415769,58.3412,296882,3,REVIEW,requires user decision on inclusion
+b2i234,double,L2_base,b2i234,code,nominal_categorical,412748,57.9173,299903,15,REVIEW,requires user decision on inclusion
+b2i235,double,L2_base,b2i235,code,nominal_categorical,427624,60.0047,285027,14,REVIEW,requires user decision on inclusion
+b2c236,double,L2_base,b2c236,code,nominal_categorical,627597,88.0651,85054,13,REVIEW,requires user decision on inclusion
+b2i237,double,L2_base,b2i237,code,nominal_categorical,695755,97.6291,16896,12,REVIEW,requires user decision on inclusion
+b2c238,double,L2_base,b2c238,code,nominal_categorical,709345,99.5361,3306,7,REVIEW,requires user decision on inclusion
+b2i239,int64,L2_base,b2i239,code,nominal_categorical,0,0.0,712651,4,REVIEW,requires user decision on inclusion
+b2i240,double,L2_base,b2i240,code,nominal_categorical,690619,96.9084,22032,4,REVIEW,requires user decision on inclusion
+b2i241,double,L2_base,b2i241,code,nominal_categorical,690619,96.9084,22032,3,REVIEW,requires user decision on inclusion
+b2i242,int64,L2_base,b2i242,code,nominal_categorical,0,0.0,712651,4,REVIEW,requires user decision on inclusion
+b2i243,double,L2_base,b2i243,code,nominal_categorical,710101,99.6422,2550,4,REVIEW,requires user decision on inclusion
+b2i244,int64,L2_base,b2i244,code,nominal_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+mlt,int64,survey_design,mlt,weight,survey_weight,0,0.0,712651,10938,EXCLUDE,exclude from clustering candidate matrix
+ownership_form,string,L2_derived,derived from b2i204,category,derived_ordinal,0,0.0,712651,7,INCLUDE,include as-is
+is_exporter,bool,L2_derived,derived from b2i220,boolean,derived_binary,0,0.0,712651,2,INCLUDE,include as-is
+tenure_under_current_owner_at_location,double,L2_derived,derived from b2i215 (SURVEY_YEAR - year),years,numeric_continuous,2168,0.3042,710483,75,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+b2pt1i251,int64,L2_base,b2pt1i251,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i252,int64,L2_base,b2pt1i252,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i253,int64,L2_base,b2pt1i253,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i254,int64,L2_base,b2pt1i254,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i255,int64,L2_base,b2pt1i255,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i256,int64,L2_base,b2pt1i256,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i257,int64,L2_base,b2pt1i257,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i258,int64,L2_base,b2pt1i258,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i259,int64,L2_base,b2pt1i259,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i260,int64,L2_base,b2pt1i260,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i261,int64,L2_base,b2pt1i261,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i262,int64,L2_base,b2pt1i262,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i263,int64,L2_base,b2pt1i263,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt1i264,int64,L2_base,b2pt1i264,code,binary_categorical,0,0.0,712651,2,REVIEW,requires user decision on inclusion
+b2pt2i265,int64,L2_base,b2pt2i265,code,nominal_categorical,0,0.0,712651,4,REVIEW,requires user decision on inclusion
+b2pt2i266,double,L2_base,b2pt2i266,code,nominal_categorical,712430,99.969,221,24,REVIEW,requires user decision on inclusion
+b2pt2i267,double,L2_base,b2pt2i267,code,nominal_categorical,709075,99.4982,3576,9,REVIEW,requires user decision on inclusion
+b2pt3c271,int64,L2_base,b2pt3c271,code,nominal_categorical,0,0.0,712651,3,REVIEW,requires user decision on inclusion
+b2pt3c272,double,L2_base,b2pt3c272,code,nominal_categorical,660871,92.7342,51780,20,REVIEW,requires user decision on inclusion
+b2pt3i273,double,L2_base,b2pt3i273,code,nominal_categorical,711460,99.8329,1191,3,REVIEW,requires user decision on inclusion
+l5_record_count,int64,audit,l5_record_count,boolean,record_presence,18415,2.584,694236,25,EXCLUDE,exclude from clustering candidate matrix
+l5_record_present,bool,audit,l5_record_present,boolean,record_presence,18415,2.584,694236,2,EXCLUDE,exclude from clustering candidate matrix
+opex_total_rs,int64,L5_agg,opex_total_rs,Rs,numeric_continuous_rs,18415,2.584,694236,11219,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_electricity_rs,double,L5_agg,opex_electricity_rs,Rs,numeric_continuous_rs,158973,22.3073,553678,2588,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_fuel_rs,double,L5_agg,opex_fuel_rs,Rs,numeric_continuous_rs,390436,54.7864,322215,2533,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_rental_fixed_assets_rs,double,L5_agg,opex_rental_fixed_assets_rs,Rs,numeric_continuous_rs,552278,77.4963,160373,881,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_communication_rs,double,L5_agg,opex_communication_rs,Rs,numeric_continuous_rs,113627,15.9443,599024,800,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_banking_commission_rs,double,L5_agg,opex_banking_commission_rs,Rs,numeric_continuous_rs,618918,86.8473,93733,1468,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_insurance_rs,double,L5_agg,opex_insurance_rs,Rs,numeric_continuous_rs,491404,68.9544,221247,2125,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+opex_subtotal_crosscheck_rs,int64,audit,opex_subtotal_crosscheck_rs,same as parent,audit_only,18415,2.584,694236,11219,EXCLUDE,exclude from clustering candidate matrix
+opex_distinct_items_count,int64,audit,opex_distinct_items_count,same as parent,audit_only,18415,2.584,694236,21,EXCLUDE,exclude from clustering candidate matrix
+l6_record_count,int64,audit,l6_record_count,boolean,record_presence,0,0.0,712651,19,EXCLUDE,exclude from clustering candidate matrix
+l6_record_present,bool,audit,l6_record_present,boolean,record_presence,0,0.0,712651,1,EXCLUDE,exclude from clustering candidate matrix
+receipts_component_sum_rs,double,L6_agg,receipts_component_sum_rs,Rs,numeric_continuous_rs,0,0.0,712651,13702,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+receipts_subtotal_crosscheck_rs,double,audit,receipts_subtotal_crosscheck_rs,same as parent,audit_only,36803,5.1642,675848,13755,EXCLUDE,exclude from clustering candidate matrix
+receipts_distinct_items_count,int64,audit,receipts_distinct_items_count,same as parent,audit_only,0,0.0,712651,14,EXCLUDE,exclude from clustering candidate matrix
+l7_record_count,int64,audit,l7_record_count,boolean,record_presence,601209,84.3623,111442,9,EXCLUDE,exclude from clustering candidate matrix
+l7_record_present,bool,audit,l7_record_present,boolean,record_presence,601209,84.3623,111442,2,EXCLUDE,exclude from clustering candidate matrix
+other_receipts_component_sum_rs,double,L7_agg,other_receipts_component_sum_rs,Rs,numeric_continuous_rs,613555,86.0947,99096,2559,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+grants_donations_component_sum_rs,double,L7_agg,grants_donations_component_sum_rs,Rs,numeric_continuous_rs,619732,86.9615,92919,2153,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+other_receipts_subtotal_crosscheck_rs,double,audit,other_receipts_subtotal_crosscheck_rs,same as parent,audit_only,613555,86.0947,99096,2559,EXCLUDE,exclude from clustering candidate matrix
+pct_receipts_761,double,L7_agg,pct_receipts_761,percent,numeric_continuous,712651,100.0,0,0,REVIEW,requires user decision on inclusion
+pct_receipts_762,double,L7_agg,pct_receipts_762,percent,numeric_continuous,712651,100.0,0,0,REVIEW,requires user decision on inclusion
+pct_receipts_763,double,L7_agg,pct_receipts_763,percent,numeric_continuous,712651,100.0,0,0,REVIEW,requires user decision on inclusion
+pct_receipts_764,double,L7_agg,pct_receipts_764,percent,numeric_continuous,712651,100.0,0,0,REVIEW,requires user decision on inclusion
+l8_record_count,int64,audit,l8_record_count,boolean,record_presence,0,0.0,712651,6,EXCLUDE,exclude from clustering candidate matrix
+l8_record_present,bool,audit,l8_record_present,boolean,record_presence,0,0.0,712651,1,EXCLUDE,exclude from clustering candidate matrix
+intermediate_consumption_market_rs,double,L8_agg,intermediate_consumption_market_rs,Rs,numeric_continuous_rs,4474,0.6278,708177,17061,REVIEW,requires user decision on inclusion
+output_market_rs,double,L8_agg,output_market_rs,Rs,numeric_continuous_rs,4474,0.6278,708177,11025,REVIEW,requires user decision on inclusion
+gross_value_added_market_rs,double,L8_agg,gross_value_added_market_rs,Rs,numeric_continuous_rs,4474,0.6278,708177,20076,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+taxes_on_production_rs,double,L8_agg,taxes_on_production_rs,Rs,numeric_continuous_rs,408640,57.3408,304011,1224,REVIEW,requires user decision on inclusion
+emoluments_non_market_rs,double,L8_agg,emoluments_non_market_rs,Rs,numeric_continuous_rs,709337,99.535,3314,714,REVIEW,requires user decision on inclusion
+intermediate_consumption_non_market_rs,double,L8_agg,intermediate_consumption_non_market_rs,Rs,numeric_continuous_rs,708177,99.3722,4474,2973,REVIEW,requires user decision on inclusion
+subtotal_non_market_rs,double,L8_agg,subtotal_non_market_rs,Rs,numeric_continuous_rs,708177,99.3722,4474,3587,REVIEW,requires user decision on inclusion
+net_value_added_non_market_rs,double,L8_agg,net_value_added_non_market_rs,Rs,numeric_continuous_rs,708177,99.3722,4474,715,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+pct_block7_761,double,L8_agg,pct_block7_761,percent,numeric_continuous,708400,99.4035,4251,648,REVIEW,requires user decision on inclusion
+pct_block7_762,double,L8_agg,pct_block7_762,percent,numeric_continuous,704060,98.7945,8591,2743,REVIEW,requires user decision on inclusion
+pct_block7_763,double,L8_agg,pct_block7_763,percent,numeric_continuous,712560,99.9872,91,73,REVIEW,requires user decision on inclusion
+pct_block7_764,double,L8_agg,pct_block7_764,percent,numeric_continuous,711010,99.7697,1641,880,REVIEW,requires user decision on inclusion
+l9_record_count,int64,audit,l9_record_count,boolean,record_presence,0,0.0,712651,7,EXCLUDE,exclude from clustering candidate matrix
+l9_record_present,bool,audit,l9_record_present,boolean,record_presence,0,0.0,712651,1,EXCLUDE,exclude from clustering candidate matrix
+employment_total_from_789,double,audit,employment_total_from_789,same as parent,audit_only,20784,2.9164,691867,83,EXCLUDE,exclude from clustering candidate matrix
+employment_total_from_components,double,audit,employment_total_from_components,same as parent,audit_only,20784,2.9164,691867,83,EXCLUDE,exclude from clustering candidate matrix
+employment_total_headcount,double,L9_agg,employment_total_headcount,count,numeric_discrete,20784,2.9164,691867,83,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+employment_working_owners,double,L9_agg,employment_working_owners,count,numeric_discrete,27841,3.9067,684810,17,REVIEW,requires user decision on inclusion
+employment_formal_hired,double,L9_agg,employment_formal_hired,count,numeric_discrete,710836,99.7453,1815,128,REVIEW,requires user decision on inclusion
+employment_informal_hired,double,L9_agg,employment_informal_hired,count,numeric_discrete,576733,80.9278,135918,92,REVIEW,requires user decision on inclusion
+employment_unpaid_family,double,L9_agg,employment_unpaid_family,count,numeric_discrete,579884,81.37,132767,16,REVIEW,requires user decision on inclusion
+employment_other_workers,double,L9_agg,employment_other_workers,count,numeric_discrete,709786,99.598,2865,27,REVIEW,requires user decision on inclusion
+employment_voluntary,double,L9_agg,employment_voluntary,count,numeric_discrete,707574,99.2876,5077,54,REVIEW,requires user decision on inclusion
+employment_contractor_based,double,L9_agg,employment_contractor_based,count,numeric_discrete,712410,99.9662,241,41,REVIEW,requires user decision on inclusion
+employment_shg_members,double,L9_agg,employment_shg_members,count,numeric_discrete,689512,96.7531,23139,49,REVIEW,requires user decision on inclusion
+employment_male_count,double,L9_agg,employment_male_count,count,numeric_discrete,20784,2.9164,691867,56,REVIEW,requires user decision on inclusion
+employment_female_count,double,L9_agg,employment_female_count,count,numeric_discrete,20784,2.9164,691867,57,REVIEW,requires user decision on inclusion
+employment_transgender_count,double,L9_agg,employment_transgender_count,count,numeric_discrete,20784,2.9164,691867,7,REVIEW,requires user decision on inclusion
+employment_full_time_count,double,L9_agg,employment_full_time_count,count,numeric_discrete,20784,2.9164,691867,83,REVIEW,requires user decision on inclusion
+employment_part_time_count,double,L9_agg,employment_part_time_count,count,numeric_discrete,20784,2.9164,691867,20,REVIEW,requires user decision on inclusion
+l10_record_count,int64,audit,l10_record_count,boolean,record_presence,516001,72.4058,196650,8,EXCLUDE,exclude from clustering candidate matrix
+l10_record_present,bool,audit,l10_record_present,boolean,record_presence,516001,72.4058,196650,2,EXCLUDE,exclude from clustering candidate matrix
+compensation_total_from_939,int64,audit,compensation_total_from_939,same as parent,audit_only,516001,72.4058,196650,5599,EXCLUDE,exclude from clustering candidate matrix
+compensation_total_from_components,int64,audit,compensation_total_from_components,same as parent,audit_only,516001,72.4058,196650,5599,EXCLUDE,exclude from clustering candidate matrix
+compensation_total_rs,int64,L10_agg,compensation_total_rs,Rs,numeric_continuous_rs,516001,72.4058,196650,5599,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+compensation_cash_kind_rs,int64,L10_agg,compensation_cash_kind_rs,Rs,numeric_continuous_rs,516001,72.4058,196650,3081,REVIEW,requires user decision on inclusion
+compensation_social_security_rs,double,L10_agg,compensation_social_security_rs,Rs,numeric_continuous_rs,710811,99.7418,1840,1288,REVIEW,requires user decision on inclusion
+compensation_welfare_rs,double,L10_agg,compensation_welfare_rs,Rs,numeric_continuous_rs,637271,89.4226,75380,2232,REVIEW,requires user decision on inclusion
+compensation_working_owner_cash_rs,double,L10_agg,compensation_working_owner_cash_rs,Rs,numeric_continuous_rs,639564,89.7443,73087,676,REVIEW,requires user decision on inclusion
+compensation_formal_hired_cash_rs,double,L10_agg,compensation_formal_hired_cash_rs,Rs,numeric_continuous_rs,710836,99.7453,1815,1283,REVIEW,requires user decision on inclusion
+compensation_informal_hired_cash_rs,double,L10_agg,compensation_informal_hired_cash_rs,Rs,numeric_continuous_rs,576733,80.9278,135918,2475,REVIEW,requires user decision on inclusion
+compensation_distinct_items_count,int64,audit,compensation_distinct_items_count,same as parent,audit_only,516001,72.4058,196650,6,EXCLUDE,exclude from clustering candidate matrix
+l11_record_count,int64,audit,l11_record_count,boolean,record_presence,13462,1.889,699189,12,EXCLUDE,exclude from clustering candidate matrix
+l11_record_present,bool,audit,l11_record_present,boolean,record_presence,13462,1.889,699189,2,EXCLUDE,exclude from clustering candidate matrix
+fixed_assets_owned_market_value_rs_from_1019,double,audit,fixed_assets_owned_market_value_rs_from_1019,same as parent,audit_only,14463,2.0295,698188,18298,EXCLUDE,exclude from clustering candidate matrix
+fixed_assets_owned_market_value_rs_from_components,double,audit,fixed_assets_owned_market_value_rs_from_components,same as parent,audit_only,14463,2.0295,698188,18298,EXCLUDE,exclude from clustering candidate matrix
+fixed_assets_owned_market_value_rs,double,L11_agg,fixed_assets_owned_market_value_rs,Rs,numeric_continuous_rs,14463,2.0295,698188,18298,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+fixed_assets_hired_market_value_rs,double,L11_agg,fixed_assets_hired_market_value_rs,Rs,numeric_continuous_rs,543692,76.2915,168959,5816,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+fixed_assets_net_additions_owned_rs,double,L11_agg,fixed_assets_net_additions_owned_rs,Rs (signed),numeric_continuous_rs_signed,568005,79.7031,144646,5889,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+fixed_assets_rent_payable_hired_rs,double,L11_agg,fixed_assets_rent_payable_hired_rs,Rs,numeric_continuous_rs,543826,76.3103,168825,887,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+fixed_assets_land_owned_market_value_rs,double,L11_agg,fixed_assets_land_owned_market_value_rs,Rs,numeric_continuous_rs,291735,40.9366,420916,5351,REVIEW,requires user decision on inclusion
+fixed_assets_land_hired_market_value_rs,double,L11_agg,fixed_assets_land_hired_market_value_rs,Rs,numeric_continuous_rs,585492,82.1569,127159,6145,REVIEW,requires user decision on inclusion
+fixed_assets_land_rent_payable_rs,double,L11_agg,fixed_assets_land_rent_payable_rs,Rs,numeric_continuous_rs,602374,84.5258,110277,840,REVIEW,requires user decision on inclusion
+fixed_assets_distinct_categories,int64,audit,fixed_assets_distinct_categories,same as parent,audit_only,13462,1.889,699189,10,EXCLUDE,exclude from clustering candidate matrix
+l12_record_count,int64,audit,l12_record_count,boolean,record_presence,638410,89.5824,74241,8,EXCLUDE,exclude from clustering candidate matrix
+l12_record_present,bool,audit,l12_record_present,boolean,record_presence,638410,89.5824,74241,2,EXCLUDE,exclude from clustering candidate matrix
+outstanding_loan_total_from_1119,double,audit,outstanding_loan_total_from_1119,Rs,audit_only,638415,89.5831,74236,7795,EXCLUDE,exclude from clustering candidate matrix
+outstanding_loan_total_from_components,double,audit,outstanding_loan_total_from_components,same as parent,audit_only,638413,89.5828,74238,7856,EXCLUDE,exclude from clustering candidate matrix
+outstanding_loan_total_rs,double,L12_agg,outstanding_loan_total_rs,Rs,numeric_continuous_rs,638413,89.5828,74238,7856,INCLUDE_WITH_TRANSFORMATION,include after transformation (log1p for Rs non-negative; signed log for net additions; scale after group-wise fit)
+outstanding_loan_interest_total_rs,double,L12_agg,outstanding_loan_interest_total_rs,Rs,numeric_continuous_rs,660136,92.631,52515,7953,REVIEW,requires user decision on inclusion
+loans_source_count,int64,L12_agg,loans_source_count,count,numeric_discrete,638410,89.5824,74241,5,REVIEW,requires user decision on inclusion
+loans_collateral_free_or_subsidized_any,bool,L12_agg,loans_collateral_free_or_subsidized_any,boolean,derived_binary,670651,94.1065,42000,3,REVIEW,requires user decision on inclusion
+loans_advanced_from_1129,double,audit,loans_advanced_from_1129,same as parent,audit_only,712651,100.0,0,0,EXCLUDE,exclude from clustering candidate matrix
+loans_advanced_from_components,double,audit,loans_advanced_from_components,same as parent,audit_only,712651,100.0,0,0,EXCLUDE,exclude from clustering candidate matrix
+loans_advanced_total_rs,double,L12_agg,loans_advanced_total_rs,Rs,numeric_continuous_rs,712651,100.0,0,0,EXCLUDE,exclude from clustering candidate matrix
+loans_advanced_interest_total_rs,double,L12_agg,loans_advanced_interest_total_rs,Rs,numeric_continuous_rs,712651,100.0,0,0,EXCLUDE,exclude from clustering candidate matrix
+ict_has_web_presence,bool,L15_agg,ict_has_web_presence,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_has_intranet,bool,L15_agg,ict_has_intranet,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_received_orders_internet,bool,L15_agg,ict_received_orders_internet,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_placed_orders_internet,bool,L15_agg,ict_placed_orders_internet,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_connection_narrowband,bool,L15_agg,ict_connection_narrowband,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_connection_fixed_broadband,bool,L15_agg,ict_connection_fixed_broadband,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_connection_mobile_broadband,bool,L15_agg,ict_connection_mobile_broadband,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_has_lan,bool,L15_agg,ict_has_lan,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_has_extranet,bool,L15_agg,ict_has_extranet,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1311,bool,L15_agg,ict_item_1311,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1312,bool,L15_agg,ict_item_1312,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1313,bool,L15_agg,ict_item_1313,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1314,bool,L15_agg,ict_item_1314,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1315,bool,L15_agg,ict_item_1315,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1316,bool,L15_agg,ict_item_1316,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1317,bool,L15_agg,ict_item_1317,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1318,bool,L15_agg,ict_item_1318,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1319,bool,L15_agg,ict_item_1319,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_recruitment_via_internet,bool,L15_agg,ict_recruitment_via_internet,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_staff_training,bool,L15_agg,ict_staff_training,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1323,bool,L15_agg,ict_item_1323,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+ict_item_1324,bool,L15_agg,ict_item_1324,boolean,derived_binary,390796,54.8369,321855,3,INCLUDE,include as-is
+l15_record_present,bool,audit,l15_record_present,boolean,record_presence,390796,54.8369,321855,2,EXCLUDE,exclude from clustering candidate matrix
+fixed_assets_land_net_additions_rs,double,L11_agg,fixed_assets_land_net_additions_rs,Rs,numeric_continuous_rs,706511,99.1384,6140,1338,REVIEW,requires user decision on inclusion

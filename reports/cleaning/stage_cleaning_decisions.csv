@@ -1,0 +1,29 @@
+column,observed_issue,treatment,affected_rows,effect_on_missingness
+b2i210,"708,193 NaN by Vol II skip (asked only when b2i209==1)",preserve NaN; add derived parent applicability indicator b2i209_applicable,708193,no change to b2i210 NaN; add new 0/1/NaN indicator
+b2i228-b2i233,"412,748 structural NaN + 3,021 applicable-but-unanswered",preserve NaN; add derived has_registration_type_response boolean,415769,unchanged on b2i228-233; add new disambiguating indicator
+b2i221,"712,454 NaN (asked only when b2i220==1; 197 exporters)",preserve NaN; keep for specialist export analysis,712454,unchanged
+"b2i225, b2i226",structural NaN for establishments with no problems reported,preserve NaN,varies,unchanged
+b2i215,"33 invalid (26 pre-1900 + 1 post-2025 + 6 zero) + 2,135 NaN",Stage 2.0 D3 decision already applied: derived tenure is NaN; b2i215_invalid_year_flag records reason,2168,no change
+b2i202a,"none - all 712,651 codes in official NIC-2008 2-digit range",no change,0,n/a
+"b2i201, 209, 213, 219, 220, 222, 223, 227","all values in {1, 2}; no stray codes",no change,0,n/a
+b2i217,"all 712,651 values in [1, 12]",no change,0,n/a
+b2i218,"all 712,651 values in [0, 24]",no change,0,n/a
+b2i214,"values in {1, 2, 3, 4} as expected",no change,0,n/a
+opex_total_rs,"max = 305,617,581 Rs (p99.9 = 3M); heavy right tail",preserve per Rule 8; RobustScaler handles the tail downstream,"all 694,236 reporters",unchanged
+receipts_component_sum_rs,"max = 204,149,333,435 Rs (single row; worth domain review)",preserve per Rule 8; flag the single 204-billion-Rs row for domain review but do NOT clip,1,unchanged
+gross_value_added_market_rs,"280 negative values (losses, median -1,797 Rs)",preserve per Rule 8; add derived has_negative_gva boolean flag,280,unchanged; add new 0/1 flag
+fixed_assets_net_additions_owned_rs,"13 negative values (disposals, median -2,000 Rs)",preserve per Rule 8,13,unchanged
+fixed_assets_owned_market_value_rs,"max = 9,808,949,690 Rs",preserve per Rule 8,"all 699,189 reporters",unchanged
+employment_total_headcount,"max = 2,111 (unusually large for unincorporated sector)",preserve; domain-review tag optional,"all 712,651",unchanged
+receipts_component_sum_rs,"36,796 rows with value 0",preserve; log1p(0) = 0 downstream; add has_zero_receipts flag for cohort analysis,36796,unchanged; add new 0/1 flag
+(derived) receipts_lt_opex,"37,538 reporters (5.4%) have receipts < opex",add derived receipts_lt_opex boolean flag (consistent with negative GVA),37538,n/a (new feature)
+loans_advanced_total_rs,100% NaN (Block 11.1 empty in raw source),drop from cleaned Enterprise Profiles,712651,column removed
+"loans_advanced_from_1129, loans_advanced_from_components, loans_advanced_interest_total_rs",100% NaN (same source gap),drop from cleaned Enterprise Profiles,712651,columns removed
+pct_receipts_761..764,100% NaN in the Phase-2 extraction,drop from cleaned Enterprise Profiles (already dropped in v1); keep raw b7 pct_block7_* columns in master only,712651,columns removed
+pct_block7_763,99.99% NaN; only 91 reporters,keep in cleaned profile (specialist audit); do not include in general clustering matrix,712560,unchanged
+net_value_added_non_market_rs,"99.37% NaN; 4,474 non-market reporters",keep in cleaned profile; specialist non-market analysis only,708177,unchanged
+fixed_assets_land_net_additions_rs,"99.14% NaN; 6,140 reporters (LOW_COVERAGE_REVIEW)",keep in cleaned profile; specialist use only,706511,unchanged
+parent-child skip audits,0 not-applicable-but-present anomalies across all verified relations,no cleaning,0,n/a
+"GVA, NVA, 1019, 1119, 939, 789 invariants",100% exact match across all reporters; max discrepancy 0 Rs,no cleaning,0,n/a
+"b2i204, b2i205, b2i206, b2i207","sensitive attributes (gender, education, training, social group)",exclude from cleaned Enterprise Profiles (unchanged from v1); preserved only in canonical master for later fairness analysis,712651,already excluded in v1
+mlt,survey multiplier; NOT a clustering feature,keep in cleaned profile as metadata; exclude from any clustering matrix,712651,n/a

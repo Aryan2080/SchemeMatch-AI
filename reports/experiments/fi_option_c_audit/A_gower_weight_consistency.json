@@ -1,0 +1,7 @@
+{
+  "numerator_uses_weights_vector": true,
+  "denominator_uses_same_weights_vector": true,
+  "weighted_share_denominator_matches_sum_of_weights_vector": true,
+  "weights_exclude_zero_variance_features_from_both_numerator_and_denominator": true,
+  "documented_in_gower_py_compute_gower_pairwise_lines": "213-280"
+}

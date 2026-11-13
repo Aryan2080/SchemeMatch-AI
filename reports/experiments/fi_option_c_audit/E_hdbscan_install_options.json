@@ -1,0 +1,22 @@
+{
+  "option_1_pypi_hdbscan_standalone": {
+    "command": "pip install hdbscan",
+    "description": "Standalone HDBSCAN package (McInnes et al.). Pure Python, requires Cython extensions.",
+    "risk": "sandbox classifier previously DENIED pip install; re-attempt requires user approval"
+  },
+  "option_2_scikit_learn_builtin_hdbscan": {
+    "command": "pip install \"scikit-learn>=1.3\"",
+    "description": "scikit-learn 1.3+ ships a built-in HDBSCAN. Simpler dependency surface.",
+    "risk": "same sandbox classifier denial applies; also installs scipy which is already present"
+  },
+  "option_3_local_wheel": {
+    "command": "pip install --no-deps path/to/local/hdbscan.whl",
+    "description": "Pre-downloaded wheel from an approved local path.",
+    "risk": "requires user to provide a verified wheel"
+  },
+  "option_4_not_recommended_numpy_implementation": {
+    "command": "n/a",
+    "description": "Implement HDBSCAN from scratch in numpy.",
+    "risk": "HIGH \u2014 HDBSCAN has many subtle algorithmic details (core-distance, mutual reachability, MST, condensed tree, stability); correctness hard to validate without reference."
+  }
+}

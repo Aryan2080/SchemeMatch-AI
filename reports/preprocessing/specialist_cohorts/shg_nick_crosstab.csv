@@ -1,0 +1,26 @@
+cohort,state,n_rows,pct_within_cohort_unweighted,mlt_sum,pct_within_cohort_weighted
+L2 total,neither_shg_nor_nick,686754,96.3661,8066499610.0,96.0998
+L2 total,shg_only,0,0.0,0.0,0.0
+L2 total,nick_only,2760,0.3873,30231062.0,0.3602
+L2 total,shg_and_nick,23137,3.2466,297145996.0,3.54
+L2 total,TOTAL,712651,100.0,8393876668.0,100.0
+CORE_3 included,neither_shg_nor_nick,683494,99.0939,8029552707.0,99.0904
+CORE_3 included,shg_only,0,0.0,0.0,0.0
+CORE_3 included,nick_only,2738,0.397,30161676.0,0.3722
+CORE_3 included,shg_and_nick,3512,0.5092,43542147.0,0.5373
+CORE_3 included,TOTAL,689744,100.0,8103256530.0,100.0
+CORE_3 excluded,neither_shg_nor_nick,3260,14.2315,36946903.0,12.7131
+CORE_3 excluded,shg_only,0,0.0,0.0,0.0
+CORE_3 excluded,nick_only,22,0.096,69386.0,0.0239
+CORE_3 excluded,shg_and_nick,19625,85.6725,253603849.0,87.263
+CORE_3 excluded,TOTAL,22907,100.0,290620138.0,100.0
+CORE_6 included,neither_shg_nor_nick,661883,99.1555,7719448340.0,99.1515
+CORE_6 included,shg_only,0,0.0,0.0,0.0
+CORE_6 included,nick_only,2719,0.4073,29766668.0,0.3823
+CORE_6 included,shg_and_nick,2918,0.4371,36290816.0,0.4661
+CORE_6 included,TOTAL,667520,100.0,7785505824.0,100.0
+CORE_6 excluded,neither_shg_nor_nick,24871,55.1085,347051270.0,57.046
+CORE_6 excluded,shg_only,0,0.0,0.0,0.0
+CORE_6 excluded,nick_only,41,0.0908,464394.0,0.0763
+CORE_6 excluded,shg_and_nick,20219,44.8007,260855180.0,42.8777
+CORE_6 excluded,TOTAL,45131,100.0,608370844.0,100.0

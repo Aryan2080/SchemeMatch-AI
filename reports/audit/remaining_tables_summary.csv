@@ -1,0 +1,10 @@
+table,file_size_mb,n_rows,n_cols,n_unique_keys,rows_per_key_avg,coverage_of_L2_pct,orphan_keys,recommendation
+asuseL1,53.28,729054,21,729054,1.0,100.0,16403,INCLUDE — for frame diagnostics only
+asuseL4,184.27,2894175,17,691558,4.185,97.04,0,REVIEW — operating-expense candidate
+asuseL5,262.04,4497572,16,694236,6.478,97.416,0,REVIEW — potentially input/raw-materials
+asuseL8,151.04,2459852,16,712651,3.452,100.0,0,REVIEW — potentially inventories or GVA components
+asuseL10,40.53,683196,16,196650,3.474,27.594,0,REVIEW — potentially employment supplementary
+asuseL13,3.17,49596,16,24130,2.055,3.386,0,LIKELY EXCLUDE — meta / summary
+asuseL14,98.87,1656109,16,471099,3.515,66.105,0,REVIEW — expense block
+asuseL15,32.32,321855,38,321855,1.0,45.163,0,LIKELY INCLUDE — enterprise characteristics
+asuseL16,131.41,2124575,16,708223,3.0,99.372,46,REVIEW — remarks or supplementary

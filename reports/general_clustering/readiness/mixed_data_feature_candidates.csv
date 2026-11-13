@@ -1,0 +1,16 @@
+candidate_feature,kind,pre_transform,rationale,notes
+receipts_component_sum_rs,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+employment_total_headcount,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+tenure_under_current_owner_at_location,continuous,sqrt_nonneg,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+opex_total_rs,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+gross_value_added_market_rs,continuous,signed_log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+fixed_assets_owned_market_value_rs,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
+ownership_form,nominal,none (nominal 6-level code),"Enterprise ownership — proprietary, partnership, SHG, etc.",6 levels in Vol II. Do NOT concatenate with ownership_form one-hot derivatives; one representation only.
+nic_section (derived from b2i202a),nominal,none (21-level NIC-2008 section A-U),Industry classification; 21 nominal levels,"Use nic_section crosswalk, NOT the full 2-digit nic_division (88 levels; too granular for K-Prototypes)."
+b2i209,nominal,none (3-level code: market / non-market / NPISH),Economic activity type,Keep as nominal; treats non-market distinctly
+b2i227,nominal,none (binary registration: any / none),Registration status,Binary code; keep nominal
+b2i222,nominal,none (binary: uses computer),ICT indicator,Binary; could also be grouped under specialist ICT cohort
+b2i223,nominal,none (binary: uses internet),ICT indicator,
+(b2i211 banking),nominal — EXCLUDED,n/a,Specialist FI feature; not general,Used in FI Option B only
+(b2i220 exporter),nominal — EXCLUDED,n/a,Zero-variance on FI cohort; low signal on general population,Open — Stage 1 may re-evaluate
+(nic_division 88-level),nominal — EXCLUDED,n/a,Too granular; use nic_section instead,88 levels would overwhelm K-Prototypes mode statistic

@@ -1,0 +1,13 @@
+{
+  "majority_class_prediction_procedure": "For each unique cluster label (optionally including -1), compute the majority class (SHG=1 vs NKO=0) on the rows assigned to that cluster. Every row then gets the predicted class of its cluster. Noise handling varies by policy:",
+  "policies": {
+    "exclude_noise": "Drop noise rows entirely before computing majority maps and accuracy. n_predicted < 8000 (= n_valid). Reported balanced_accuracy ignores noise.",
+    "majority_from_noise": "Treat noise (-1) as its own 'cluster' and assign all noise rows its majority class. All 8000 rows are predicted.",
+    "noise_predicted_as_dataset_majority": "Build majority maps from non-noise rows only, then assign noise rows to the DATASET's majority class (SHG). All 8000 rows are predicted."
+  },
+  "notes": [
+    "Raw accuracy inflated by class imbalance (SHG = 89.05%). Balanced accuracy is a more honest view.",
+    "Baseline for majority-only classifier: raw_acc = 0.8905; balanced_acc = 0.5 (by definition).",
+    "Cram\u00e9r's V is symmetric; range [0, 1]; measures association on the contingency table."
+  ]
+}

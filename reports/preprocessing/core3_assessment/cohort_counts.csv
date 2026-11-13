@@ -1,0 +1,7 @@
+cohort,n_rows,pct_of_L2
+CORE_3 included,689744,96.7857
+CORE_3 excluded,22907,3.2143
+L2 total,712651,100.0
+  (diagnostic) receipts_component_sum_rs null count,0,0.0
+  (diagnostic) employment_total_headcount null count,20784,2.9164
+  (diagnostic) tenure_under_current_owner_at_location null count,2168,0.3042

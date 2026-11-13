@@ -1,0 +1,7 @@
+track,split,n_rows,n_features_scaled,n_cols_total
+CORE_3,Discovery,475971,3,7
+CORE_3,Validation,101994,3,7
+CORE_3,Holdout (SEALED),101994,n/a,n/a (not built)
+CORE_6,Discovery,463255,6,10
+CORE_6,Validation,99255,6,10
+CORE_6,Holdout (SEALED),99373,n/a,n/a (not built)

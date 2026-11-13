@@ -1,0 +1,5 @@
+matrix,inclusion,applicable,non_applicable,comp_nonnull,HWE_and_comp_nonnull,HWE_and_comp_missing,nonHWE_and_comp_nonnull
+hwe_comp,"all 712,651 rows kept row-aligned to L2",136600,576051,196650,136600,0,60050
+ict_detailed,"all 712,651 rows (L5 reporters are non-null across all 22; others all-null)",321855,390796,n/a,n/a,n/a,n/a
+loans,"all 712,651 rows; 10.4% with outstanding_loan non-null",74238,638413,n/a,n/a,n/a,n/a
+non_market,"all 712,651 rows; 4,474 non-market (0.6%)",4474,708177,n/a,n/a,n/a,n/a

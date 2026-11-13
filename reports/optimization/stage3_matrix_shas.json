@@ -1,0 +1,12 @@
+{
+  "core3": {
+    "discovery": "f56fd69046cd9e8f",
+    "validation": "46f7955aafb44509",
+    "scaler": "571c28a1fb55a398"
+  },
+  "core6": {
+    "discovery": "3b6279775b796270",
+    "validation": "a4ee6bd49f40d8da",
+    "scaler": "113ebab2a2cbcfdd"
+  }
+}

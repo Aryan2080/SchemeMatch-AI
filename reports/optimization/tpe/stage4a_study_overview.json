@@ -1,0 +1,194 @@
+{
+  "core3": {
+    "track": "core3",
+    "n_trials": 50,
+    "n_complete": 50,
+    "n_rejected": 0,
+    "best_value": 0.3344997207462266,
+    "best_params": {
+      "batch_size": 651,
+      "max_iter": 170,
+      "tol": 3.819820267172122e-05,
+      "reassignment_ratio": 0.061299106514156966,
+      "max_no_improvement": 10
+    },
+    "wall_seconds": 59.301965399994515,
+    "matrix_sha_discovery": "f56fd69046cd9e8f",
+    "storage_path": "models\\optimized\\tpe\\stage4a_core3.sqlite",
+    "sampler_seed": 20261400,
+    "optuna_version": "4.9.0",
+    "finalists": [
+      {
+        "track": "core3",
+        "trial_number": 41,
+        "objective_value_silhouette": 0.3344997207462266,
+        "eval_inertia_per_obs": 0.9260330114581796,
+        "batch_size": 651,
+        "max_iter": 170,
+        "tol": 3.819820267172122e-05,
+        "reassignment_ratio": 0.061299106514156966,
+        "max_no_improvement": 10,
+        "n_iter": 14,
+        "min_cluster_size": 6855,
+        "fit_seconds": 0.4195060000056401,
+        "matrix_sha_discovery": "f56fd69046cd9e8f",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      },
+      {
+        "track": "core3",
+        "trial_number": 1,
+        "objective_value_silhouette": 0.32918020606925313,
+        "eval_inertia_per_obs": 0.9308480129327945,
+        "batch_size": 753,
+        "max_iter": 304,
+        "tol": 6.304004207239405e-06,
+        "reassignment_ratio": 0.01526114345005214,
+        "max_no_improvement": 30,
+        "n_iter": 49,
+        "min_cluster_size": 6853,
+        "fit_seconds": 0.6389091000019107,
+        "matrix_sha_discovery": "f56fd69046cd9e8f",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      },
+      {
+        "track": "core3",
+        "trial_number": 46,
+        "objective_value_silhouette": 0.3216112925369682,
+        "eval_inertia_per_obs": 0.9272132459533653,
+        "batch_size": 382,
+        "max_iter": 125,
+        "tol": 2.7935950895882935e-05,
+        "reassignment_ratio": 0.0799325902247874,
+        "max_no_improvement": 13,
+        "n_iter": 20,
+        "min_cluster_size": 6855,
+        "fit_seconds": 0.4938677999889478,
+        "matrix_sha_discovery": "f56fd69046cd9e8f",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      }
+    ]
+  },
+  "core6": {
+    "track": "core6",
+    "n_trials": 50,
+    "n_complete": 50,
+    "n_rejected": 0,
+    "best_value": 0.2491212158008328,
+    "best_params": {
+      "batch_size": 488,
+      "max_iter": 447,
+      "tol": 0.0005494580250549677,
+      "reassignment_ratio": 0.0016753044897867273,
+      "max_no_improvement": 29
+    },
+    "wall_seconds": 87.24788299998909,
+    "matrix_sha_discovery": "3b6279775b796270",
+    "storage_path": "models\\optimized\\tpe\\stage4a_core6.sqlite",
+    "sampler_seed": 20261400,
+    "optuna_version": "4.9.0",
+    "finalists": [
+      {
+        "track": "core6",
+        "trial_number": 38,
+        "objective_value_silhouette": 0.2491212158008328,
+        "eval_inertia_per_obs": 2.570311607841591,
+        "batch_size": 488,
+        "max_iter": 447,
+        "tol": 0.0005494580250549677,
+        "reassignment_ratio": 0.0016753044897867273,
+        "max_no_improvement": 29,
+        "n_iter": 73,
+        "min_cluster_size": 6631,
+        "fit_seconds": 0.6229942999925697,
+        "matrix_sha_discovery": "3b6279775b796270",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      },
+      {
+        "track": "core6",
+        "trial_number": 42,
+        "objective_value_silhouette": 0.24722424310496338,
+        "eval_inertia_per_obs": 2.5722984958364474,
+        "batch_size": 528,
+        "max_iter": 425,
+        "tol": 0.0009468017463236356,
+        "reassignment_ratio": 0.0017427723725040537,
+        "max_no_improvement": 27,
+        "n_iter": 70,
+        "min_cluster_size": 6631,
+        "fit_seconds": 0.580467799998587,
+        "matrix_sha_discovery": "3b6279775b796270",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      },
+      {
+        "track": "core6",
+        "trial_number": 35,
+        "objective_value_silhouette": 0.24672268967641336,
+        "eval_inertia_per_obs": 2.5847809484697546,
+        "batch_size": 302,
+        "max_iter": 468,
+        "tol": 0.000292308042390571,
+        "reassignment_ratio": 0.0049300492363807576,
+        "max_no_improvement": 28,
+        "n_iter": 58,
+        "min_cluster_size": 6632,
+        "fit_seconds": 0.8001687999931164,
+        "matrix_sha_discovery": "3b6279775b796270",
+        "optuna_version": "4.9.0",
+        "sampler_config": {
+          "type": "TPESampler",
+          "seed": 20261400,
+          "n_startup_trials": 10,
+          "multivariate": true,
+          "group": true,
+          "warn_independent_sampling": false,
+          "constant_liar": false
+        }
+      }
+    ]
+  }
+}

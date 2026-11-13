@@ -1,0 +1,51 @@
+track,trial_number,state,value,batch_size,max_iter,tol,reassignment_ratio,max_no_improvement,attr_converged,attr_eval_inertia_per_obs,attr_fit_seconds,attr_min_cluster_size,attr_n_iter,attr_n_nonempty,attr_rejected,attr_error
+core3,0,COMPLETE,0.31711083240103816,304,364,7.516257192287709e-06,0.06895527060331315,12,False,0.9439055528420391,0.7849180999910459,6854.0,40.0,5.0,False,
+core3,1,COMPLETE,0.32918020606925313,753,304,6.304004207239405e-06,0.01526114345005214,30,False,0.9308480129327945,0.6389091000019107,6853.0,49.0,5.0,False,
+core3,2,COMPLETE,0.3211711799815452,2203,461,0.00012721705471848349,0.003323591226108503,7,False,0.9316362269711774,0.574508199992124,6855.0,20.0,5.0,False,
+core3,3,COMPLETE,-1.0,392,120,2.243780741261817e-05,0.02982966537682936,8,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,4,COMPLETE,-1.0,3453,434,2.0341732601676206e-05,0.005743205059012938,27,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,5,COMPLETE,-1.0,2016,244,0.0004357582365114216,0.0043641796691524844,7,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,6,COMPLETE,-1.0,277,112,1.207792906313965e-06,0.0015803159448665547,15,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,7,COMPLETE,-1.0,425,220,8.948459831901598e-05,0.020937291683467127,25,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,8,COMPLETE,-1.0,1325,469,6.150746090761901e-06,0.020492129349720056,12,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,9,COMPLETE,-1.0,3609,201,0.0006829380350345038,0.0037103866990041636,12,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,10,COMPLETE,-1.0,1005,267,7.522571998000299e-06,0.0077467568334986334,24,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,11,COMPLETE,0.3195774011023916,2263,489,0.00013398908273005574,0.004367290007241533,7,False,0.9444370727787265,0.5623977999930503,6854.0,13.0,5.0,False,
+core3,12,COMPLETE,-1.0,499,323,3.887993129533182e-06,0.02555903143857384,30,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,13,COMPLETE,-1.0,964,423,0.000531023274501601,0.0013037343811853144,8,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,14,COMPLETE,-1.0,4050,336,7.794784599471309e-05,0.022214708043220795,15,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,15,COMPLETE,-1.0,3118,424,4.832362149887687e-05,0.0020180484441383786,17,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,16,COMPLETE,-1.0,3975,410,4.62521059173885e-06,0.00517960593361121,5,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,17,COMPLETE,-1.0,842,429,4.1986520220613414e-05,0.024440298808818896,25,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,18,COMPLETE,-1.0,1010,357,3.0175889722931877e-06,0.0013549296825404085,29,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,19,COMPLETE,-1.0,1294,402,0.00048540833682386204,0.01913976227723145,9,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,20,COMPLETE,-1.0,859,476,1.730842462219855e-05,0.0023877514131747006,13,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,21,COMPLETE,-1.0,3878,428,0.00035102565425820966,0.004039526005567098,9,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,22,COMPLETE,-1.0,2575,463,0.00010976356040772869,0.0029819686241267613,5,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,23,COMPLETE,-1.0,2000,429,4.0307452015152446e-05,0.005721833107785234,12,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,24,COMPLETE,-1.0,1534,151,1.3954240584958192e-06,0.051151731779034273,25,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,25,COMPLETE,-1.0,1214,286,1.1123634785926736e-06,0.015328514653047054,29,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,26,COMPLETE,-1.0,2227,184,8.262265941177447e-05,0.02268786487474985,25,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,27,COMPLETE,-1.0,1279,479,2.9342847282950348e-05,0.006235534647790281,6,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,28,COMPLETE,-1.0,275,386,8.829014208887262e-06,0.004835283943468653,29,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,29,COMPLETE,-1.0,1068,346,5.8877162168658465e-05,0.006219066249152187,30,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,30,COMPLETE,-1.0,3226,111,0.0008285077801704225,0.0036373357885521747,27,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,31,COMPLETE,-1.0,531,342,4.855694612086077e-06,0.04364391882524997,16,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,32,COMPLETE,-1.0,272,378,2.2189654405913248e-05,0.06012542417817502,9,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,33,COMPLETE,-1.0,269,440,6.316027183939755e-06,0.010193599489806937,13,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,34,COMPLETE,-1.0,562,447,1.1382093232426006e-06,0.09979060896565364,11,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,35,COMPLETE,-1.0,1358,472,0.000195213534833175,0.004719095026742551,14,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,36,COMPLETE,-1.0,424,274,1.5645722400122408e-06,0.03066068250030376,5,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,37,COMPLETE,-1.0,3399,474,0.0004669741904441713,0.002987469406400803,29,,,,,,,,"Unable to allocate 12.7 MiB for an array with shape (333180, 5) and data type float64"
+core3,38,COMPLETE,-1.0,1094,497,0.0002812794021581056,0.005982082937414093,6,,,,,,,,"Unable to allocate 38.1 MiB for an array with shape (333180, 5, 3) and data type float64"
+core3,39,COMPLETE,-1.0,625,288,1.5087778268392643e-05,0.010505731881434204,29,,,,,,,,"Unable to allocate 7.63 MiB for an array with shape (333180, 3) and data type float64"
+core3,40,COMPLETE,-1.0,256,372,6.667562030334228e-06,0.0732647495716875,15,,,,,,,,"Unable to allocate 7.63 MiB for an array with shape (333180, 3) and data type float64"
+core3,41,COMPLETE,0.3344997207462266,651,170,3.819820267172122e-05,0.061299106514156966,10,False,0.9260330114581796,0.4195060000056401,6855.0,14.0,5.0,False,
+core3,42,COMPLETE,0.32121244322141723,560,191,0.00020917284706582602,0.03457544883853251,8,False,0.9309002445362292,0.5041043999954127,6852.0,21.0,5.0,False,
+core3,43,COMPLETE,0.32132769650194554,797,204,0.000182059140577835,0.07500336440161276,11,False,0.9313898652093486,0.5351756000018213,6854.0,27.0,5.0,False,
+core3,44,COMPLETE,0.31759891635706416,1138,178,6.884916891741542e-05,0.040712524734187946,13,False,0.9309828932467517,0.5468938999983948,6855.0,26.0,5.0,False,
+core3,45,COMPLETE,0.30229011583774196,407,247,0.00013517515865611073,0.027230943263362787,5,False,0.9560027783288028,0.46263569999428,6819.0,10.0,5.0,False,
+core3,46,COMPLETE,0.3216112925369682,382,125,2.7935950895882935e-05,0.0799325902247874,13,False,0.9272132459533653,0.4938677999889478,6855.0,20.0,5.0,False,
+core3,47,COMPLETE,0.30167705046474735,508,112,1.2074153926356898e-05,0.07209820483955558,12,False,0.9554293432731292,0.5629801000031875,6854.0,15.0,5.0,False,
+core3,48,COMPLETE,0.3081685728688025,667,182,0.0007449921293947478,0.07842758676507812,8,False,0.9519669492124829,0.20895939999900293,6852.0,13.0,5.0,False,
+core3,49,COMPLETE,0.31773823535627493,397,138,0.00010877759204957433,0.06313043174651613,14,False,0.9422140906116446,0.18378819999634288,6853.0,45.0,5.0,False,

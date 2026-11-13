@@ -1,0 +1,9 @@
+{
+  "n_pairs_sampled": 49998,
+  "range_A_full_observed": 2.0,
+  "range_B_half_observed": 1.0,
+  "range_C_p02_p98": 1e-09,
+  "spearman_B_vs_A": 0.9999992340622844,
+  "spearman_C_vs_A": 0.9999992340622844,
+  "policy_recommendation": "Policy A (full observed range, max-min) is the most defensible for a Gower-semantics-consistent dissimilarity on a concentrated integer count. Policy B (current, max-min \u00d7 0.5) is NOT the standard Gower semantics and doubles the typical contribution of this feature. Policy C (p02-p98 trimmed) is a defensible alternative only if the extremes are considered noisy, which the data does NOT support here (value distribution is a discrete count with legitimate tail values; no evidence of data-entry noise)."
+}
