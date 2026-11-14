@@ -1,0 +1,66 @@
+{
+  "categorical_features": [
+    "ownership_form",
+    "nic_section",
+    "b2i227",
+    "b2i222",
+    "b2i223"
+  ],
+  "categorical_indices": [6, 7, 8, 9, 10],
+  "categorical_mapping_metadata_id": "reports/general_clustering/stage4b_phase1/stage4b_categorical_feature_manifest_v1.csv",
+  "expected_dtypes": {
+    "b2i222": "string_values",
+    "b2i223": "string_values",
+    "b2i227": "string_values",
+    "employment_total_headcount__scaled": "float64",
+    "fixed_assets_owned_market_value_rs__scaled": "float64",
+    "gross_value_added_market_rs__scaled": "float64",
+    "nic_section": "string_values",
+    "opex_total_rs__scaled": "float64",
+    "ownership_form": "string_values",
+    "receipts_component_sum_rs__scaled": "float64",
+    "tenure_under_current_owner_at_location__scaled": "float64"
+  },
+  "exclusions": [
+    "b2i209",
+    "b2i210",
+    "sensitive/contextual attributes",
+    "composite identifiers",
+    "administrative codes",
+    "mlt"
+  ],
+  "feature_order": [
+    "receipts_component_sum_rs__scaled",
+    "employment_total_headcount__scaled",
+    "tenure_under_current_owner_at_location__scaled",
+    "opex_total_rs__scaled",
+    "gross_value_added_market_rs__scaled",
+    "fixed_assets_owned_market_value_rs__scaled",
+    "ownership_form",
+    "nic_section",
+    "b2i227",
+    "b2i222",
+    "b2i223"
+  ],
+  "numerical_features": [
+    "receipts_component_sum_rs__scaled",
+    "employment_total_headcount__scaled",
+    "tenure_under_current_owner_at_location__scaled",
+    "opex_total_rs__scaled",
+    "gross_value_added_market_rs__scaled",
+    "fixed_assets_owned_market_value_rs__scaled"
+  ],
+  "scaler_metadata_id": "reports/general_clustering/stage1b_scaler_parameters.csv#CORE_6",
+  "schema_id": "stage4b_core6_mixed_schema_v1",
+  "schema_version": 1,
+  "transformation_metadata_id": "reports/general_clustering/stage1b_matrix_preparation_v1.md#CORE_6",
+  "validation_constraints": {
+    "categorical_codes": "nominal strings; no ordinal interpretation or pooling",
+    "categorical_indices": [6, 7, 8, 9, 10],
+    "categorical_values": "non-empty strings; exact membership in supplied mapping",
+    "columns": "exact names and order; no extra model features",
+    "keys": "separate sidecar; exact order alignment required by default",
+    "numeric_dtype": "float64",
+    "numeric_values": "finite; no coercion or imputation"
+  }
+}
