@@ -1,0 +1,294 @@
+{
+  "target_population": "population_scope == GENERAL_CORE3 AND core6_eligible == True",
+  "counts_from_manifest": {
+    "HOLDOUT": 99373,
+    "DISCOVERY": 463255,
+    "VALIDATION": 99255
+  },
+  "audited_feature_splits_only": {
+    "DISCOVERY": {
+      "rows": 463255,
+      "rows_with_any_missing": 0,
+      "rows_with_any_invalid": 0,
+      "rows_with_any_missing_or_invalid": 0,
+      "rows_valid_on_all_six": 463255
+    },
+    "VALIDATION": {
+      "rows": 99255,
+      "rows_with_any_missing": 0,
+      "rows_with_any_invalid": 0,
+      "rows_with_any_missing_or_invalid": 0,
+      "rows_valid_on_all_six": 99255
+    }
+  },
+  "holdout_feature_values_accessed": false,
+  "holdout_feature_values_materialized": false,
+  "b2i210_included": false,
+  "percentages": "Unweighted sample proportions within each split; not survey-weighted population estimates.",
+  "rare_definition": "Count < 50 OR < 1% of non-missing, valid responses within the split.",
+  "population_coverage_limit": "Coverage loss is quantified separately for Discovery and Validation. Holdout missingness is unknown by design and is not estimated.",
+  "complete_case_rows_valid_for_all_six": {
+    "DISCOVERY": 463255,
+    "VALIDATION": 99255
+  },
+  "additional_rows_lost_to_at_least_one_missing_feature": {
+    "DISCOVERY": 0,
+    "VALIDATION": 0
+  },
+  "additional_rows_lost_to_at_least_one_invalid_feature": {
+    "DISCOVERY": 0,
+    "VALIDATION": 0
+  },
+  "additional_rows_lost_to_missing_or_invalid": {
+    "DISCOVERY": 0,
+    "VALIDATION": 0
+  },
+  "integrity_before": {
+    "master_sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+    "stage1a_manifest_sha256": "f89eed2d35d17ea2872830c27a8eccba878490c52481bb5b0ae60b6befce8a7f",
+    "stage1a_config_master_sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+    "stage1a_config_manifest_sha256": "f89eed2d35d17ea2872830c27a8eccba878490c52481bb5b0ae60b6befce8a7f",
+    "five_canonical_artifacts": {
+      "master_establishment.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\master_establishment.parquet",
+        "sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+        "historical_prefix_match": "6730bb63a11807a0"
+      },
+      "SchemeMatch_Clustering_Matrix_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\final_outputs\\SchemeMatch_Clustering_Matrix_v1.parquet",
+        "sha256": "069d9935a4e5ccc4066e16f2321d32c0468fd11e7c3154449f56098cf2079534",
+        "historical_prefix_match": "069d9935a4e5ccc4"
+      },
+      "SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\cleaned\\SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet",
+        "sha256": "f4ca86f64b938c46655dad3acfe443cb3e0c6275cba7429af546af8315b1f481",
+        "historical_prefix_match": "f4ca86f64b938c46"
+      },
+      "SchemeMatch_Enterprise_Profiles_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\final_outputs\\SchemeMatch_Enterprise_Profiles_v1.parquet",
+        "sha256": "4872aaa22d90d44c9d6ee230bd60fdc36b79510c5906316a7966741a497acbca",
+        "historical_prefix_match": "4872aaa22d90d44c"
+      },
+      "SchemeMatch_FI_OptionB_Matrix_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\preprocessing\\SchemeMatch_FI_OptionB_Matrix_v1.parquet",
+        "sha256": "2622ffb2d89893eb32b38441d5625c99cddd52fc224ffbd05530b398f06f943b",
+        "historical_prefix_match": "2622ffb2d89893eb"
+      }
+    },
+    "raw_csv_baseline": {
+      "asuseL1.csv": {
+        "size_bytes": 53284970,
+        "sha256": "7576a395be2a6166bb5bce5716dcdf1b3b1125add445f516f591ad76deaf4990",
+        "matches_baseline": true
+      },
+      "asuseL10.csv": {
+        "size_bytes": 40525625,
+        "sha256": "96a56b196616913912ccab4111a712a8a7ec075747129eeeffbb33647e08406f",
+        "matches_baseline": true
+      },
+      "asuseL11.csv": {
+        "size_bytes": 278244748,
+        "sha256": "0c514dcbba7f3d754bcc8400d3e3b93b2f1b3a68f264e68fc6f27516b5328fcc",
+        "matches_baseline": true
+      },
+      "asuseL12.csv": {
+        "size_bytes": 12917111,
+        "sha256": "31acbdc5700f17594198102172743e44a9e6365c987a1d5ec9d99de5d73180bf",
+        "matches_baseline": true
+      },
+      "asuseL13.csv": {
+        "size_bytes": 3169418,
+        "sha256": "124015c376c99d4f7cfded10c5afc50bc26dda4f41fee9674f6825b76fd3fd18",
+        "matches_baseline": true
+      },
+      "asuseL14.csv": {
+        "size_bytes": 98866547,
+        "sha256": "1beb86ec903f0af5b5cc738feacddd826c7eb9c4ba7dd6a737c4f0572b7cdfed",
+        "matches_baseline": true
+      },
+      "asuseL15.csv": {
+        "size_bytes": 32317705,
+        "sha256": "023c063179f62cff6c8e4b22b389a91c7e57b98fe52b9e692989767e5c2a137e",
+        "matches_baseline": true
+      },
+      "asuseL16.csv": {
+        "size_bytes": 131414567,
+        "sha256": "2c32605195c8aac482eb950e3fdbb29c32fec1a5460aee1af3ac7c1932067efd",
+        "matches_baseline": true
+      },
+      "asuseL2.csv": {
+        "size_bytes": 98457543,
+        "sha256": "fc7d6e8470cab17e16a7ba1686143fab139ef809c28631c249f5e27745da2a07",
+        "matches_baseline": true
+      },
+      "asuseL3.csv": {
+        "size_bytes": 61451667,
+        "sha256": "c95772329aa92ffb42cbb97001ffe76a82a609988b9e5a43c65d42e10d507c0c",
+        "matches_baseline": true
+      },
+      "asuseL4.csv": {
+        "size_bytes": 184273081,
+        "sha256": "67b504e99e2d13a3fdc942fa4adae27718628e7e24345981114e1c78b29b1842",
+        "matches_baseline": true
+      },
+      "asuseL5.csv": {
+        "size_bytes": 262035551,
+        "sha256": "21c22c1437df6032158e861f8a05c766932e86edc9b8ba51ba0916f4be808a7d",
+        "matches_baseline": true
+      },
+      "asuseL6.csv": {
+        "size_bytes": 268383911,
+        "sha256": "ff6c425e5b5be68626a4630236f8f2a8d0839f76c7b141c55252afa26ba46ce9",
+        "matches_baseline": true
+      },
+      "asuseL7.csv": {
+        "size_bytes": 12543798,
+        "sha256": "59e2c094d2d5e1be2627eece9b8064ed91f030291a7110ecc7f2069fe0774ede",
+        "matches_baseline": true
+      },
+      "asuseL8.csv": {
+        "size_bytes": 151040939,
+        "sha256": "da5a1ecbf03eee70505383da139f7534d1df405d0b5e2be432a6aa1771f9bb03",
+        "matches_baseline": true
+      },
+      "asuseL9.csv": {
+        "size_bytes": 109908409,
+        "sha256": "8414817201695c7b27511843c11370cf6645a5a9fd9e488c8d844188252e3bc4",
+        "matches_baseline": true
+      }
+    },
+    "phase": "before_feature_access"
+  },
+  "environment": {
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "architecture": "64bit",
+    "executable": "D:\\Unsupervised\\.venv_kprototypes\\Scripts\\python.exe",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "kmodes": "0.12.2",
+      "pytest": "8.3.3",
+      "pypdf": "5.0.1"
+    },
+    "pip_check": "No broken requirements found."
+  },
+  "integrity_after": {
+    "master_sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+    "stage1a_manifest_sha256": "f89eed2d35d17ea2872830c27a8eccba878490c52481bb5b0ae60b6befce8a7f",
+    "stage1a_config_master_sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+    "stage1a_config_manifest_sha256": "f89eed2d35d17ea2872830c27a8eccba878490c52481bb5b0ae60b6befce8a7f",
+    "five_canonical_artifacts": {
+      "master_establishment.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\master_establishment.parquet",
+        "sha256": "6730bb63a11807a01afad3c688897a5dc5bb1ff44be137d7d470df5f29e6b5e4",
+        "historical_prefix_match": "6730bb63a11807a0"
+      },
+      "SchemeMatch_Clustering_Matrix_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\final_outputs\\SchemeMatch_Clustering_Matrix_v1.parquet",
+        "sha256": "069d9935a4e5ccc4066e16f2321d32c0468fd11e7c3154449f56098cf2079534",
+        "historical_prefix_match": "069d9935a4e5ccc4"
+      },
+      "SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\cleaned\\SchemeMatch_Cleaned_Enterprise_Profiles_v1.parquet",
+        "sha256": "f4ca86f64b938c46655dad3acfe443cb3e0c6275cba7429af546af8315b1f481",
+        "historical_prefix_match": "f4ca86f64b938c46"
+      },
+      "SchemeMatch_Enterprise_Profiles_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\final_outputs\\SchemeMatch_Enterprise_Profiles_v1.parquet",
+        "sha256": "4872aaa22d90d44c9d6ee230bd60fdc36b79510c5906316a7966741a497acbca",
+        "historical_prefix_match": "4872aaa22d90d44c"
+      },
+      "SchemeMatch_FI_OptionB_Matrix_v1.parquet": {
+        "path": "D:\\Unsupervised\\data\\processed\\preprocessing\\SchemeMatch_FI_OptionB_Matrix_v1.parquet",
+        "sha256": "2622ffb2d89893eb32b38441d5625c99cddd52fc224ffbd05530b398f06f943b",
+        "historical_prefix_match": "2622ffb2d89893eb"
+      }
+    },
+    "raw_csv_baseline": {
+      "asuseL1.csv": {
+        "size_bytes": 53284970,
+        "sha256": "7576a395be2a6166bb5bce5716dcdf1b3b1125add445f516f591ad76deaf4990",
+        "matches_baseline": true
+      },
+      "asuseL10.csv": {
+        "size_bytes": 40525625,
+        "sha256": "96a56b196616913912ccab4111a712a8a7ec075747129eeeffbb33647e08406f",
+        "matches_baseline": true
+      },
+      "asuseL11.csv": {
+        "size_bytes": 278244748,
+        "sha256": "0c514dcbba7f3d754bcc8400d3e3b93b2f1b3a68f264e68fc6f27516b5328fcc",
+        "matches_baseline": true
+      },
+      "asuseL12.csv": {
+        "size_bytes": 12917111,
+        "sha256": "31acbdc5700f17594198102172743e44a9e6365c987a1d5ec9d99de5d73180bf",
+        "matches_baseline": true
+      },
+      "asuseL13.csv": {
+        "size_bytes": 3169418,
+        "sha256": "124015c376c99d4f7cfded10c5afc50bc26dda4f41fee9674f6825b76fd3fd18",
+        "matches_baseline": true
+      },
+      "asuseL14.csv": {
+        "size_bytes": 98866547,
+        "sha256": "1beb86ec903f0af5b5cc738feacddd826c7eb9c4ba7dd6a737c4f0572b7cdfed",
+        "matches_baseline": true
+      },
+      "asuseL15.csv": {
+        "size_bytes": 32317705,
+        "sha256": "023c063179f62cff6c8e4b22b389a91c7e57b98fe52b9e692989767e5c2a137e",
+        "matches_baseline": true
+      },
+      "asuseL16.csv": {
+        "size_bytes": 131414567,
+        "sha256": "2c32605195c8aac482eb950e3fdbb29c32fec1a5460aee1af3ac7c1932067efd",
+        "matches_baseline": true
+      },
+      "asuseL2.csv": {
+        "size_bytes": 98457543,
+        "sha256": "fc7d6e8470cab17e16a7ba1686143fab139ef809c28631c249f5e27745da2a07",
+        "matches_baseline": true
+      },
+      "asuseL3.csv": {
+        "size_bytes": 61451667,
+        "sha256": "c95772329aa92ffb42cbb97001ffe76a82a609988b9e5a43c65d42e10d507c0c",
+        "matches_baseline": true
+      },
+      "asuseL4.csv": {
+        "size_bytes": 184273081,
+        "sha256": "67b504e99e2d13a3fdc942fa4adae27718628e7e24345981114e1c78b29b1842",
+        "matches_baseline": true
+      },
+      "asuseL5.csv": {
+        "size_bytes": 262035551,
+        "sha256": "21c22c1437df6032158e861f8a05c766932e86edc9b8ba51ba0916f4be808a7d",
+        "matches_baseline": true
+      },
+      "asuseL6.csv": {
+        "size_bytes": 268383911,
+        "sha256": "ff6c425e5b5be68626a4630236f8f2a8d0839f76c7b141c55252afa26ba46ce9",
+        "matches_baseline": true
+      },
+      "asuseL7.csv": {
+        "size_bytes": 12543798,
+        "sha256": "59e2c094d2d5e1be2627eece9b8064ed91f030291a7110ecc7f2069fe0774ede",
+        "matches_baseline": true
+      },
+      "asuseL8.csv": {
+        "size_bytes": 151040939,
+        "sha256": "da5a1ecbf03eee70505383da139f7534d1df405d0b5e2be432a6aa1771f9bb03",
+        "matches_baseline": true
+      },
+      "asuseL9.csv": {
+        "size_bytes": 109908409,
+        "sha256": "8414817201695c7b27511843c11370cf6645a5a9fd9e488c8d844188252e3bc4",
+        "matches_baseline": true
+      }
+    },
+    "phase": "after_feature_access"
+  }
+}

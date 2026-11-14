@@ -1,0 +1,18 @@
+{
+  "run_status": "COMPLETE",
+  "environment": ".venv_regression\\Scripts\\python.exe",
+  "allowlist": "reports/environment/safe_regression_test_allowlist_v1.csv",
+  "attempted": 35,
+  "passed": 35,
+  "failed": 0,
+  "blocked": 0,
+  "not_executed": 0,
+  "pytest_processes": 35,
+  "execution_order": "serial, allowlist CSV order",
+  "plugin_autoload_disabled": true,
+  "conftest_disabled": true,
+  "cache_provider_disabled": true,
+  "protected_data_access_performed": false,
+  "results_csv": "reports/environment/safe_regression_execution_results_v1.csv",
+  "logs_directory": ".tmp/safe_regression/logs"
+}

@@ -1,0 +1,13 @@
+split,feature,eligible_rows,missing_count,missing_pct,structural_nonapplicability_count,applicable_but_unanswered_count,invalid_count,invalid_codes,additional_rows_lost_if_feature_used_alone,unique_valid_categories
+DISCOVERY,ownership_form,463255,0,0.0,0,0,0,,0,6
+DISCOVERY,nic_section,463255,0,0.0,0,0,0,,0,15
+DISCOVERY,b2i209,463255,0,0.0,0,0,0,,0,2
+DISCOVERY,b2i227,463255,0,0.0,0,0,0,,0,2
+DISCOVERY,b2i222,463255,0,0.0,0,0,0,,0,2
+DISCOVERY,b2i223,463255,0,0.0,0,0,0,,0,2
+VALIDATION,ownership_form,99255,0,0.0,0,0,0,,0,6
+VALIDATION,nic_section,99255,0,0.0,0,0,0,,0,15
+VALIDATION,b2i209,99255,0,0.0,0,0,0,,0,2
+VALIDATION,b2i227,99255,0,0.0,0,0,0,,0,2
+VALIDATION,b2i222,99255,0,0.0,0,0,0,,0,2
+VALIDATION,b2i223,99255,0,0.0,0,0,0,,0,2

@@ -1,0 +1,7 @@
+# Proposed suite-only direct pins for .venv_regression (Python 3.11.9 x64).
+# Based on the saved pre-Stage-4A main freeze and imports reachable from the
+# 36 discovered tests. This file is a proposal; it has not been installed.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+pytest==8.3.3

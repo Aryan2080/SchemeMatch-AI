@@ -63,7 +63,7 @@ Mostly observed (81%). Captures administrative cost. Different concept than a tr
 64% coverage. Interpretation varies: some SHGs own meeting-room furniture or a small office, most hold only financial instruments. **Not a reliable SHG scale proxy.**
 
 ### 3.5 GVA (market)
-Puzzlingly 100% populated on SHGs. Vol II's item 769 formula `766 − 765` is defined for market establishments. SHGs with b2i209 = 3 (non-NPISH) and b2i202b ≠ 70100 would fall in the market calculation. Needs an audit to ensure the computed GVA is economically meaningful (not just an accounting artifact of thin-margin financial intermediation).
+Puzzlingly 100% populated on SHGs. Vol II's item 769 formula `766 − 765` is defined for market establishments. SHGs with b2i209 = 3 (not an NPI) and b2i202b ≠ 70100 would fall in the market calculation. Needs an audit to ensure the computed GVA is economically meaningful (not just an accounting artifact of thin-margin financial intermediation). Item 209 describes NPI status and income source; it is not itself a market/non-market classification.
 
 ### 3.6 Loans
 Loan features cover ~70% of SHGs. This is the **distinguishing dimension** for SHG analysis: SHGs are essentially credit cooperatives, and their outstanding loan positions + lender diversification + collateral-free share are the signals that most differentiate SHGs from other informal enterprises.

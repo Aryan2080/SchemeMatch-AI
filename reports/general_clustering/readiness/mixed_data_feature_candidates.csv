@@ -5,9 +5,9 @@ tenure_under_current_owner_at_location,continuous,sqrt_nonneg,CORE_6 continuous 
 opex_total_rs,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
 gross_value_added_market_rs,continuous,signed_log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
 fixed_assets_owned_market_value_rs,continuous,log1p,CORE_6 continuous feature; used as-is in mixed-data representation,Cover: see feature_missingness_summary.csv
-ownership_form,nominal,none (nominal 6-level code),"Enterprise ownership — proprietary, partnership, SHG, etc.",6 levels in Vol II. Do NOT concatenate with ownership_form one-hot derivatives; one representation only.
+ownership_form,nominal,none (nominal 7-level derived feature),"Gender-neutral enterprise ownership form — proprietary, partnership, SHG, society/trust/association, cooperative, or other.",7 observed/defined levels in the verified derivation. Do NOT concatenate with ownership_form one-hot derivatives; one representation only.
 nic_section (derived from b2i202a),nominal,none (21-level NIC-2008 section A-U),Industry classification; 21 nominal levels,"Use nic_section crosswalk, NOT the full 2-digit nic_division (88 levels; too granular for K-Prototypes)."
-b2i209,nominal,none (3-level code: market / non-market / NPISH),Economic activity type,Keep as nominal; treats non-market distinctly
+b2i209,nominal,none (3 questionnaire codes; see ASUSE Vol II B2 item 209),"Non-profit institution status: 1=major receipts from donations/grants; 2=major receipts not from donations/grants; 3=no","Keep nominal. NOT a market/non-market/NPISH code; code 1 controls skip to b2i210 (NPISH serving households). Market/non-market scope uses the separate official definition, including item 202b=70100."
 b2i227,nominal,none (binary registration: any / none),Registration status,Binary code; keep nominal
 b2i222,nominal,none (binary: uses computer),ICT indicator,Binary; could also be grouped under specialist ICT cohort
 b2i223,nominal,none (binary: uses internet),ICT indicator,
