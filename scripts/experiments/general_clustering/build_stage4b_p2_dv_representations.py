@@ -7,8 +7,8 @@ components for membership checks, parses the five categorical source cells
 only for matching D/V rows, and discards unmatched record tails as opaque
 bytes. It never reads the Stage 1A manifest or any Holdout feature value.
 
-Run with the approved environment and --run. --self-test uses synthetic bytes
-only and never opens project data.
+Run an authorized regeneration with ``--run --output-version v2``.
+``--self-test`` uses synthetic bytes only and never opens project data.
 """
 from __future__ import annotations
 
@@ -20,7 +20,9 @@ import os
 import platform
 import sys
 import uuid
+import argparse
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -65,6 +67,48 @@ RAW_L2_PATH = ROOT / "CSV_ASUSE2025/CSV_ASUSE2025/asuseL2.csv"
 DATA_OUTPUT = ROOT / "data/processed/general_clustering/stage4b_phase2/p2_dv"
 REPORT_OUTPUT = ROOT / "reports/general_clustering/stage4b_phase2/p2_dv"
 ACCESS_REPORT = ROOT / "reports/general_clustering/stage4b_phase2/p2_dv_access_boundary_amendment_v1.md"
+V2_DATA_OUTPUT = ROOT / "data/processed/general_clustering/stage4b_phase2/p2_dv/v2"
+V2_REPORT_OUTPUT = ROOT / "reports/general_clustering/stage4b_phase2/p2_dv/v2"
+
+
+@dataclass(frozen=True)
+class OutputConfiguration:
+    version: str
+    data_output: Path
+    report_output: Path
+    data_artifacts: dict[str, str]
+    report_artifacts: dict[str, str]
+    mapping_id: str
+    manifest_id: str
+
+    @property
+    def access_report(self) -> Path:
+        return self.report_output / self.report_artifacts["access_boundary"]
+
+
+V2_OUTPUT_CONFIGURATION = OutputConfiguration(
+    version="v2",
+    data_output=V2_DATA_OUTPUT,
+    report_output=V2_REPORT_OUTPUT,
+    data_artifacts={
+        "discovery_categorical": "discovery_categorical_v2.parquet",
+        "validation_categorical": "validation_categorical_v2.parquet",
+        "discovery_mixed": "discovery_mixed_v2.parquet",
+        "validation_mixed": "validation_mixed_v2.parquet",
+        "discovery_keys": "discovery_keys_v2.parquet",
+        "validation_keys": "validation_keys_v2.parquet",
+    },
+    report_artifacts={
+        "mapping": "discovery_category_mapping_v2.json",
+        "discovery_distributions": "discovery_categorical_distributions_v2.csv",
+        "validation_distributions": "validation_categorical_distributions_v2.csv",
+        "manifest": "p2_dv_representation_manifest_v2.json",
+        "validation_report": "p2_dv_validation_report_v2.md",
+        "access_boundary": "p2_dv_access_boundary_amendment_v2.md",
+    },
+    mapping_id="stage4b_phase1_discovery_observed_category_vocabulary_v2",
+    manifest_id="stage4b_p2_dv_representation_v2",
+)
 
 SOURCE_FIELDS = {
     "ownership_form": "b2i204",
@@ -79,6 +123,152 @@ OUTPUT_CATEGORICAL_ORDER = tuple(SOURCE_FIELDS)
 
 class P2DVError(RuntimeError):
     """Safe, value-minimizing error for P2-DV preparation."""
+
+
+PARSER_IMPLEMENTATION_ID = "p2_dv_strict_byte_csv_record_width_v1"
+
+
+def get_output_configuration(version: str) -> OutputConfiguration:
+    """Return the explicitly supported regeneration destination configuration."""
+    if type(version) is not str or version != "v2":
+        raise P2DVError("Unsupported output version; this regeneration supports only 'v2'")
+    return V2_OUTPUT_CONFIGURATION
+
+
+def parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build a versioned P2-DV representation")
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--output-version")
+    args = parser.parse_args(argv)
+
+    if args.output_version is not None and args.output_version != "v2":
+        raise P2DVError("Unsupported output version; this regeneration supports only 'v2'")
+    if args.self_test:
+        if args.run or args.output_version is not None:
+            raise P2DVError("--self-test is synthetic-only and cannot be combined with output options")
+        return args
+    if not args.run:
+        raise P2DVError("Specify --run --output-version v2 or --self-test")
+    if args.output_version is None:
+        raise P2DVError("--run requires an explicit --output-version v2")
+    return args
+
+
+def assert_output_destinations_absent(configuration: OutputConfiguration) -> None:
+    """Refuse any pre-existing destination before reading data or publishing."""
+    destinations = [configuration.data_output, configuration.report_output]
+    destinations.extend(
+        configuration.data_output / name
+        for name in configuration.data_artifacts.values()
+    )
+    destinations.extend(
+        configuration.report_output / name
+        for name in configuration.report_artifacts.values()
+    )
+    existing = [path for path in destinations if path.exists()]
+    if existing:
+        raise P2DVError(
+            f"Refusing to overwrite existing {configuration.version} output destination"
+        )
+
+
+def publish_staged_outputs(
+    configuration: OutputConfiguration,
+    stage_data: Path,
+    stage_reports: Path,
+) -> None:
+    """Publish data and reports as a rollback-safe two-directory transaction."""
+    assert_output_destinations_absent(configuration)
+    configuration.data_output.parent.mkdir(parents=True, exist_ok=True)
+    configuration.report_output.parent.mkdir(parents=True, exist_ok=True)
+    assert_output_destinations_absent(configuration)
+
+    published: list[tuple[Path, Path]] = []
+    try:
+        # os.rename is non-overwriting on the project's Windows runtime.
+        os.rename(stage_data, configuration.data_output)
+        published.append((configuration.data_output, stage_data))
+        os.rename(stage_reports, configuration.report_output)
+        published.append((configuration.report_output, stage_reports))
+    except Exception as exc:
+        rollback_errors: list[Exception] = []
+        for destination, staged_path in reversed(published):
+            try:
+                if destination.exists() and not staged_path.exists():
+                    os.rename(destination, staged_path)
+            except Exception as rollback_exc:
+                rollback_errors.append(rollback_exc)
+        if rollback_errors:
+            raise P2DVError(
+                "P2-DV publication failed and rollback was incomplete; inspect only the v2 destinations"
+            ) from exc
+        raise P2DVError("P2-DV publication failed; published outputs were rolled back") from exc
+
+
+def _validation_rejection_report(
+    configuration: OutputConfiguration,
+    unknown: dict[str, list[str]],
+) -> str:
+    lines = [
+        f"# P2-DV {configuration.version.upper()} Validation Rejection Report",
+        "",
+        f"**Outcome: FAIL — Validation representation rejected for output version `{configuration.version}`.** No data extract or mixed representation was published.",
+        "",
+        f"Parser: `{PARSER_IMPLEMENTATION_ID}`.",
+        "",
+        "Validation contains category values not present in the frozen Discovery vocabulary:",
+        "",
+    ]
+    lines.extend(f"- `{feature}`: {', '.join(values)}" for feature, values in unknown.items())
+    lines.extend(["", "No categories were pooled, added, or recoded. Holdout was not inspected.", ""])
+    return "\n".join(lines)
+
+
+def publish_validation_rejection_report(
+    configuration: OutputConfiguration,
+    unknown: dict[str, list[str]],
+) -> None:
+    """Stage a complete rejection report and publish its directory atomically."""
+    report_destination = configuration.report_output
+    stage_dir = ROOT / ".tmp" / f"p2_dv_{configuration.version}_rejection_{uuid.uuid4().hex}"
+    report_path = stage_dir / configuration.report_artifacts["validation_report"]
+    published = False
+    stage_created = False
+
+    if report_destination.exists():
+        raise P2DVError("Refusing to overwrite existing v2 rejection-report destination")
+
+    try:
+        stage_dir.mkdir(parents=True, exist_ok=False)
+        stage_created = True
+        report_path.write_text(_validation_rejection_report(configuration, unknown), encoding="utf-8")
+
+        # Recheck immediately before the atomic directory publication.
+        if report_destination.exists():
+            raise P2DVError("Refusing to overwrite existing v2 rejection-report destination")
+        report_destination.parent.mkdir(parents=True, exist_ok=True)
+        if report_destination.exists():
+            raise P2DVError("Refusing to overwrite existing v2 rejection-report destination")
+        os.rename(stage_dir, report_destination)
+        published = True
+    except Exception as exc:
+        if isinstance(exc, P2DVError):
+            message = str(exc)
+        else:
+            message = "Validation rejection report could not be written or atomically published"
+        raise P2DVError(message) from exc
+    finally:
+        if stage_created and not published:
+            # This UUID-named directory is owned by this invocation only.
+            try:
+                report_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+            try:
+                stage_dir.rmdir()
+            except OSError:
+                pass
 
 
 class UnseenValidationCategory(P2DVError):
@@ -543,12 +733,14 @@ def _file_inventory_checksums(paths: dict[str, Path]) -> dict[str, str]:
     return {name: _sha256(path) for name, path in paths.items()}
 
 
-def _access_boundary_report() -> str:
-    return """# P2-DV Access-Boundary Amendment Execution Record
+def _access_boundary_report(configuration: OutputConfiguration) -> str:
+    return f"""# P2-DV {configuration.version.upper()} Access-Boundary Amendment Execution Record
+
+**Output version:** `{configuration.version}`. **Parser:** `{PARSER_IMPLEMENTATION_ID}`.
 
 **Authorization:** The user amended the prior restriction and approved Approach B for this P2-DV extraction only: sequential raw L2 scanning may inspect key prefixes solely to identify approved Discovery and Validation rows. This does not authorize Holdout feature access or model evaluation.
 
-## Executed access boundary
+## Access boundary recorded for this extraction run
 
 - The raw `asuseL2.csv` source was scanned sequentially as bytes after parsing its header.
 - For each logical CSV record, only the four composite-key components `fsu`, `segno`, `sss`, and `estno` were captured/decoded for membership checks. Header positions were recorded from the header: `fsu` 0, `segno` 9, `sss` 10, `estno` 11.
@@ -557,6 +749,8 @@ def _access_boundary_report() -> str:
 - For an allowlist match, only `b2i204`, `b2i202a`, `b2i227`, `b2i222`, and `b2i223` were captured and mapped. Other matched-row field values were not retained.
 - For every unmatched record, the key string and component tuple were discarded immediately; the remaining record bytes were advanced through to the next logical CSV record boundary as opaque bytes. Quote bytes were tracked only for boundary detection; unmatched fields were not decoded, tokenized into values, captured, or retained. Unmatched records were not counted, classified, logged, or reported.
 - The Stage 1A split manifest was not opened or queried.
+
+- The selected v2 data destination is `{configuration.data_output}` and the report destination is `{configuration.report_output}`.
 
 ## Boundary distinction
 
@@ -606,20 +800,10 @@ def _self_test() -> None:
     print("P2-DV synthetic byte-parser self-test: PASS")
 
 
-def _create_outputs() -> None:
-    # Never overwrite earlier artifacts. The data directory is published by
-    # one final directory rename only after every validation has succeeded.
-    report_names = (
-        "discovery_category_mapping_v1.json",
-        "discovery_categorical_distributions_v1.csv",
-        "validation_categorical_distributions_v1.csv",
-        "p2_dv_representation_manifest_v1.json",
-        "p2_dv_validation_report_v1.md",
-    )
-    if DATA_OUTPUT.exists():
-        raise P2DVError("P2-DV data output directory already exists; refusing overwrite")
-    if ACCESS_REPORT.exists() or any((REPORT_OUTPUT / name).exists() for name in report_names):
-        raise P2DVError("A P2-DV report output already exists; refusing overwrite")
+def _create_outputs(configuration: OutputConfiguration) -> None:
+    # Refuse all destination collisions before reading matrices or raw source.
+    assert_output_destinations_absent(configuration)
+    report_names = tuple(configuration.report_artifacts.values())
 
     discovery_matrix, discovery_keys = _load_split_matrix("DISCOVERY")
     validation_matrix, validation_keys = _load_split_matrix("VALIDATION")
@@ -726,32 +910,26 @@ def _create_outputs() -> None:
     }
     validate_transformation_metadata(transformation_metadata)
 
-    report_names = (
-        "discovery_category_mapping_v1.json",
-        "discovery_categorical_distributions_v1.csv",
-        "validation_categorical_distributions_v1.csv",
-        "p2_dv_representation_manifest_v1.json",
-        "p2_dv_validation_report_v1.md",
-    )
-    stage_root = ROOT / ".tmp" / f"p2_dv_stage_{uuid.uuid4().hex}"
+    stage_root = ROOT / ".tmp" / f"p2_dv_{configuration.version}_stage_{uuid.uuid4().hex}"
     stage_data = stage_root / "data"
     stage_reports = stage_root / "reports"
     stage_data.mkdir(parents=True)
     stage_reports.mkdir(parents=True)
 
     data_frames = {
-        "discovery_categorical_v1.parquet": discovery_categorical,
-        "validation_categorical_v1.parquet": validation_categorical,
-        "discovery_mixed_v1.parquet": discovery_mixed,
-        "validation_mixed_v1.parquet": validation_mixed,
-        "discovery_keys_v1.parquet": pd.DataFrame({"establishment_key": discovery_keys}),
-        "validation_keys_v1.parquet": pd.DataFrame({"establishment_key": validation_keys}),
+        configuration.data_artifacts["discovery_categorical"]: discovery_categorical,
+        configuration.data_artifacts["validation_categorical"]: validation_categorical,
+        configuration.data_artifacts["discovery_mixed"]: discovery_mixed,
+        configuration.data_artifacts["validation_mixed"]: validation_mixed,
+        configuration.data_artifacts["discovery_keys"]: pd.DataFrame({"establishment_key": discovery_keys}),
+        configuration.data_artifacts["validation_keys"]: pd.DataFrame({"establishment_key": validation_keys}),
     }
     for name, frame in data_frames.items():
         _write_parquet(frame, stage_data / name)
 
     mapping_doc = {
-        "mapping_id": "stage4b_phase1_discovery_observed_category_vocabulary_v1",
+        "mapping_id": configuration.mapping_id,
+        "output_version": configuration.version,
         "source_manifest": "reports/general_clustering/stage4b_phase1/stage4b_categorical_feature_manifest_v1.csv",
         "source_mapping_code": "scripts/experiments/general_clustering/audit_stage4b_categoricals.py",
         "nic_crosswalk": "src/schememmatch/nic_sections.py",
@@ -759,17 +937,17 @@ def _create_outputs() -> None:
         "categories": discovery_vocab,
         "validation_policy": "Frozen Discovery vocabulary; unseen Validation categories are rejected",
     }
-    mapping_path = stage_reports / "discovery_category_mapping_v1.json"
+    mapping_path = stage_reports / configuration.report_artifacts["mapping"]
     mapping_path.write_text(json.dumps(mapping_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     discovery_dist = _distribution_rows(discovery_categorical, discovery_vocab, "DISCOVERY")
     validation_dist = _distribution_rows(validation_categorical, discovery_vocab, "VALIDATION")
     dist_columns = ["split", "feature", "category", "count", "percentage"]
     pd.DataFrame(discovery_dist, columns=dist_columns).to_csv(
-        stage_reports / "discovery_categorical_distributions_v1.csv", index=False
+        stage_reports / configuration.report_artifacts["discovery_distributions"], index=False
     )
     pd.DataFrame(validation_dist, columns=dist_columns).to_csv(
-        stage_reports / "validation_categorical_distributions_v1.csv", index=False
+        stage_reports / configuration.report_artifacts["validation_distributions"], index=False
     )
 
     staged_artifact_paths = {
@@ -781,7 +959,9 @@ def _create_outputs() -> None:
     })
     output_checksums = _file_inventory_checksums(staged_artifact_paths)
     manifest = {
-        "manifest_id": "stage4b_p2_dv_representation_v1",
+        "manifest_id": configuration.manifest_id,
+        "output_version": configuration.version,
+        "parser_implementation_id": PARSER_IMPLEMENTATION_ID,
         "status": "validated",
         "authorized_splits": {
             "DISCOVERY": {"expected_rows": EXPECTED_ROWS["DISCOVERY"], "actual_rows": len(discovery_mixed)},
@@ -824,16 +1004,17 @@ def _create_outputs() -> None:
             "numeric_values": "float64, finite, bitwise-value equality to approved input columns",
             "validation_vocabulary": "all Validation values belong to frozen Discovery vocabulary",
             "gamma_or_model_fit": False,
+            "record_width_validation": "strict header-derived field count; fail closed",
         },
         "sha256_approved_discovery_validation_outputs_only": output_checksums,
     }
-    manifest_path = stage_reports / "p2_dv_representation_manifest_v1.json"
+    manifest_path = stage_reports / configuration.report_artifacts["manifest"]
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     report_lines = [
-        "# P2-DV Mixed-Data Representation Validation Report",
+        f"# P2-DV {configuration.version.upper()} Mixed-Data Representation Validation Report",
         "",
-        "**Outcome: PASS.** Separate Discovery and Validation categorical and mixed representations were constructed and validated under the amended P2-DV access policy.",
+        f"**Outcome: PASS.** Output version `{configuration.version}` was constructed and validated under the amended P2-DV access policy using parser `{PARSER_IMPLEMENTATION_ID}`.",
         "",
         "## Split results",
         "",
@@ -853,38 +1034,28 @@ def _create_outputs() -> None:
         "",
         "## Categorical distributions",
         "",
-        "Separate split distributions are in `discovery_categorical_distributions_v1.csv` and `validation_categorical_distributions_v1.csv`. Percentages are unweighted sample proportions within each authorized split.",
+        f"Separate split distributions are in `{configuration.report_artifacts['discovery_distributions']}` and `{configuration.report_artifacts['validation_distributions']}`. Percentages are unweighted sample proportions within each authorized split.",
         "",
         "## Provenance and checksums",
         "",
-        "Input matrix checksums and approved D/V output checksums are recorded in `p2_dv_representation_manifest_v1.json`. No raw full-population source checksum or Holdout-derived checksum was calculated.",
+        f"Input matrix checksums and approved D/V output checksums are recorded in `{configuration.report_artifacts['manifest']}`. No raw full-population source checksum or Holdout-derived checksum was calculated.",
         "",
-        "The sequential raw L2 scan and no-Holdout-feature boundary are documented separately in `p2_dv_access_boundary_amendment_v1.md`.",
+        f"The sequential raw L2 scan and no-Holdout-feature boundary are documented separately in `{configuration.report_artifacts['access_boundary']}`.",
         "",
         "## Stop boundary",
         "",
         "P2-DV is complete. P2-BENCH and all model fitting remain unauthorized and were not started.",
         "",
     ]
-    validation_report = stage_reports / "p2_dv_validation_report_v1.md"
+    validation_report = stage_reports / configuration.report_artifacts["validation_report"]
     validation_report.write_text("\n".join(report_lines), encoding="utf-8")
+    (stage_reports / configuration.report_artifacts["access_boundary"]).write_text(
+        _access_boundary_report(configuration), encoding="utf-8"
+    )
 
-    # Publish the fully validated data directory atomically, then its reports.
-    DATA_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_OUTPUT.mkdir(parents=True, exist_ok=True)
-    if DATA_OUTPUT.exists():
-        raise P2DVError("P2-DV data output path appeared during run; refusing overwrite")
-    os.replace(stage_data, DATA_OUTPUT)
-    for path in stage_reports.iterdir():
-        destination = REPORT_OUTPUT / path.name
-        if destination.exists():
-            raise P2DVError("P2-DV report path appeared during run; refusing overwrite")
-        os.replace(path, destination)
-    access_temp = stage_root / "p2_dv_access_boundary_amendment_v1.md"
-    access_temp.write_text(_access_boundary_report(), encoding="utf-8")
-    if ACCESS_REPORT.exists():
-        raise P2DVError("P2-DV access-boundary report path appeared during run; refusing overwrite")
-    os.replace(access_temp, ACCESS_REPORT)
+    # Publish both versioned directories together, rolling back our own first
+    # rename if the second destination cannot be published.
+    publish_staged_outputs(configuration, stage_data, stage_reports)
     try:
         stage_root.rmdir()
     except OSError:
@@ -894,34 +1065,29 @@ def _create_outputs() -> None:
     print("PASS: 6-column categorical extracts and 11-column mixed representations validated")
     print("PASS: numerical values unchanged; Validation vocabulary accepted")
     print(f"D/V matched counts only: Discovery={matched_counts['DISCOVERY']:,}; Validation={matched_counts['VALIDATION']:,}")
-    print(f"Data outputs: {DATA_OUTPUT.relative_to(ROOT)}")
-    print(f"Reports: {REPORT_OUTPUT.relative_to(ROOT)} and {ACCESS_REPORT.relative_to(ROOT)}")
+    print(f"Data outputs: {configuration.data_output.relative_to(ROOT)}")
+    print(f"Reports: {configuration.report_output.relative_to(ROOT)}")
 
 
-def main() -> None:
-    if "--self-test" in sys.argv:
+def main(argv: list[str] | None = None) -> None:
+    try:
+        args = parse_cli_args(argv)
+    except P2DVError as exc:
+        raise SystemExit(str(exc)) from exc
+    if args.self_test:
         _self_test()
         return
-    if "--run" not in sys.argv:
-        raise SystemExit("Use --self-test or --run; no operation is implicit.")
+
+    configuration = get_output_configuration(args.output_version)
     try:
-        _create_outputs()
+        _create_outputs(configuration)
     except UnseenValidationCategory as exc:
-        REPORT_OUTPUT.mkdir(parents=True, exist_ok=True)
-        report_path = REPORT_OUTPUT / "p2_dv_validation_report_v1.md"
-        if report_path.exists():
-            raise P2DVError("Unseen-category report path already exists; refusing overwrite") from exc
-        lines = [
-            "# P2-DV Validation Rejection Report",
-            "",
-            "**Outcome: FAIL — Validation representation rejected.** No data extract or mixed representation was published.",
-            "",
-            "Validation contains category values not present in the frozen Discovery vocabulary:",
-            "",
-        ]
-        lines.extend(f"- `{feature}`: {', '.join(values)}" for feature, values in exc.unknown.items())
-        lines.extend(["", "No categories were pooled, added, or recoded. Holdout was not inspected.", ""])
-        report_path.write_text("\n".join(lines), encoding="utf-8")
+        try:
+            publish_validation_rejection_report(configuration, exc.unknown)
+        except P2DVError as publication_error:
+            raise SystemExit(
+                f"P2-DV stopped safely: Validation was rejected and its report was not published: {publication_error}"
+            ) from exc
         raise SystemExit(str(exc)) from exc
     except Exception as exc:
         # Error messages are deliberately generic with respect to unmatched data.
