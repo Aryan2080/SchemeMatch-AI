@@ -1,0 +1,81 @@
+{
+  "receipt_schema": "schemematch.discovery-core6-eligibility-receipt.v1",
+  "receipt_status": "VERIFIED",
+  "verification_timestamp": "2026-11-24T00:10:51+05:30",
+  "source_artifact": "data/processed/general_clustering/general_clustering_split_manifest_v1.parquet",
+  "source_artifact_sha256": null,
+  "source_artifact_hash_note": "Whole-file hashing was not performed because the combined artifact contains information outside the authorized Discovery projection. The ordered Discovery eligible-key digest is recorded below.",
+  "inspected_source_fields": [
+    "fsu",
+    "segno",
+    "sss",
+    "estno",
+    "split_assignment",
+    "core6_eligible"
+  ],
+  "source_schema": {
+    "fsu": {"arrow_type": "string", "nullable_in_schema": true},
+    "segno": {"arrow_type": "string", "nullable_in_schema": true},
+    "sss": {"arrow_type": "string", "nullable_in_schema": true},
+    "estno": {"arrow_type": "string", "nullable_in_schema": true},
+    "split_assignment": {"arrow_type": "string", "nullable_in_schema": true},
+    "core6_eligible": {"arrow_type": "bool", "nullable_in_schema": true}
+  },
+  "discovery_filter": "split_assignment == 'DISCOVERY' applied in the Arrow dataset scanner; split_assignment was not projected into returned batches",
+  "eligibility_contract": {
+    "field": "core6_eligible",
+    "stored_encoding": "Arrow bool",
+    "true_interpretation": "All fields in the source-defined CORE_6 set are non-null, as set by prepare_split.py: m['core6_eligible'] = m[CORE_6].notna().all(axis=1)",
+    "downstream_selection": "Discovery assignment AND core6_eligible, as implemented in build_numerical_matrices.py",
+    "null_or_non_boolean_discovery_values": 0
+  },
+  "key_contract": {
+    "components": ["fsu", "segno", "sss", "estno"],
+    "widths": [5, 1, 2, 3],
+    "normalization": "str(value).zfill(width), in component order; no trimming or sorting; null, empty, non-ASCII-digit, and over-width components rejected",
+    "serialization": "UTF-8; components joined by U+001F; LF after each record; source order preserved"
+  },
+  "discovery_core6_eligible": {
+    "row_count": 463255,
+    "ordered_key_sha256": "ab1031b9bdbac4e141b9b1c88bbf3c6f22843ade3550980e5ddce2a7cfddd7a1",
+    "null_key_rows": 0,
+    "malformed_key_rows": 0,
+    "duplicate_discovery_keys": 0,
+    "duplicate_eligible_keys": 0
+  },
+  "core6_discovery": {
+    "artifact": "data/processed/general_clustering/matrices/core6_discovery.parquet",
+    "inspected_fields": ["fsu", "segno", "sss", "estno"],
+    "row_count": 463255,
+    "ordered_key_sha256": "ab1031b9bdbac4e141b9b1c88bbf3c6f22843ade3550980e5ddce2a7cfddd7a1",
+    "null_malformed_or_duplicate_keys": 0,
+    "missing_eligible_keys": 0,
+    "extra_core6_keys": 0,
+    "exact_ordered_sequence_match": true
+  },
+  "p2dv_discovery_keys": {
+    "artifact": "data/processed/general_clustering/stage4b_phase2/p2_dv/v2/discovery_keys_v2.parquet",
+    "inspected_field": "establishment_key",
+    "row_count": 463255,
+    "ordered_key_sha256": "ab1031b9bdbac4e141b9b1c88bbf3c6f22843ade3550980e5ddce2a7cfddd7a1",
+    "null_malformed_or_duplicate_keys": 0,
+    "exact_ordered_sequence_match_to_core6": true,
+    "exact_ordered_sequence_match_to_eligible_discovery": true
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "pyarrow": "17.0.0"
+  },
+  "source_identity": {
+    "git_branch": "master",
+    "git_head": "ff3c0fa455ef82cc821d4e6da31024228e65464b",
+    "relevant_working_tree_source_sha256": {
+      "scripts/experiments/general_clustering/prepare_split.py": "67845d3f09ce9b21b1daa447665770129b8d5ecce09ef9404cec8daf6408cf51",
+      "scripts/experiments/general_clustering/build_numerical_matrices.py": "7538fd09caf5f921bbd95444d5a541a911a7abd09369b3ebe98dc9cbedb559b4"
+    },
+    "sha256_note": "These hashes are integrity observations and are not authenticated approval, signed provenance, or proof that these exact bytes generated historical artifacts. The numerical-matrix builder was already modified in the worktree before this sprint."
+  },
+  "verification_method": "Discovery-filtered Arrow dataset scan projecting only the four key fields and core6_eligible; key-only Parquet reads for CORE6 and the P2-DV Discovery sidecar; in-memory normalized ordered sequence, set, uniqueness, and digest comparisons",
+  "access_boundary": "Only the Discovery-filtered key and eligibility projection, the four CORE6 Discovery key columns, and the P2-DV Discovery key sidecar were inspected. No non-Discovery row information or feature values were returned, displayed, or persisted. No combined-manifest whole-file hash was calculated.",
+  "authenticated_signature": false
+}

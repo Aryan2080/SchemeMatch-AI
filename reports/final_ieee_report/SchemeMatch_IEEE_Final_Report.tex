@@ -1,0 +1,433 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+
+% Placeholder macro for values that could not be verified from project records
+\newcommand{\verify}[1]{\textbf{[#1 --- VERIFY FROM PROJECT RECORDS]}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+
+\title{SchemeMatch: An Intelligent Beneficiary Clustering and Government Scheme Matching Framework}
+
+\author{\IEEEauthorblockN{Banda Venkata Sai Aryan and \verify{Co-author name(s)}}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering (AI \& ML)}\\
+\textit{Lovely Professional University}\\
+Phagwara, Punjab, India\\
+Project Supervisor: \verify{Supervisor name}}}
+
+\maketitle
+
+\begin{abstract}
+Micro and unincorporated enterprises differ widely in scale, activity and reporting maturity, while government financial-assistance schemes impose specific statutory conditions. SchemeMatch connects these two sides with two components that are kept deliberately separate: an unsupervised segmentation pipeline built on the Annual Survey of Unincorporated Sector Enterprises (ASUSE) 2025, and a deterministic, rule-based eligibility application. The data pipeline integrates 712,651 establishments into a 200-column master table, assigns every row to one of four exclusive population scopes, and builds complete-case numerical cohorts of 689,744 (CORE\_3) and 667,520 (CORE\_6) establishments with a 70/15/15 Discovery/Validation/Holdout split. MiniBatch K-Means baselines (70 fits) select CORE\_3 $k{=}5$ and CORE\_6 $k{=}4$; genetic-algorithm centroid search followed by MiniBatch refinement raises mean seed-pair ARI on CORE\_3 from 0.538 to 0.918 and Validation silhouette from 0.335 to 0.351, outperforming particle-swarm and Optuna/TPE alternatives. An eleven-feature mixed representation was validated and a single 10,000-row K-Prototypes pilot was run; that pilot reached its 10-iteration ceiling and is not a converged model. The application layer (FastAPI, SQLAlchemy, React) seeds 18 schemes and 37 cited rules and resolves each scheme to Eligible, Ineligible or Needs Verification without using cluster labels. An audit for this report found that the backend runs end to end on synthetic profiles, but three of its four test modules do not load as shipped, the web pages display bundled data rather than API results, and no clustering output has yet been passed into the application. No Holdout evaluation has been performed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Beneficiary segmentation, establishment clustering, unsupervised learning, MiniBatch K-Means, metaheuristic optimization, K-Prototypes, government schemes, eligibility assessment, rule engine, explainable recommendations.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+India's unincorporated enterprises range from single-person street vendors to multi-worker workshops and self-help groups (SHGs). Central and State schemes such as credit guarantees, capital subsidies and micro-loans are written for specific subsets of these enterprises, defined by sector, location, social category, enterprise stage, registration and loan size. National portals already offer eligibility-based discovery of schemes \cite{myscheme}. Two practical gaps remain for a researcher or a support agency working at population scale: understanding what kinds of enterprises exist, and checking a specific applicant against specific clauses with a traceable explanation.
+
+SchemeMatch addresses these gaps with two connected components. The first is a data-engineering and unsupervised-learning pipeline on the ASUSE 2025 microdata \cite{asuse2025vol2}. It produces establishment segments that describe groups of similar enterprises. The second is a scheme-intelligence application that stores scheme conditions as atomic, cited rules and evaluates an enterprise profile against them deterministically.
+
+\textbf{Similarity is not eligibility.} A cluster label states that an establishment resembles other establishments on the chosen features. It says nothing about whether that establishment satisfies a scheme's legal conditions. Formal eligibility depends on official criteria such as social category, Udyam registration, greenfield status and project cost. Those criteria are often absent from survey features, or present only as proxies. SchemeMatch therefore uses segments for population understanding and candidate discovery, and reserves eligibility statements for the rule engine. This report applies the same distinction throughout.
+
+The contributions documented here are:
+\begin{itemize}
+\item an auditable preparation pipeline with an exclusive four-way population partition, nested CORE\_3/CORE\_6 cohorts, an explicit selection-bias assessment and a sealed Holdout (Section~V);
+\item a staged comparison of MiniBatch K-Means, PSO- and GA-initialized K-Means, and Optuna/TPE tuning under identical seeds and frozen-centroid Validation (Sections~VI and IX);
+\item a validated mixed numerical--categorical representation and a bounded K-Prototypes feasibility pilot, reported with its non-convergence caveat;
+\item a three-state rule engine with per-criterion citations, missing-information checklists and an explicit guarantee that cluster labels do not affect outcomes (Section~VII);
+\item an evidence-based integration audit that separates verified behaviour from documented claims (Sections~VIII--X).
+\end{itemize}
+
+%=====================================================================
+\section{Related Work}
+\subsection{Partitioning at Scale}
+Lloyd's alternating assignment/update procedure minimizes within-cluster squared error \cite{lloyd1982}, and k-means++ seeding improves the expected quality of the starting centroids \cite{arthur2007}. Sculley's mini-batch variant updates centroids from small random batches, trading a little objective quality for large speed gains on web-scale data \cite{sculley2010}. Jain's review emphasizes that K-Means remains a strong baseline but is sensitive to initialization, scaling and the choice of $k$ \cite{jain2010}. These properties motivate SchemeMatch's use of MiniBatch K-Means on more than 460,000 Discovery rows, its robust scaling, and its multi-seed protocol.
+
+\subsection{Metaheuristic Initialization and Hyperparameter Search}
+Particle swarm optimization (PSO) moves a population of candidate solutions under inertia, cognitive and social terms \cite{kennedy1995}; van der Merwe and Engelbrecht encode each particle as a full centroid set for clustering \cite{vandermerwe2003}. Maulik and Bandyopadhyay apply the same encoding inside a genetic algorithm (GA) \cite{maulik2000}, and simulated binary crossover (SBX) provides a real-valued recombination operator \cite{deb1995}. Tree-structured Parzen estimators (TPE) model good and poor hyperparameter regions separately \cite{bergstra2011} and are implemented in Optuna \cite{akiba2019}. SchemeMatch uses PSO and GA for centroid search and TPE for estimator hyperparameters, and compares all three against the same baseline.
+
+\subsection{Mixed-Type Data}
+Huang's K-Prototypes combines a squared Euclidean term on numerical attributes with a weighted mismatch count on categorical attributes \cite{huang1998}. Cao \emph{et al.} proposed a density-based initialization for categorical clustering \cite{cao2009}, which is available in the \code{kmodes} library \cite{kmodes}. Gower's coefficient \cite{gower1971} and HDBSCAN \cite{campello2013} offer distance- and density-based alternatives. The project used both in its specialist financial-intermediation study.
+
+\subsection{Validation and Stability}
+Internal indices such as the silhouette \cite{rousseeuw1987}, Davies--Bouldin \cite{davies1979} and Calinski--Harabasz \cite{calinski1974} summarize compactness and separation without labels. The adjusted Rand index (ARI) \cite{hubert1985} compares partitions. von Luxburg argues that reproducibility across perturbations is itself evidence about cluster structure \cite{vonluxburg2010}. SchemeMatch reports seed-pair ARI next to the internal indices for this reason. Complete-case selection can bias the represented population \cite{little2019}, which motivates the cohort audit in Section~V.
+
+\subsection{Eligibility Rules and Explanations}
+Encoding legislation as executable logic dates at least to the logic-programming formalization of the British Nationality Act \cite{sergot1986}. Surveys of explainable AI stress traceable, human-readable justifications for automated decisions \cite{adadi2018}. SchemeMatch takes a deliberately simple position. Eligibility is computed by transparent atomic rules with clause citations, and no learned model participates in that decision.
+
+%=====================================================================
+\section{Problem Statement and Objectives}
+\subsection{Problems}
+\textit{P1 --- Segmentation.} Given $N{=}712{,}651$ heterogeneous establishments with skewed financial variables, structural missingness and survey weights, find reproducible and interpretable groups without target labels.
+
+\textit{P2 --- Scheme representation and matching.} Represent scheme conditions so that an applicant profile can be checked clause by clause, with missing information surfaced rather than guessed.
+
+\textit{P3 --- Representation integrity.} Survey variables must not be silently reinterpreted as statutory quantities. The project's own rules state that current-owner tenure is not enterprise age, fixed-asset market value is not plant-and-machinery investment, receipts are not audited turnover, and gross value added (GVA) is not profit.
+
+\textit{P4 --- Validation discipline.} Model choices must be made without touching the Holdout, and software tests, data checks, model metrics and integration tests must be reported separately.
+
+\subsection{Objectives}
+\begin{enumerate}
+\item O1: Build a validated, versioned master table and an exclusive population-scope partition that accounts for every establishment.
+\item O2: Select a numerical clustering configuration using Discovery fits and frozen-centroid Validation, with seed-pair mean ARI $\geq 0.50$ and every cluster $\geq 0.5\%$ of the split as project-defined floors.
+\item O3: Test whether centroid search (PSO, GA) or hyperparameter search (TPE) improves on the baseline under the same seeds.
+\item O4: Construct and validate a mixed-type representation and establish K-Prototypes feasibility.
+\item O5: Deliver a deterministic three-state eligibility engine with citations and checklists, and an application that exposes it.
+\item O6: Define and test the interface by which segment outputs reach the application without influencing eligibility.
+\end{enumerate}
+
+%=====================================================================
+\section{Proposed System and Overall Architecture}
+Fig.~\ref{fig:arch} shows the implemented architecture. The offline pipeline (top) runs on the ASUSE microdata in Python with project-local NumPy implementations of MiniBatch K-Means, PSO and GA. It writes versioned Parquet matrices, label files, scaler parameters and Markdown/CSV reports with SHA-256 checksums. The application (bottom) is a FastAPI service over a SQLAlchemy database with a React/TypeScript client. Solid arrows are connections verified in this audit. Dashed arrows are interfaces that exist in code but do not yet carry real data.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.95cm, text width=2.3cm, fill=white},
+  sbox/.style={box, fill=blue!5},
+  abox/.style={box, fill=orange!7},
+  >={Stealth[length=2mm]},
+  ok/.style={->, thick},
+  pend/.style={->, thick, dashed, red!70!black}]
+\node[sbox] (raw) {ASUSE 2025 CSVs\\(L2--L16, immutable)};
+\node[sbox, right=0.31cm of raw] (master) {Integrated master\\712,651 $\times$ 200};
+\node[sbox, right=0.31cm of master] (scope) {Population scopes\\+ CORE\_3 / CORE\_6\\cohorts};
+\node[sbox, right=0.31cm of scope] (split) {70/15/15 split\\robust scaling\\(Holdout sealed)};
+\node[sbox, right=0.31cm of split] (clu) {MBKM, PSO/GA,\\TPE; K-Prototypes\\pilot};
+\node[sbox, right=0.31cm of clu] (seg) {Cluster labels,\\profiles, reports\\(Parquet/CSV/MD)};
+\draw[ok] (raw)--(master); \draw[ok] (master)--(scope); \draw[ok] (scope)--(split); \draw[ok] (split)--(clu); \draw[ok] (clu)--(seg);
+
+\node[abox, below=2.75cm of master] (seed) {Seed catalogue\\18 schemes,\\37 cited rules};
+\node[abox, right=0.31cm of seed] (db) {SQLAlchemy DB\\13 tables\\(SQLite default)};
+\node[abox, right=0.31cm of db] (eng) {Three-state\\rule engine};
+\node[abox, right=0.31cm of eng] (api) {FastAPI REST\\(JWT, bcrypt)};
+\node[abox, right=0.31cm of api] (ui) {React 18 /\\TypeScript client};
+\node[abox, below=1.05cm of seg, minimum height=0.7cm] (adapter) {Integration adapter\\{\scriptsize\code{/member1/ingest}}};
+\node[abox, left=0.31cm of seed] (syn) {5 synthetic\\profiles (seed)};
+\draw[ok] (seed)--(db); \draw[ok] (db)--(eng); \draw[ok] (eng)--(api);
+\draw[ok] (syn)--(seed);
+\draw[pend] (api)--node[above=1pt, font=\tiny, text=red!70!black]{static}(ui);
+\draw[pend] (seg)--node[left, font=\scriptsize, align=right, text=red!70!black]{no exporter of\\real labels}(adapter);
+\draw[ok] (adapter.west) -| node[pos=0.25, above, font=\scriptsize]{profile versions (HTTP 200, synthetic)} (db.north);
+
+\begin{scope}[on background layer]
+\node[draw=blue!40, fill=blue!2, rounded corners, inner sep=6pt, fit=(raw)(seg), label={[font=\footnotesize\bfseries, anchor=south west]north west:Offline segmentation pipeline (Python, NumPy, Parquet)}] {};
+\node[draw=orange!50, fill=orange!2, rounded corners, inner sep=6pt, fit=(syn)(ui)(adapter)(seed), label={[font=\footnotesize\bfseries, anchor=north west]south west:Scheme-intelligence application (FastAPI, SQLAlchemy, React)}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Implemented SchemeMatch architecture. Solid arrows were verified in this audit. Dashed arrows are defined interfaces that do not yet carry real data: the clustering pipeline has no exporter feeding the ingestion endpoint, and the web client renders bundled data rather than API responses (Section~VIII). Cluster context is never an input to the rule engine.}
+\label{fig:arch}
+\end{figure*}
+
+The end-to-end flow that the design targets is: ASUSE records $\rightarrow$ cleaning and integration $\rightarrow$ feature engineering and cohorts $\rightarrow$ numerical and mixed-data clustering $\rightarrow$ segment profiles $\rightarrow$ enterprise profile versions in the application $\rightarrow$ rule evaluation $\rightarrow$ ranked, explained recommendations. Every stage up to segment profiles is implemented and evidenced. The application stages are implemented and run on synthetic profiles. The hand-off between them is defined by a versioned contract (v1.0.0) and an ingestion endpoint, but it has not been exercised with real pipeline outputs.
+
+%=====================================================================
+\section{Dataset Description and Preprocessing}
+\subsection{Source and Integration}
+ASUSE 2025 microdata are kept immutable under \code{CSV_ASUSE2025/}. The establishment table L2 (712,651 rows) is joined with auxiliary blocks: receipts (L6), other receipts (L7), operating expenses (L5), GVA (L8), employment (L9), compensation (L10), fixed assets (L11), loans (L12) and ICT (L15). The join uses the composite key \code{fsu+segno+sss+estno}. Aggregation rules preserve missingness, so a missing loan is not a zero loan. The promoted Stage~2.2 master is $712{,}651\times200$ and is protected by recorded SHA-256 hashes. The repository README reports 69/69 data-pipeline tests passing. That figure is quoted from project records and was not re-executed for this report.
+
+\subsection{Population Scopes}
+Every establishment is assigned to exactly one scope in a fixed priority order: \code{FINANCIAL_INTERMEDIATION_SPECIALIST} $\rightarrow$ \code{NON_MARKET_SPECIALIST} $\rightarrow$ \code{GENERAL_CORE3} $\rightarrow$ \code{OUT_OF_CLUSTER_SCOPE} (Table~\ref{tab:scope}). Financial-intermediation (NIC section K) and non-market establishments are routed to specialist analyses rather than dropped. The scope counts sum exactly to the survey total, both unweighted and weighted by the multiplier \code{mlt}.
+
+\begin{table}[t]
+\caption{Exclusive Population Scopes (Stage 1A)}
+\label{tab:scope}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Scope (assignment rule) & Rows & \% of L2\\
+\midrule
+Financial intermediation (NIC K) & 25,897 & 3.63\\
+Non-market (not FI) & 4,466 & 0.63\\
+General CORE\_3 (complete case) & 679,959 & 95.41\\
+Out of cluster scope (residual) & 2,329 & 0.33\\
+\midrule
+Total & 712,651 & 100.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature Engineering and Cohorts}
+Table~\ref{tab:features} lists the approved numerical features and their transformations, taken from the feature manifests. CORE\_3 uses the three nearly universal features. CORE\_6 adds operating expenses, market GVA and owned fixed-asset value. The meanings attached to these features are deliberately narrow. Tenure is computed as $2025-\code{b2i215}$ and measures years under the current owner at the present location, not enterprise age. GVA can be legitimately negative and is not profit. Survey multipliers are kept as metadata and are never clustering inputs.
+
+\begin{table}[t]
+\caption{Numerical Features (CORE\_3 = first three)}
+\label{tab:features}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.75cm}p{3.35cm}l@{}}
+\toprule
+Feature & Source / meaning & Transform\\
+\midrule
+{\footnotesize\path{receipts_component_sum_rs}} & L6 items 781--785; survey receipts, not audited turnover & $\log(1{+}x)$\\
+{\footnotesize\path{employment_total_headcount}} & L9 Block 8 total workers & $\log(1{+}x)$\\
+{\footnotesize\path{tenure_under_current_owner_at_location}} & $2025-$\code{b2i215}; not enterprise age & $\sqrt{x}$\\
+{\footnotesize\path{opex_total_rs}} & L5 operating expenses & $\log(1{+}x)$\\
+{\footnotesize\path{gross_value_added_market_rs}} & L8 item 766$-$765; not profit & signed log\\
+{\footnotesize\path{fixed_assets_owned_market_value_rs}} & Owned fixed assets, market value; not machinery investment & $\log(1{+}x)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All transforms are followed by a robust scaler that is fit on Discovery only and then frozen:
+\begin{equation}
+z_{ij}=\frac{g_j(x_{ij})-\operatorname{med}_j}{\operatorname{IQR}_j},
+\label{eq:scale}
+\end{equation}
+where $\operatorname{med}_j$ and $\operatorname{IQR}_j$ are Discovery statistics of the transformed feature and, for GVA, $g(x)=\operatorname{sign}(x)\log(1+|x|)$.
+
+\subsection{Coverage and Selection Bias}
+Complete-case cohorts trade coverage for a well-defined distance. CORE\_3 includes 689,744 establishments (96.79\% unweighted, 96.54\% weighted) and CORE\_6 includes 667,520 (93.67\%; 92.75\% weighted). CORE\_6 is strictly nested in CORE\_3. The project's bias assessment shows that the 22,907 CORE\_3 exclusions are about 87\% SHGs and about 87\% NIC-K establishments. The excluded group is therefore not a random sample. CORE\_3 and CORE\_6 segments describe their own cohorts and must not be reported as representative of all enterprises \cite{little2019}. SHG and financial-intermediation establishments are covered by the specialist scope instead.
+
+\subsection{Splits and Access Boundaries}
+A seeded 70/15/15 split of the general scope gives 475,971 Discovery, 101,994 Validation and 101,994 Holdout establishments for CORE\_3. The CORE\_6 subsets are 463,255, 99,255 and 99,373. Discovery is used for fitting, Validation for comparison and tuning, and the Holdout is sealed. No Holdout matrix has been built, and Holdout feature values were not read for any reported experiment or for this report. The Holdout counts above are key counts taken from the split reconciliation.
+
+\subsection{Mixed Representation (P2-REP / P2-DV)}
+The mixed representation appends five nominal variables to the six scaled CORE\_6 columns. The categorical indices are $[6,7,8,9,10]$. Their meanings follow the project's verified codebook: \code{ownership_form} is a gender-neutral collapse of item 204 into seven categories, \code{nic_section} is the NIC-2008 section, \code{b2i227} records registration under any act or authority, \code{b2i222} records computer use and \code{b2i223} records internet use. Proprietor gender and social group are excluded from clustering inputs by project rule. The Discovery vocabulary was frozen and Validation was checked against it. Key alignment, row counts (463,255 / 99,255) and bitwise equality of the numerical columns all passed in the P2-DV v2 validation, after earlier parser and record-width remediations.
+
+\subsection{Scheme Data}
+The application seeds 18 schemes: 16 Central and 2 State (Punjab IBDP, Maharashtra PSI). Each scheme carries ministry, implementing agency, benefit bounds, application and information URLs, one source record (title, URL, clause reference, publication date) and 1--4 required documents. Source publication dates range from 2022-11-01 to 2024-07-01. Source URLs sit on 16 official or scheme-specific domains, for example \code{msme.gov.in}, \code{pmfme.mofpi.gov.in} and \code{www.cgtmse.in}. The \code{verified_by} fields hold internal desk labels rather than reviewer identities, and the repository contains no retrieved guideline documents. This report therefore treats the clause citations as recorded by the project, not as independently re-verified against official notifications.
+
+%=====================================================================
+\section{Clustering and Machine-Learning Methodology}
+\subsection{MiniBatch K-Means Baseline}
+For data $\{z_i\}$ and centroids $\{c_j\}_{j=1}^k$, K-Means minimizes
+\begin{equation}
+J=\sum_{i=1}^{N}\min_{j}\lVert z_i-c_j\rVert_2^2 .
+\label{eq:sse}
+\end{equation}
+The project's NumPy MiniBatch K-Means uses k-means++ seeding, batches of 1,024, per-centre learning rates and a reassignment ratio of 0.01. It stops when the centroid shift falls below $10^{-4}$, after 10 batches without improvement, or after 300 iterations. Stage~2 fitted $k\in\{2,3,4,5,6,8,10\}\times5$ seeds $\times2$ tracks, giving 70 fits. Validation labels were assigned to the nearest frozen Discovery centroid. Silhouette and Davies--Bouldin were computed on stratified sub-samples and Calinski--Harabasz on the full split. Stability is the mean ARI over all $\binom{5}{2}=10$ seed pairs:
+\begin{equation}
+\overline{\mathrm{ARI}}=\frac{1}{10}\sum_{s<t}\mathrm{ARI}\big(L^{(s)},L^{(t)}\big).
+\label{eq:ari}
+\end{equation}
+Leading $k$ was the most stable $k$ that met both floors (ARI $\geq0.50$ and minimum cluster $\geq0.5\%$). If no $k$ met both, the most stable $k$ was chosen.
+
+All 70 runs stopped through the patience criterion, with a maximum of 61 iterations. None met the tolerance test, so the code's ``converged'' flag reads false for every run. Stage~2B traced this to the flag definition: mini-batch noise keeps the absolute centroid shift above $10^{-4}$ even after the labels have settled. This report therefore describes these runs as patience-terminated, not as converged.
+
+\subsection{PSO- and GA-Initialized K-Means}
+Both searches encode a candidate as a flattened $k\times d$ centroid matrix in scaled space. They minimize (\ref{eq:sse}) on a deterministic, stratified 15,000-row Discovery sample. Empty clusters receive the penalty $10\cdot n_{\text{empty}}\cdot N\cdot\max_i\lVert z_i\rVert^2$, so an empty solution can never win. PSO uses 30 particles for up to 200 iterations (patience 25), with velocity update
+\begin{equation}
+v\leftarrow wv+c_1r_1(p_{\text{best}}-x)+c_2r_2(g_{\text{best}}-x),\quad x\leftarrow x+v,
+\label{eq:pso}
+\end{equation}
+where $w=0.72$, $c_1=c_2=1.49$ and velocity is clamped to 0.2 of each feature's range. The GA uses a population of 30 for up to 200 generations, tournament selection of size 3, SBX crossover ($\eta=15$, $p=0.8$) \cite{deb1995}, Gaussian mutation ($p=0.05$, $\sigma=0.1\times$span) and elitism of 2. The best centroid set from either search then initializes a full-Discovery MiniBatch refinement. Every search run stopped at its iteration budget and every refinement stopped by patience. As above, neither is described as converged.
+
+\subsection{Optuna/TPE Tuning}
+Optuna's TPE sampler (seed 20,261,400; 10 start-up trials; multivariate) ran 50 trials per track. It searched batch size $\in[256,4096]$ (log scale), max\_iter $\in[100,500]$, tol $\in[10^{-6},10^{-3}]$ (log), reassignment ratio $\in[0.001,0.1]$ (log) and patience $\in[5,30]$. Each trial fit on 70\% of Discovery and scored silhouette on the remaining 30\% with frozen centroids. Validation and Holdout did not participate in scoring. The top three trials per track were refit with the five project seeds.
+
+\subsection{Mixed-Data K-Prototypes}
+K-Prototypes \cite{huang1998} minimizes
+\begin{equation}
+C=\sum_{i}\Big(\sum_{m\in\mathcal{N}}(z_{im}-\mu_{jm})^2+\gamma\!\sum_{m\in\mathcal{C}}\mathbb{1}[x_{im}\neq q_{jm}]\Big),
+\label{eq:kproto}
+\end{equation}
+where $j$ is the assigned prototype, $\mathcal{N}$ the numerical and $\mathcal{C}$ the categorical columns. The pilot set $\gamma=0.5\cdot\overline{\sigma}_{\mathcal{N}}$ on its sample, which gave $\gamma=0.46355$. A purpose-built representation is needed because one-hot categorical columns mixed with scaled numerical columns under a single Euclidean metric give each category's weight implicitly through its number of levels. Equation~(\ref{eq:kproto}) makes the trade-off explicit through $\gamma$.
+
+\subsection{Specialist Segmentation}
+The financial-intermediation scope (25,897 establishments, 23,137 of them SHGs) was segmented separately. The study used MiniBatch K-Means on a five-column matrix (Option~B) and, as a sensitivity check, Gower distance \cite{gower1971} with HDBSCAN \cite{campello2013} on an 8,000-row stratified sample (Option~C). This was necessary because a 20,000-row HDBSCAN run exceeded the host's memory.
+
+%=====================================================================
+\section{Scheme Information, Eligibility and Matching Methodology}
+\subsection{Rule Representation}
+A scheme has one active \code{SchemeVersion}. Each version owns atomic \code{EligibilityRule} records with a dotted field path (for example \code{applicant.age} or \code{profile.project_cost_rs}), an operator, a JSON target, a mandatory flag, a clause citation and pass/fail/unknown messages. Fourteen operators are defined (\code{EQ}, \code{NEQ}, \code{GT}, \code{GTE}, \code{LT}, \code{LTE}, \code{BETWEEN}, \code{IN}, \code{NOT_IN}, \code{CONTAINS}, \code{IS_TRUE}, \code{IS_FALSE}, \code{ANY_OF}, \code{ALL_OF}). They are dispatched through typed functions, with no \code{eval()}. The seeded catalogue uses seven of them across 37 rules, 35 of which are mandatory (Table~\ref{tab:rules}).
+
+\begin{table}[t]
+\caption{Seeded Rule Catalogue (from \code{seed/rules_data.py})}
+\label{tab:rules}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & Value\\
+\midrule
+Schemes (Central / State) & 18 (16 / 2)\\
+Rules (mandatory / optional) & 37 (35 / 2)\\
+Rules per scheme (min--max) & 1--5\\
+Operators used & {\footnotesize\code{IS_TRUE} 13, \code{EQ} 7, \code{IN} 5,}\\
+ & {\footnotesize\code{LTE} 4, \code{IS_FALSE} 3, \code{BETWEEN} 3,}\\
+ & {\footnotesize\code{GTE} 2}\\
+Most-tested field & {\footnotesize Udyam registration (7 rules)}\\
+Source publication dates & 2022-11-01 to 2024-07-01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three-State Evaluation}
+Each condition evaluates to PASS, FAIL or UNKNOWN. A missing value (\code{None}) always gives UNKNOWN and is never treated as a pass. For a scheme with mandatory rule set $\mathcal{M}$, the status is
+\begin{equation}
+S=\begin{cases}
+\mathrm{I} & \exists r\in\mathcal{M}: o_r=\text{FAIL}\\
+\mathrm{NV} & \text{else if }\exists r\in\mathcal{M}: o_r=\text{UNKNOWN}\\
+\mathrm{E} & \text{otherwise,}
+\end{cases}
+\label{eq:status}
+\end{equation}
+where I, NV and E denote Ineligible, Needs Verification and Eligible. Optional rules are recorded and explained but cannot change $S$. Every rule in the version is evaluated, so missing fields form a checklist. Required documents produce a separate missing-documents list that does not change $S$. Each evaluation and its per-criterion results are persisted with the scheme version used.
+
+\subsection{Matching and Ranking}
+Recommendation cards are sorted by status (Eligible, then Needs Verification, then Ineligible) and, within a status, by the number of passed conditions in descending order. The ranking uses no similarity score and no cluster information. The profile's cluster id and name are copied into the evaluation only as context fields, and a dedicated test checks that changing them leaves outcomes unchanged.
+
+\subsection{What ``Eligible'' Means Here}
+\textsc{Eligible} means that every encoded mandatory condition passed. Because a scheme carries only 1--5 encoded rules, this is a preliminary screen, not a legal determination. The system's own disclaimer says that the final decision rests with the implementing agency. Section~X lists encoding gaps that make some outcomes more permissive than the underlying guidelines.
+
+%=====================================================================
+\section{System Implementation and Integration}
+\subsection{Segmentation Pipeline}
+The pipeline is written in Python 3.11 with pandas/pyarrow. Modules in \code{src/schememmatch/} cover aggregation, cleaning, clustering, Gower/PAM and mixed representation, and \code{src/optimization/} contains the PSO, GA, objective and refinement code. Optuna and \code{kmodes} run in isolated virtual environments so that the main environment stays unchanged. Every stage records input and output SHA-256 hashes and states which data it was not allowed to access. The latest commit, \code{ff3c0fa}, adds a Windows process-supervision and memory-telemetry helper (\code{process_telemetry.py}) to fix the missing exit code and memory reading in the earlier pilot. Its 32 synthetic tests are reported as passing. The helper is not yet connected to any benchmark runner.
+
+\subsection{Application}
+The backend uses FastAPI \cite{fastapi} with Pydantic v2 and SQLAlchemy 2.0, defaults to SQLite, and reads a \code{DATABASE_URL} override for PostgreSQL. It defines 13 tables: users, applicants, establishments, enterprise profile versions, schemes, scheme versions, sources, document requirements, rules, evaluations, condition results, bookmarks and audit logs. Passwords are hashed with bcrypt and sessions use JWT bearer tokens. Routers cover authentication, profiles, schemes, eligibility, integration and administration. On first start the service creates its tables and seeds two demonstration accounts, 18 schemes, 37 rules and five synthetic enterprise profiles. The client is built with React 18 \cite{react}, TypeScript, Vite and Tailwind. It has five views: overview, recommendations, catalogue, ML-contract hub and rule administration.
+
+\subsection{Integration Interface}
+Contract v1.0.0 defines an ingestion request. It carries the six CORE\_6 values, five categorical codes and an optional cluster block (id, name, description, confidence, model version). \code{POST /api/integration/member1/ingest} turns this into a new immutable \code{EnterpriseProfileVersion}, moves the active pointer and writes an audit entry. A sandbox call with a synthetic payload returned HTTP 200 and created version~2.
+
+\subsection{Integration Status}
+The audit found the following gaps between the two components. They define the remaining integration work.
+\begin{itemize}
+\item \emph{No real hand-off.} No code exports pipeline labels or features into the contract format. The cluster names in the seed data (for example ``Cluster 3: Rural Agro-Processing Micro Units'') are illustrative and do not come from any clustering artefact. Their declared model, ``KMeans-ASUSE2025-v1'', does not exist in the repository.
+\item \emph{Categorical semantics differ.} The contract describes \code{b2i227}, \code{b2i222} and \code{b2i223} as assistance received, books of accounts and statutory registration. The verified codebook defines them as registration, computer use and internet use. The contract's \code{ownership_form} values (\code{PROPRIETARY_MALE/FEMALE}) also differ from the pipeline's gender-neutral categories.
+\item \emph{Client not wired to the API.} Pages render bundled sample data (five schemes and hand-written scenario cards). The only API call, the criterion modal, sends no token, receives HTTP 401 and falls back to bundled criteria. The admin rule tester re-implements four operators in the browser instead of calling \code{/admin/rules/test}.
+\end{itemize}
+
+%=====================================================================
+\section{Experimental Results and Discussion}
+Results are grouped by the type of evidence: model evaluation (A--D), data validation (E) and software and integration testing (F--G). These categories are not interchangeable.
+
+\subsection{Numerical Baseline}
+Fig.~\ref{fig:stage2} shows the baseline sweep. CORE\_3 at $k{=}5$ is the only setting on either track that meets both floors (ARI 0.538, silhouette 0.337, minimum mean cluster 18,884). On CORE\_6 no $k$ reaches ARI 0.50, and the fallback $k{=}4$ (ARI 0.444, silhouette 0.195) was kept as a secondary, sub-population representation. Validation stability matched Discovery closely (0.540 and 0.445). The largest Discovery-to-Validation profile drift was $|\text{SMD}|=0.078$ for CORE\_3 and 0.039 for CORE\_6. Seed-to-seed variation was nonetheless substantial: the dominant CORE\_3 cluster's share ranged from 36\% to 63\% across seeds. At this stage $k{=}5$ is better described as a recurring region of solutions than as a fixed partition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_stage2_k.pdf}
+\caption{Stage~2 MiniBatch K-Means sweep (means over five seeds). (a) Discovery silhouette. (b) Mean seed-pair ARI with the project's 0.50 stability floor. Source: \code{stage2_k_selection_summary.csv}.}
+\label{fig:stage2}
+\end{figure}
+
+\subsection{Optimization Comparison}
+Table~\ref{tab:fourway} and Fig.~\ref{fig:fourway} compare the four approaches under identical seeds. Discovery SSE values are comparable only within a track. GA followed by refinement gives the best Validation silhouette, Davies--Bouldin and Calinski--Harabasz on both tracks, and much higher seed stability (CORE\_3 ARI 0.918, minimum seed pair 0.865). PSO also improves on the baseline but ranks below GA on every metric. The project's closure audit attributes most of the gain to centroid search: on full Discovery the GA search alone closes about 91--99.5\% of the SSE gap. TPE's best trials only match the baseline. In addition, 37 of 50 CORE\_3 TPE trials and 25 of 50 CORE\_6 trials failed with memory-allocation errors and received the penalty score, which narrowed the search the sampler actually explored. The Validation silhouette gains are modest in absolute terms (+0.015 on CORE\_3 and +0.057 on CORE\_6). The clearest benefit of optimization is reproducibility across seeds rather than sharper separation.
+
+\begin{table}[t]
+\caption{Four-Way Comparison (means over five seeds; Validation via frozen centroids)}
+\label{tab:fourway}
+\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Track & Approach & Disc.\ SSE & Val.\ Sil. & Val.\ DB & Val.\ CH & ARI\\
+\midrule
+CORE\_3 & MBKM & 467,585 & 0.335 & 0.952 & 57,394 & 0.538\\
+$k{=}5$ & TPE r1 & 442,261 & 0.341 & 0.950 & 59,585 & 0.556\\
+ & PSO+ref & 412,302 & 0.343 & 0.875 & 64,571 & 0.821\\
+ & GA+ref & \textbf{407,232} & \textbf{0.351} & \textbf{0.861} & \textbf{65,443} & \textbf{0.918}\\
+\midrule
+CORE\_6 & MBKM & 1,282,607 & 0.190 & 1.439 & 31,666 & 0.444\\
+$k{=}4$ & TPE r1 & 1,273,439 & 0.194 & 1.434 & 31,961 & 0.429\\
+ & PSO+ref & 1,200,353 & 0.230 & 1.283 & 35,615 & 0.644\\
+ & GA+ref & \textbf{1,169,934} & \textbf{0.247} & \textbf{1.200} & \textbf{37,271} & \textbf{0.753}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_fourway.pdf}
+\caption{Validation silhouette (a) and Discovery seed-pair ARI (b) by approach. Source: \code{stage4a_four_way_comparison.csv}.}
+\label{fig:fourway}
+\end{figure}
+
+\subsection{Segment Profiles}
+Representative CORE\_3 $k{=}5$ medians (PSO, seed 20261109) are as follows. A small group of larger establishments (4.0\%) has median receipts of Rs~496,250 and 10 workers. A zero-receipt group makes up 4.8\%. The remaining three single- or two-person groups are separated mainly by receipts (Rs~13,570 to Rs~112,500) and by tenure (4 to 15 years). These profiles describe the scale and owner tenure of CORE\_3 establishments. They carry no statutory meaning.
+
+\subsection{K-Prototypes Feasibility Pilot}
+One fit was run on a 10,000-row Discovery sample of the mixed representation, with $k{=}4$, Cao initialization, $n_{\text{init}}{=}1$, $\text{max\_iter}{=}10$ and seed 20261109. The final cost was 33,544.89 after reaching the iteration ceiling (Fig.~\ref{fig:p2}). Cluster sizes were 571, 4,424, 2,948 and 2,057, all above the 0.5\% floor. The fit took 11.52~s, and the parent process observed 24.22~s. The supervisor's exit code was unavailable, and its memory reading was implausible and was discarded. No silhouette, stability or Validation metric was computed. The cost was still falling at the final iteration, so this run demonstrates feasibility and runtime only. It is not a converged or validated partition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_p2bench_cost.pdf}
+\caption{P2-BENCH K-Prototypes cost trajectory as recorded in the result file. The run stopped at its 10-iteration ceiling while the cost was still decreasing.}
+\label{fig:p2}
+\end{figure}
+
+\subsection{Specialist Financial-Intermediation Segments}
+Option~B at $k{=}3$ (mean ARI 0.565) separates mature SHGs (29.6\%; median tenure 15 years), nascent SHGs (58.0\%) and non-SHG NIC-K entities (12.4\%; 76\% institutional accounts). The 8,000-row HDBSCAN sensitivity analysis recovered the SHG versus non-SHG split but not the tenure split within SHGs.
+
+\subsection{Data-Validation Evidence}
+Population scopes reconcile to 712,651 rows and to the weighted total. CORE\_3/CORE\_6 nesting has zero violations. P2-DV v2 passed its schema, key-alignment, vocabulary and numerical-equality checks. All canonical artefact hashes were unchanged across Stages~2--4A. These are integrity checks, not model metrics.
+
+\subsection{Software Tests (Application)}
+The backend documentation reports that all modules pass. Running the suite unchanged in a sandbox copy for this report gave a different result. \code{tests/test_rule_engine.py} has a syntax error at line~62 (\code{assert} combined with an unparenthesized walrus expression). That file and the two modules that import it cannot be collected, so only the catalogue module ran (3 passed). A separate diagnostic copy with that one line corrected collected 17 tests and all 17 passed, covering operators, field resolution, three-state resolution, optional-rule handling, contract metadata and cluster non-interference. This is a sandbox diagnostic, not the repository's own test result. The repository's test file still needs that one-line fix. The client compiled with \code{tsc} and built with Vite, producing bundle names identical to those committed in \code{dist/}.
+
+\subsection{End-to-End Application Run (Sandbox)}
+The backend was started on a fresh SQLite database in a sandbox, and recommendations were requested for each synthetic profile through the authenticated API (Fig.~\ref{fig:sandbox}). All 18 schemes were evaluated for each profile. A missing applicant age correctly produced Needs Verification for PMEGP and listed \code{applicant.age} in the checklist. Two outcomes differ from the project's test report. For profile~1, Stand-Up India was rated Eligible where the report expects Needs Verification, because no no-default rule is encoded. For profile~5, the Startup India Seed Fund was rated Eligible where the report expects Needs Verification, because DPIIT recognition is not encoded. Profile~1 is also rated Eligible for 11 schemes, which reflects how few rules some schemes carry. All profiles and cluster labels in this run are synthetic.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_sandbox_outcomes.pdf}
+\caption{Status counts over the 18 seeded schemes for the five synthetic profiles, from a sandbox run of the unmodified backend. Labels accompany colour so that status does not depend on colour alone.}
+\label{fig:sandbox}
+\end{figure}
+
+Fig.~\ref{fig:ui} shows the running client. The recommendation view and the explanation modal show the intended interaction: status badges, pass/fail/unknown per criterion, the clause citation and a non-interference notice. As noted in Section~VIII, the cards are bundled sample data, not live API responses.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/fig_ui_matching.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/fig_ui_modal.png}
+\caption{SchemeMatch client built from the repository source and run locally for this report. Left: recommendation view for synthetic scenario~1. Right: criterion-by-criterion breakdown with clause citations. These views display data bundled in the client; the modal's API request returned HTTP 401 and the bundled fallback was shown.}
+\label{fig:ui}
+\end{figure*}
+
+%=====================================================================
+\section{Limitations and Threats to Validity}
+\textit{Representation and population.} Complete-case cohorts exclude a group dominated by SHGs and NIC-K establishments, so segment shares are cohort-specific. Results depend on the chosen features, transforms and the robust scaler. CORE\_6 separation is weak (silhouette below 0.25).
+
+\textit{Model evidence.} Holdout generalization has not been assessed. Baseline partitions vary across seeds. Search and TPE budgets were bounded, and most TPE trials failed with memory errors. The K-Prototypes pilot is a single non-converged run with a heuristically chosen $\gamma$ and no quality metrics. Comparison of K-Prototypes with the numerical models has not been done.
+
+\textit{Eligibility encoding.} The engine evaluates only conjunctions of mandatory rules and has no OR groups. Stand-Up India's ``SC/ST \emph{or} woman'' condition is stored as two optional rules and is therefore not enforced. The Startup India Seed Fund rule uses \code{tenure_under_current_owner_at_location} as an incorporation-age proxy, which conflicts with the project's own semantic rule. When no earlier profile version exists, the ingestion adapter copies survey receipts into \code{annual_turnover_rs}. No seeded rule reads that field at present, but it conflicts with the rule that receipts are not turnover. With 1--5 rules per scheme, ``Eligible'' is a preliminary screen.
+
+\textit{Scheme freshness.} Source dates end in mid-2024 and citations were not re-verified for this report. As one example, a news report of a Ministry of MSME circular states that CLCS-TUS stopped accepting applications after March~2020 \cite{knn_clcss}, yet \code{CLCSS_TECH} is seeded as active. The catalogue therefore needs an official re-verification pass before any applicant-facing use.
+
+\textit{Software and integration.} Three of the four backend test modules do not load as shipped. The client shows bundled data. No real segment output has passed through the contract, and the categorical code meanings in the contract disagree with the codebook. The 69/69 pipeline tests and the 32 telemetry tests were reported by the project and were not re-run here.
+
+%=====================================================================
+\section{Future Scope}
+The following items are planned and none is implemented yet:
+\begin{enumerate}
+\item fix the test syntax error and add an end-to-end API test using a real exported profile;
+\item connect client pages to the authenticated API and route the admin tester to \code{/admin/rules/test};
+\item write a contract exporter from GA-refined CORE\_3 labels and correct the categorical semantics and ownership codes in the contract;
+\item add AND/OR rule groups, remove survey proxies from statutory rules, and re-verify every scheme against current official notifications with stored effective dates;
+\item complete TPE-tuned K-Prototypes and a calibrated $\gamma$ study, then a candidate-model comparison including hierarchical and density-based methods where justified;
+\item request separate approval for one Holdout evaluation of the selected model;
+\item publish weighted segment descriptions with explicit cohort qualifiers, then add deployment, monitoring and user evaluation.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+SchemeMatch set out to describe the diversity of India's unincorporated enterprises and to connect applicants to schemes without confusing the two tasks. The implemented pipeline accounts for all 712,651 ASUSE establishments, builds bias-audited cohorts, and shows that GA-initialized K-Means gives markedly more reproducible CORE\_3 and CORE\_6 segments than the baseline, PSO or TPE, with modest Validation silhouette gains. A mixed-type representation is validated, and a single K-Prototypes pilot shows feasibility but not convergence. The application implements a transparent three-state rule engine with citations, checklists and persistence, and it runs end to end on synthetic profiles. Several things remain unfinished: real segment outputs do not yet flow into the application, the client is not bound to the API, the shipped tests need a one-line fix, several rule encodings and scheme records need correction, and no Holdout evidence exists. Throughout, cluster membership provides context only, and eligibility statements come only from the cited rules.
+
+\section*{Acknowledgment}
+The authors thank \verify{supervisor name and title} for guidance, and Lovely Professional University for supporting this work. ASUSE 2025 microdata are published by the National Statistics Office, Ministry of Statistics and Programme Implementation, Government of India.
+
+\bibliographystyle{IEEEtran-doi}
+\bibliography{references}
+
+\end{document}

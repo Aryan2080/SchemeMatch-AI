@@ -1,0 +1,28 @@
+split,feature,category,count,percentage
+VALIDATION,ownership_form,PROPRIETARY,97325,98.05551357614226
+VALIDATION,ownership_form,PARTNERSHIP_SAME_HOUSEHOLD,297,0.2992292579718906
+VALIDATION,ownership_form,PARTNERSHIP_OTHER_HOUSEHOLDS,631,0.6357362349503803
+VALIDATION,ownership_form,SOCIETY_TRUST_ASSOCIATION,882,0.8886202206437963
+VALIDATION,ownership_form,COOPERATIVE,118,0.11888569845347842
+VALIDATION,ownership_form,OTHER,2,0.0020150118381945495
+VALIDATION,nic_section,"A — Agriculture, forestry and fishing",6,0.006045035514583648
+VALIDATION,nic_section,C — Manufacturing,25413,25.603747922019043
+VALIDATION,nic_section,"D — Electricity, gas, steam and air conditioning supply",3,0.003022517757291824
+VALIDATION,nic_section,"E — Water supply; sewerage, waste management & remediation",477,0.48058032340940005
+VALIDATION,nic_section,G — Wholesale and retail trade; repair of motor vehicles,25451,25.642033146944737
+VALIDATION,nic_section,H — Transportation and storage,9378,9.448390509294242
+VALIDATION,nic_section,I — Accommodation and food service activities,8996,9.063523248199083
+VALIDATION,nic_section,J — Information and communication,792,0.7979446879250416
+VALIDATION,nic_section,L — Real estate activities,7755,7.813208402599365
+VALIDATION,nic_section,"M — Professional, scientific and technical activities",999,1.0064984131781773
+VALIDATION,nic_section,N — Administrative and support service activities,3706,3.7338169361745
+VALIDATION,nic_section,P — Education,4074,4.104579114402297
+VALIDATION,nic_section,Q — Human health and social work activities,2399,2.417006699914362
+VALIDATION,nic_section,"R — Arts, entertainment and recreation",831,0.8372374187698353
+VALIDATION,nic_section,S — Other service activities,8975,9.042365623898041
+VALIDATION,b2i227,1 — Yes,40906,41.21303712659312
+VALIDATION,b2i227,2 — No,58349,58.78696287340688
+VALIDATION,b2i222,1 — Yes,7689,7.746713011938946
+VALIDATION,b2i222,2 — No,91566,92.25328698806105
+VALIDATION,b2i223,1 — Yes,47382,47.73764545866707
+VALIDATION,b2i223,2 — No,51873,52.26235454133293

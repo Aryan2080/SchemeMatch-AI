@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETED",
+  "dry_run": false,
+  "model_version": "synthetic_kproto_k4_benchmark_v1",
+  "clustering_algorithm": "K-Prototypes",
+  "total_records_processed": 10,
+  "successful_ingestions": 10,
+  "records_created": 0,
+  "records_updated": 10,
+  "failed_records": 0,
+  "cluster_distribution": {
+    "1": 3,
+    "2": 3,
+    "3": 2,
+    "0": 2
+  },
+  "error_count": 0,
+  "errors": [],
+  "elapsed_seconds": 0.763
+}

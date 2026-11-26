@@ -1,0 +1,21 @@
+{
+  "receipt_id": "p2_bench_provenance_receipt_v1",
+  "schema_version": "1.0.0",
+  "experiment_id": "stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1",
+  "created_at_utc": "2026-11-18T04:21:09Z",
+  "source_git_commit": "74233f9f58980c038db0cad2f002f3f8492329f7",
+  "references": {
+    "original_benchmark_manifest": "reports/general_clustering/stage4b_phase2/p2_bench/stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1_manifest.json",
+    "original_benchmark_report": "reports/general_clustering/stage4b_phase2/p2_bench/stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1_report.md",
+    "original_independent_audit_report": "reports/general_clustering/stage4b_phase2/p2_bench/p2_bench_independent_audit_v1.md",
+    "configuration": "reports/general_clustering/stage4b_phase2/p2_bench/stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1_config.json",
+    "result": "reports/general_clustering/stage4b_phase2/p2_bench/stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1_result.json"
+  },
+  "sha256": {
+    "original_manifest": "1bf4bea02b91de65626283c6a5cdf20d2f140f73c6f2102e3e6f2eeee03cf339",
+    "original_benchmark_report": "48fa0d23889ee373f315cb6a7627b411d18fff29026b41080896f4b09397056a",
+    "independent_audit_report": "f8dc5a6d158362ef78b462ed220eafc920ccf53bf3147b4c66193f6838749a9f"
+  },
+  "receipt_role": "Supplemental integrity receipt for selected existing P2-BENCH provenance documents; not a replacement manifest.",
+  "preservation_statement": "The original benchmark artifacts were not modified to create this receipt."
+}

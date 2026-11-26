@@ -1,0 +1,48 @@
+{
+  "mapping_id": "stage4b_phase1_discovery_observed_category_vocabulary_v2",
+  "output_version": "v2",
+  "source_manifest": "reports/general_clustering/stage4b_phase1/stage4b_categorical_feature_manifest_v1.csv",
+  "source_mapping_code": "scripts/experiments/general_clustering/audit_stage4b_categoricals.py",
+  "nic_crosswalk": "src/schememmatch/nic_sections.py",
+  "fit_split": "DISCOVERY",
+  "categories": {
+    "ownership_form": [
+      "PROPRIETARY",
+      "PARTNERSHIP_SAME_HOUSEHOLD",
+      "PARTNERSHIP_OTHER_HOUSEHOLDS",
+      "SOCIETY_TRUST_ASSOCIATION",
+      "COOPERATIVE",
+      "OTHER"
+    ],
+    "nic_section": [
+      "A — Agriculture, forestry and fishing",
+      "C — Manufacturing",
+      "D — Electricity, gas, steam and air conditioning supply",
+      "E — Water supply; sewerage, waste management & remediation",
+      "G — Wholesale and retail trade; repair of motor vehicles",
+      "H — Transportation and storage",
+      "I — Accommodation and food service activities",
+      "J — Information and communication",
+      "L — Real estate activities",
+      "M — Professional, scientific and technical activities",
+      "N — Administrative and support service activities",
+      "P — Education",
+      "Q — Human health and social work activities",
+      "R — Arts, entertainment and recreation",
+      "S — Other service activities"
+    ],
+    "b2i227": [
+      "1 — Yes",
+      "2 — No"
+    ],
+    "b2i222": [
+      "1 — Yes",
+      "2 — No"
+    ],
+    "b2i223": [
+      "1 — Yes",
+      "2 — No"
+    ]
+  },
+  "validation_policy": "Frozen Discovery vocabulary; unseen Validation categories are rejected"
+}

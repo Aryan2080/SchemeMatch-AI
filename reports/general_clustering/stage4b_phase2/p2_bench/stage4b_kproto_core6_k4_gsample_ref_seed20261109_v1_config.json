@@ -1,0 +1,110 @@
+{
+  "experiment_id": "stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1",
+  "authorization": "P2-BENCH: one 10,000-row Discovery-only fit",
+  "input": {
+    "path": "data/processed/general_clustering/stage4b_phase2/p2_dv/v2/discovery_mixed_v2.parquet",
+    "manifest_id": "stage4b_p2_dv_representation_v2",
+    "sha256": "91f8e743b26afed283e80bd1b3a5f36832596196c74e7806d77cedde1b768d03",
+    "manifest_sha256": "eade80ba385c6b09e3592e4357b40d814a3ef1931d6823e0879bff7cca6b0e1d"
+  },
+  "sample": {
+    "size": 10000,
+    "seed": 20261109,
+    "method": "numpy.random.default_rng(20261109).choice(n, size=10000, replace=False); preserve returned order",
+    "bit_generator": "PCG64"
+  },
+  "schema": {
+    "schema_id": "stage4b_core6_mixed_schema_v1",
+    "feature_order": [
+      "receipts_component_sum_rs__scaled",
+      "employment_total_headcount__scaled",
+      "tenure_under_current_owner_at_location__scaled",
+      "opex_total_rs__scaled",
+      "gross_value_added_market_rs__scaled",
+      "fixed_assets_owned_market_value_rs__scaled",
+      "ownership_form",
+      "nic_section",
+      "b2i227",
+      "b2i222",
+      "b2i223"
+    ],
+    "numerical_features": [
+      "receipts_component_sum_rs__scaled",
+      "employment_total_headcount__scaled",
+      "tenure_under_current_owner_at_location__scaled",
+      "opex_total_rs__scaled",
+      "gross_value_added_market_rs__scaled",
+      "fixed_assets_owned_market_value_rs__scaled"
+    ],
+    "categorical_features": [
+      "ownership_form",
+      "nic_section",
+      "b2i227",
+      "b2i222",
+      "b2i223"
+    ],
+    "categorical_indices": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "config_sha256": "8466dd63c11c8a418ec2ae2552c3449a05968277bc8c49091baa2b3ec5e663e6"
+  },
+  "gamma": {
+    "formula": "0.5 * mean(std(sample Discovery numeric columns))",
+    "std_convention": "NumPy population standard deviation, ddof=0",
+    "reference_population": "deterministic 10,000-row Discovery benchmark sample only",
+    "resolved_value": 0.4635532314231486,
+    "numeric_population_std_by_feature": {
+      "receipts_component_sum_rs__scaled": 1.1247935769856636,
+      "employment_total_headcount__scaled": 1.0699616389698157,
+      "tenure_under_current_owner_at_location__scaled": 0.8044939869015904,
+      "opex_total_rs__scaled": 0.7948042823904117,
+      "gross_value_added_market_rs__scaled": 0.909827450482837,
+      "fixed_assets_owned_market_value_rs__scaled": 0.8587578413474654
+    },
+    "sample_rows": 10000
+  },
+  "estimator": {
+    "class": "kmodes.kprototypes.KPrototypes",
+    "n_clusters": 4,
+    "init": "Cao",
+    "n_init": 1,
+    "n_jobs": 1,
+    "max_iter": 10,
+    "random_state": 20261109,
+    "verbose": 0
+  },
+  "resource_limits": {
+    "rss_cap_bytes": 6442450944,
+    "available_memory_floor_fraction": 0.2,
+    "wall_time_cap_seconds": 1800
+  },
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "D:\\Unsupervised\\.venv_kprototypes\\Scripts\\python.exe",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 16,
+    "kmodes": "0.12.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.6.1",
+    "pyarrow": "17.0.0",
+    "joblib": "1.6.0"
+  },
+  "code_revision": "74233f9f58980c038db0cad2f002f3f8492329f7",
+  "sample_keys_exported": false,
+  "code_sha256": {
+    "extraction_script": "e28fc2bdaeab98a1e6bde907c8d2912d2d4553288e7647fd2c04da0bc39b5002",
+    "representation_contract": "e803d03feeab283eeb66c4e790fcf2a0bc6f6acf37eb9efd46d3789eba99575e"
+  },
+  "pre_fit_memory": {
+    "physical_ram_bytes": 16803053568,
+    "available_ram_bytes": 3987783680,
+    "available_fraction": 0.2373249400093801
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "process_id":  18508,
+    "exit_code":  null,
+    "parent_observed_wall_seconds":  24.2202645,
+    "peak_process_working_set_bytes":  null,
+    "peak_rss_cap_bytes":  6442450944,
+    "minimum_available_physical_memory_bytes":  3939680256,
+    "physical_memory_bytes":  16803053568,
+    "available_memory_floor_bytes":  3360610714,
+    "stopped_reason":  null,
+    "sampling_interval_ms":  500,
+    "peak_memory_measurement":  "unavailable; PowerShell process telemetry returned an implausible 4,214,784-byte value and is not reported as valid",
+    "runner_exit_status_note":  "Start-Process ExitCode was unavailable (null); runner wrote fit_completed_and_outputs_validated with fit_calls=1, outputs are present, and no resource-stop reason was recorded"
+}

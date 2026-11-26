@@ -1,0 +1,28 @@
+split,feature,category,count,percentage
+DISCOVERY,ownership_form,PROPRIETARY,454352,98.07816429396337
+DISCOVERY,ownership_form,PARTNERSHIP_SAME_HOUSEHOLD,1400,0.30220936633171797
+DISCOVERY,ownership_form,PARTNERSHIP_OTHER_HOUSEHOLDS,2905,0.6270844351383148
+DISCOVERY,ownership_form,SOCIETY_TRUST_ASSOCIATION,4118,0.8889272646814389
+DISCOVERY,ownership_form,COOPERATIVE,469,0.10124013772112551
+DISCOVERY,ownership_form,OTHER,11,0.002374502164034927
+DISCOVERY,nic_section,"A — Agriculture, forestry and fishing",26,0.00561245966044619
+DISCOVERY,nic_section,C — Manufacturing,118448,25.56863930232809
+DISCOVERY,nic_section,"D — Electricity, gas, steam and air conditioning supply",17,0.0036696851625994324
+DISCOVERY,nic_section,"E — Water supply; sewerage, waste management & remediation",2061,0.44489536000690766
+DISCOVERY,nic_section,G — Wholesale and retail trade; repair of motor vehicles,118953,25.677650538040606
+DISCOVERY,nic_section,H — Transportation and storage,43497,9.389429148093383
+DISCOVERY,nic_section,I — Accommodation and food service activities,41260,8.906541753461916
+DISCOVERY,nic_section,J — Information and communication,3929,0.848129000226657
+DISCOVERY,nic_section,L — Real estate activities,36751,7.93321173004069
+DISCOVERY,nic_section,"M — Professional, scientific and technical activities",4739,1.0229787050328654
+DISCOVERY,nic_section,N — Administrative and support service activities,17417,3.759700380999665
+DISCOVERY,nic_section,P — Education,18868,4.072918802819181
+DISCOVERY,nic_section,Q — Human health and social work activities,11430,2.467323612265383
+DISCOVERY,nic_section,"R — Arts, entertainment and recreation",3852,0.8315074850784125
+DISCOVERY,nic_section,S — Other service activities,42007,9.067792036783198
+DISCOVERY,b2i227,1 — Yes,189436,40.89238108601094
+DISCOVERY,b2i227,2 — No,273819,59.10761891398906
+DISCOVERY,b2i222,1 — Yes,35026,7.560846617953395
+DISCOVERY,b2i222,2 — No,428229,92.4391533820466
+DISCOVERY,b2i223,1 — Yes,220511,47.60034969940961
+DISCOVERY,b2i223,2 — No,242744,52.39965030059039

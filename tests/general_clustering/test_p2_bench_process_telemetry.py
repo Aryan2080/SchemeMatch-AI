@@ -20,11 +20,87 @@ from schememmatch.process_telemetry import (  # noqa: E402
     classify_worker_exit_code,
     supervise_process,
 )
+from schememmatch.process_telemetry import _utc_timestamp
 
 
 def _python_worker(source: str) -> list[str]:
     """A tiny child process that neither loads data nor invokes an estimator."""
     return [sys.executable, "-c", source]
+
+
+class _MockPopen:
+    pid = 4242
+    def __init__(self, *, exit_after=2, events=None):
+        self.calls = 0
+        self.exit_after = exit_after
+        self.events = events if events is not None else []
+    def poll(self):
+        self.calls += 1
+        return 0 if self.calls >= self.exit_after else None
+    def wait(self, timeout=None):
+        return 0
+    def terminate(self):
+        self.events.append("terminate")
+    def kill(self):
+        self.events.append("kill")
+
+
+class _MockSystemReader:
+    def __init__(self, readings):
+        self.readings = list(readings)
+        self.calls = 0
+    def read(self):
+        self.calls += 1
+        value = self.readings.pop(0) if self.readings else self.readings_fallback
+        if isinstance(value, Exception):
+            raise value
+        return value
+    @property
+    def readings_fallback(self):
+        return _system_reading()
+
+
+def _system_reading(*, available=80, total=100, commit=80, limit=100, status="complete",
+                    observed_monotonic=None):
+    if observed_monotonic is None:
+        observed_monotonic = time.monotonic()
+    return {"scope": "system", "timestamp_utc": _utc_timestamp(),
+            "observed_monotonic": observed_monotonic,
+            "measurement_status": status, "total_physical_bytes": total,
+            "available_physical_bytes": available, "physical_memory_load_percent": 20,
+            "system_commit_bytes": commit, "system_commit_limit_bytes": limit,
+            "system_commit_utilization": commit / limit,
+            "measurement_error": None if status == "complete" else "mock unavailable"}
+
+
+def _supervise_mocked_system(readings, *, popen=None, monotonic=time.monotonic,
+                             sleep=lambda _s: None, utc_now=_utc_timestamp):
+    reader = _MockSystemReader(readings)
+    process = popen or _MockPopen()
+    result = supervise_process(
+        ["synthetic-only"], popen_factory=lambda *_a, **_k: process,
+        system_memory_reader=reader, monotonic=monotonic, sleep=sleep,
+        utc_now=utc_now,
+        poll_interval_seconds=0.001, termination_grace_seconds=0,
+    )
+    return result, reader, process
+
+
+@pytest.mark.parametrize("inherit_stdin, expected", [(False, subprocess.DEVNULL), (True, None)])
+def test_supervisor_stdin_is_inherited_only_when_explicitly_enabled(inherit_stdin, expected):
+    captured = {}
+    def fake_popen(command, **kwargs):
+        captured["command"] = list(command)
+        captured["kwargs"] = dict(kwargs)
+        return _MockPopen(exit_after=1)
+
+    telemetry = supervise_process(
+        ["synthetic-only"], popen_factory=fake_popen, inherit_stdin=inherit_stdin,
+        poll_interval_seconds=0.001,
+    )
+    assert telemetry.worker_exit_status == "success"
+    assert captured["kwargs"].get("stdin") is expected
+    assert captured["kwargs"]["shell"] is False
 
 
 class _SequenceSession:
@@ -112,6 +188,249 @@ def test_synthetic_worker_success_returns_exact_zero_exit_code():
     assert result.worker_exit_code_error is None
     assert result.memory_measurement_status == "complete"
     assert result.memory_cap_status == "not_configured"
+
+
+def test_system_preflight_and_repeated_healthy_samples_allow_mocked_worker():
+    result, reader, _ = _supervise_mocked_system([_system_reading(), _system_reading()])
+    assert result.worker_exit_status == "success"
+    assert result.system_memory_preflight_status == "passed"
+    assert result.system_memory_status == "within_thresholds"
+    assert [x["stage"] for x in result.system_memory_samples] == ["preflight", "periodic"]
+    assert reader.calls == 2
+
+
+@pytest.mark.parametrize(("available", "expected"), [(20, "passed"), (19, "pressure"), (21, "passed")])
+def test_system_preflight_physical_threshold_boundaries_do_not_launch_when_low(available, expected):
+    launched = []
+    reader = _MockSystemReader([_system_reading(available=available, observed_monotonic=1.0)])
+    result = supervise_process(["synthetic-only"], system_memory_reader=reader,
+                               popen_factory=lambda *_a, **_k: launched.append(True),
+                               monotonic=lambda: 1.0)
+    assert result.system_memory_preflight_status == expected
+    assert bool(launched) is (available >= 20)
+    if available < 20:
+        assert result.worker_exit_status == "preflight_physical_memory_pressure"
+        assert result.worker_cleanup_status == "not_started"
+
+
+@pytest.mark.parametrize(("commit", "warning", "allowed"), [
+    (84, False, True), (85, True, True), (89, True, True),
+    (90, True, False), (91, True, False),
+])
+def test_system_preflight_commit_boundaries(commit, warning, allowed):
+    launched = []
+    reader = _MockSystemReader([_system_reading(commit=commit, observed_monotonic=1.0)])
+    result = supervise_process(["synthetic-only"], system_memory_reader=reader,
+                               popen_factory=lambda *_a, **_k: launched.append(True) or _MockPopen(),
+                               monotonic=lambda: 1.0, sleep=lambda _s: None)
+    assert result.system_memory_warning is warning
+    assert bool(launched) is allowed
+    if not allowed:
+        assert result.worker_exit_status == "preflight_system_commit_pressure"
+
+
+@pytest.mark.parametrize("bad", [None, {"scope": "system"}, RuntimeError("reader failed")])
+def test_preflight_invalid_unavailable_and_exception_never_launch(bad):
+    launched = []
+    reader = _MockSystemReader([bad])
+    result = supervise_process(["synthetic-only"], system_memory_reader=reader,
+                               popen_factory=lambda *_a, **_k: launched.append(True),
+                               monotonic=lambda: 1.0)
+    assert not launched
+    assert result.system_memory_preflight_status in {"invalid", "unavailable"}
+    assert result.worker_cleanup_status == "not_started"
+
+
+def test_preflight_stale_monotonic_observation_never_launches():
+    launched = []
+    stale = _system_reading(observed_monotonic=time.monotonic() - 10.0)
+    result = supervise_process(
+        ["synthetic-only"], system_memory_reader=_MockSystemReader([stale]),
+        popen_factory=lambda *_a, **_k: launched.append(True),
+    )
+    assert not launched
+    assert result.system_memory_preflight_status == "invalid"
+    assert result.system_memory_preflight_reason == "preflight_system_memory_telemetry_stale"
+    assert result.worker_cleanup_status == "not_started"
+
+
+def test_in_run_physical_pressure_uses_single_bounded_cleanup():
+    events = []
+    process = _MockPopen(exit_after=100, events=events)
+    result, _, _ = _supervise_mocked_system([_system_reading(), _system_reading(available=19)], popen=process)
+    assert result.system_memory_termination_reason == "system_available_memory_pressure"
+    assert result.worker_reaped is True
+    assert events == ["terminate"]
+
+
+def test_in_run_physical_availability_exactly_twenty_percent_continues_without_termination():
+    events = []
+    process = _MockPopen(exit_after=2, events=events)
+    result, _, _ = _supervise_mocked_system(
+        [_system_reading(), _system_reading(available=20)], popen=process,
+    )
+    assert result.worker_exit_status == "success"
+    assert result.system_memory_status == "within_thresholds"
+    assert result.system_memory_termination_reason is None
+    assert result.system_memory_samples[-1]["evaluation"]["available_fraction"] == pytest.approx(0.20)
+    assert result.termination_requested is False
+    assert events == []
+
+
+def test_in_run_commit_warning_continues_and_is_recorded():
+    result, _, _ = _supervise_mocked_system([_system_reading(), _system_reading(commit=85)])
+    assert result.worker_exit_status == "success"
+    assert result.system_memory_warning is True
+    assert len(result.system_memory_samples) == 2
+
+
+def test_in_run_commit_at_eighty_nine_percent_warns_without_termination():
+    events = []
+    result, _, _ = _supervise_mocked_system(
+        [_system_reading(), _system_reading(commit=89)],
+        popen=_MockPopen(exit_after=2, events=events),
+    )
+    assert result.worker_exit_status == "success"
+    assert result.system_memory_warning is True
+    assert result.system_memory_status == "within_thresholds"
+    assert result.system_memory_termination_reason is None
+    assert result.system_memory_samples[-1]["evaluation"]["commit_utilization"] == pytest.approx(0.89)
+    assert result.termination_requested is False
+    assert events == []
+
+
+def test_in_run_commit_hard_stop_terminates():
+    events = []
+    process = _MockPopen(exit_after=100, events=events)
+    result, _, _ = _supervise_mocked_system([_system_reading(), _system_reading(commit=90)], popen=process)
+    assert result.system_memory_termination_reason == "system_commit_pressure"
+    assert result.worker_reaped is True
+    assert events == ["terminate"]
+
+
+def test_simultaneous_worker_and_system_pressure_preserves_precedence_and_single_cleanup():
+    events = []
+    process = _MockPopen(exit_after=100, events=events)
+    process_reader = _SequenceReader([(500, 400), (1500, 1200), (1500, 1200)])
+    system_reader = _MockSystemReader([
+        _system_reading(), _system_reading(commit=90),
+    ])
+    result = supervise_process(
+        ["synthetic-only"], popen_factory=lambda *_a, **_k: process,
+        memory_cap_bytes=1000, memory_reader=process_reader,
+        system_memory_reader=system_reader,
+        poll_interval_seconds=0.001, termination_grace_seconds=0,
+    )
+    # Existing precedence is worker working-set breach first; system commit
+    # pressure remains separately available as secondary diagnostic evidence.
+    assert result.worker_exit_status == "memory_cap_exceeded"
+    assert result.memory_cap_status == "exceeded"
+    assert result.system_memory_termination_reason == "system_commit_pressure"
+    assert result.system_memory_status == "pressure"
+    assert result.worker_reaped is True
+    assert events == ["terminate"]
+
+
+@pytest.mark.parametrize("bad", [{"scope": "system"}, RuntimeError("poll failure")])
+def test_in_run_invalid_or_exceptional_reading_fails_closed_without_reuse(bad):
+    events = []
+    result, reader, _ = _supervise_mocked_system([_system_reading(), bad], popen=_MockPopen(exit_after=100, events=events))
+    assert result.system_memory_status == "incomplete"
+    assert result.system_memory_termination_reason == "system_memory_telemetry_failure"
+    assert len(result.system_memory_samples) == 2
+    assert events == ["terminate"]
+    assert reader.calls == 2
+
+
+def test_in_run_explicit_unavailable_measurement_fails_closed_without_reuse():
+    events = []
+    result, reader, _ = _supervise_mocked_system(
+        [_system_reading(), _system_reading(status="unavailable")],
+        popen=_MockPopen(exit_after=100, events=events),
+    )
+    assert len(result.system_memory_samples) == 2
+    assert result.system_memory_samples[0]["evaluation"]["measurement_status"] == "complete"
+    assert result.system_memory_samples[1]["measurement_status"] == "unavailable"
+    assert result.system_memory_status == "incomplete"
+    assert result.system_memory_termination_reason == "system_memory_telemetry_failure"
+    assert result.worker_exit_status == "system_memory_telemetry_failure"
+    assert reader.calls == 2
+    assert result.worker_reaped is True
+    assert events == ["terminate"]
+
+
+@pytest.mark.parametrize(("advance_seconds", "expected_freshness"), [
+    (4.9, "fresh"),
+    (5.1, "stale"),
+])
+def test_monotonic_clock_advancement_controls_periodic_freshness(
+    advance_seconds, expected_freshness,
+):
+    class FakeClock:
+        value = 100.0
+
+        def monotonic(self):
+            return self.value
+
+        def sleep(self, _duration):
+            self.value += advance_seconds
+
+    clock = FakeClock()
+    events = []
+    # The synthetic observations are paired with monotonic time 100. The
+    # periodic reading is deliberately timestamped before the simulated delay,
+    # modeling a cached/slow observation. UTC is held fixed and cannot affect
+    # the monotonic freshness decision.
+    readings = [
+        _system_reading(observed_monotonic=100.0),
+        _system_reading(observed_monotonic=100.0),
+    ]
+    result, reader, _ = _supervise_mocked_system(
+        readings,
+        popen=_MockPopen(exit_after=2 if expected_freshness == "fresh" else 100, events=events),
+        monotonic=clock.monotonic,
+        sleep=clock.sleep,
+        utc_now=lambda: "2000-01-01T00:00:00Z",
+    )
+    periodic = result.system_memory_samples[-1]
+    assert periodic["freshness_status"] == expected_freshness
+    assert reader.calls == 2
+    if expected_freshness == "fresh":
+        assert result.worker_exit_status == "success"
+        assert result.system_memory_status == "within_thresholds"
+        assert result.system_memory_termination_reason is None
+        assert events == []
+    else:
+        assert result.system_memory_status == "incomplete"
+        assert result.system_memory_termination_reason == "system_memory_telemetry_failure"
+        assert result.worker_exit_status == "system_memory_telemetry_failure"
+        assert events == ["terminate"]
+
+
+def test_in_run_stale_monotonic_observation_fails_closed_without_reusing_preflight():
+    events = []
+    stale = _system_reading()
+    stale["observed_monotonic"] = time.monotonic() - 10.0
+    result, reader, _ = _supervise_mocked_system(
+        [_system_reading(), stale],
+        popen=_MockPopen(exit_after=100, events=events),
+    )
+    assert result.system_memory_status == "incomplete"
+    assert result.system_memory_termination_reason == "system_memory_telemetry_failure"
+    assert result.system_memory_samples[1]["freshness_status"] == "stale"
+    assert "freshness interval" in result.system_memory_samples[1]["evaluation"]["reason"]
+    assert reader.calls == 2
+    assert events == ["terminate"]
+
+
+def test_utc_wall_clock_adjustment_does_not_override_fresh_monotonic_observation():
+    result, _, _ = _supervise_mocked_system(
+        [_system_reading(), _system_reading()],
+        utc_now=lambda: "2000-01-01T00:00:00Z",
+    )
+    assert result.system_memory_preflight_status == "passed"
+    assert result.system_memory_status == "within_thresholds"
+    assert len(result.system_memory_samples) == 2
 
 
 def test_synthetic_worker_nonzero_exit_code_is_preserved():

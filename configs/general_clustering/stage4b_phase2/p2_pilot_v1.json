@@ -1,0 +1,138 @@
+{
+  "schema_id": "stage4b_p2_pilot_runner_config_v1",
+  "schema_version": 1,
+  "experiment_id": "stage4b_p2_pilot_core6_v1",
+  "fit_scope": "DISCOVERY",
+  "sample_size": 20000,
+  "sampling_policy": {
+    "status": "FROZEN",
+    "method": "numpy_default_rng_choice_without_replacement_v1",
+    "seed": 20261120,
+    "bit_generator": "PCG64",
+    "replace": false,
+    "preserve_order": true,
+    "decision_note": "Approved 2026-11-20 for a 463,255-row Discovery population: uniform sample without replacement using default_rng/PCG64; dedicated sampling seed distinct from estimator seeds; preserve returned order and reuse the same ordered positions for all six configurations."
+  },
+  "gamma": {
+    "formula": "0.5 * mean_j(std_j(Xnum_Discovery))",
+    "std_ddof": 0,
+    "reference_population": "full Discovery scaled numerical features"
+  },
+  "input": {
+    "discovery_mixed_path": "data/processed/general_clustering/stage4b_phase2/p2_dv/v2/discovery_mixed_v2.parquet",
+    "manifest_path": "reports/general_clustering/stage4b_phase2/p2_dv/v2/p2_dv_representation_manifest_v2.json",
+    "manifest_id": "stage4b_p2_dv_representation_v2",
+    "mapping_path": "reports/general_clustering/stage4b_phase2/p2_dv/v2/discovery_category_mapping_v2.json"
+  },
+  "representation": {
+    "schema_id": "stage4b_core6_mixed_schema_v1",
+    "feature_order": [
+      "receipts_component_sum_rs__scaled",
+      "employment_total_headcount__scaled",
+      "tenure_under_current_owner_at_location__scaled",
+      "opex_total_rs__scaled",
+      "gross_value_added_market_rs__scaled",
+      "fixed_assets_owned_market_value_rs__scaled",
+      "ownership_form",
+      "nic_section",
+      "b2i227",
+      "b2i222",
+      "b2i223"
+    ],
+    "categorical_indices": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "transformation_metadata_id": "reports/general_clustering/stage1b_matrix_preparation_v1.md#CORE_6",
+    "scaler_metadata_id": "reports/general_clustering/stage1b_scaler_parameters.csv#CORE_6"
+  },
+  "output_root": "data/processed/general_clustering/stage4b_phase2/p2_pilot_v1/runs",
+  "execution_mode": "serial_one_run_per_invocation",
+  "execution": {
+    "serial": true,
+    "max_concurrent_workers": 1,
+    "timeout_seconds": 1800
+  },
+  "environment": {
+    "python": "3.11.9",
+    "packages": {
+      "kmodes": "0.12.2",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "pyarrow": "17.0.0",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "resources": {
+    "worker_working_set_cap_bytes": 6442450944,
+    "max_physical_ram_fraction": 0.6,
+    "min_available_ram_fraction": 0.2
+  },
+  "runs": [
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1",
+      "estimator_seed": 20261109,
+      "gamma_multiplier": 0.5,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    },
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1",
+      "estimator_seed": 20261109,
+      "gamma_multiplier": 1,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    },
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1",
+      "estimator_seed": 20261109,
+      "gamma_multiplier": 2,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    },
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm0p5_seed20261110_v1",
+      "estimator_seed": 20261110,
+      "gamma_multiplier": 0.5,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    },
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm1p0_seed20261110_v1",
+      "estimator_seed": 20261110,
+      "gamma_multiplier": 1,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    },
+    {
+      "run_id": "stage4b_p2_pilot_kproto_k4_gm2p0_seed20261110_v1",
+      "estimator_seed": 20261110,
+      "gamma_multiplier": 2,
+      "n_clusters": 4,
+      "init": "Cao",
+      "n_init": 1,
+      "n_jobs": 1,
+      "max_iter": 50
+    }
+  ]
+}

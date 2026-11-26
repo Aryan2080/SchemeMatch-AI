@@ -1,0 +1,59 @@
+{
+  "experiment_id": "stage4b_kproto_core6_k4_gsample_ref_seed20261109_v1",
+  "status": "fit_completed_and_outputs_validated",
+  "fit_calls": 1,
+  "sample_rows": 10000,
+  "gamma": 0.4635532314231486,
+  "fit_wall_seconds": 11.51726570000028,
+  "objective_cost": 33544.89128217021,
+  "iterations": 10,
+  "max_iter": 10,
+  "iteration_limit_reached": true,
+  "epoch_costs": [
+    42065.11486786381,
+    36294.74590893878,
+    35126.16499694965,
+    34580.2811933529,
+    34040.62929660366,
+    33939.30602724535,
+    33850.104633935756,
+    33756.47797058846,
+    33662.21127443777,
+    33587.27434621286,
+    33544.89128217021
+  ],
+  "cluster_sizes": {
+    "0": 571,
+    "1": 4424,
+    "2": 2948,
+    "3": 2057
+  },
+  "occupied_clusters": 4,
+  "empty_clusters": [],
+  "all_clusters_populated": true,
+  "small_cluster_thresholds": {
+    "below_0_5_percent": 50,
+    "below_500_records": 500
+  },
+  "clusters_below_0_5_percent": [],
+  "clusters_below_500_records": [],
+  "max_to_min_cluster_size_ratio": 7.747810858143608,
+  "labels_valid": true,
+  "prototypes_valid": true,
+  "warnings": [],
+  "termination_note": "iteration ceiling reached (or stopped on final permitted iteration)",
+  "resource_monitor": {
+    "process_id": 18508,
+    "exit_code": null,
+    "parent_observed_wall_seconds": 24.2202645,
+    "peak_process_working_set_bytes": null,
+    "peak_rss_cap_bytes": 6442450944,
+    "minimum_available_physical_memory_bytes": 3939680256,
+    "physical_memory_bytes": 16803053568,
+    "available_memory_floor_bytes": 3360610714,
+    "stopped_reason": null,
+    "sampling_interval_ms": 500,
+    "peak_memory_measurement": "unavailable; PowerShell process telemetry returned an implausible 4,214,784-byte value and is not reported as valid",
+    "runner_exit_status_note": "Start-Process ExitCode was unavailable (null); runner wrote fit_completed_and_outputs_validated with fit_calls=1, outputs are present, and no resource-stop reason was recorded"
+  }
+}

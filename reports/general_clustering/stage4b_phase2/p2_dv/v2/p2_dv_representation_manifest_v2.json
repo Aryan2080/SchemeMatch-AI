@@ -1,0 +1,144 @@
+{
+  "manifest_id": "stage4b_p2_dv_representation_v2",
+  "output_version": "v2",
+  "parser_implementation_id": "p2_dv_strict_byte_csv_record_width_v1",
+  "status": "validated",
+  "authorized_splits": {
+    "DISCOVERY": {
+      "expected_rows": 463255,
+      "actual_rows": 463255
+    },
+    "VALIDATION": {
+      "expected_rows": 99255,
+      "actual_rows": 99255
+    }
+  },
+  "categorical_extract_columns": [
+    "establishment_key",
+    "ownership_form",
+    "nic_section",
+    "b2i227",
+    "b2i222",
+    "b2i223"
+  ],
+  "mixed_feature_order": [
+    "receipts_component_sum_rs__scaled",
+    "employment_total_headcount__scaled",
+    "tenure_under_current_owner_at_location__scaled",
+    "opex_total_rs__scaled",
+    "gross_value_added_market_rs__scaled",
+    "fixed_assets_owned_market_value_rs__scaled",
+    "ownership_form",
+    "nic_section",
+    "b2i227",
+    "b2i222",
+    "b2i223"
+  ],
+  "categorical_indices": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "categorical_vocabulary_source": "Observed valid Discovery categories under the approved Phase 1 mapping",
+  "input_artifacts": {
+    "discovery_core6_matrix": {
+      "path": "data\\processed\\general_clustering\\matrices\\core6_discovery.parquet",
+      "sha256": "3b6279775b7962702add993e88fcb87587b1c03afdadcda32ba48156a518205b",
+      "rows": 463255,
+      "selected_columns": [
+        "fsu",
+        "segno",
+        "sss",
+        "estno",
+        "receipts_component_sum_rs__scaled",
+        "employment_total_headcount__scaled",
+        "tenure_under_current_owner_at_location__scaled",
+        "opex_total_rs__scaled",
+        "gross_value_added_market_rs__scaled",
+        "fixed_assets_owned_market_value_rs__scaled"
+      ]
+    },
+    "validation_core6_matrix": {
+      "path": "data\\processed\\general_clustering\\matrices\\core6_validation.parquet",
+      "sha256": "a4ee6bd49f40d8dabdda02700b8457f128cc72530e81870db0a1bcb0566ea817",
+      "rows": 99255,
+      "selected_columns": [
+        "fsu",
+        "segno",
+        "sss",
+        "estno",
+        "receipts_component_sum_rs__scaled",
+        "employment_total_headcount__scaled",
+        "tenure_under_current_owner_at_location__scaled",
+        "opex_total_rs__scaled",
+        "gross_value_added_market_rs__scaled",
+        "fixed_assets_owned_market_value_rs__scaled"
+      ]
+    }
+  },
+  "source_access": {
+    "categorical_source": "CSV_ASUSE2025/CSV_ASUSE2025/asuseL2.csv",
+    "method": "Sequential byte scan; allowlist membership from separate D/V CORE6 matrices",
+    "key_components": [
+      "fsu",
+      "segno",
+      "sss",
+      "estno"
+    ],
+    "manifest_opened": false,
+    "unmatched_payload": "opaque discard; no unmatched record, key, or count retained/reported",
+    "feature_access": "Five approved categorical source columns only, after D/V key match"
+  },
+  "transformations": {
+    "transformation_metadata_id": "reports/general_clustering/stage1b_matrix_preparation_v1.md#CORE_6",
+    "scaler_metadata_id": "reports/general_clustering/stage1b_scaler_parameters.csv#CORE_6",
+    "numerical_features": [
+      "receipts_component_sum_rs__scaled",
+      "employment_total_headcount__scaled",
+      "tenure_under_current_owner_at_location__scaled",
+      "opex_total_rs__scaled",
+      "gross_value_added_market_rs__scaled",
+      "fixed_assets_owned_market_value_rs__scaled"
+    ],
+    "transforms": {
+      "receipts_component_sum_rs__scaled": "log1p",
+      "employment_total_headcount__scaled": "log1p",
+      "tenure_under_current_owner_at_location__scaled": "sqrt_nonneg",
+      "opex_total_rs__scaled": "log1p",
+      "gross_value_added_market_rs__scaled": "signed_log1p",
+      "fixed_assets_owned_market_value_rs__scaled": "log1p"
+    },
+    "scaler_definition": "RobustScaler median/IQR; fit on CORE6 Discovery only; frozen for Validation",
+    "gva_transform": "signed_log1p"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "executable": "D:\\Unsupervised\\.venv_kprototypes\\Scripts\\python.exe",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "17.0.0",
+    "kmodes": "0.12.2"
+  },
+  "validation": {
+    "categorical_extract_schema": "exact six columns; exact order",
+    "mixed_schema": "exact eleven features; committed P2-REP validator passed",
+    "key_alignment": "exact string keys; unique, complete, same order, split-specific",
+    "numeric_values": "float64, finite, bitwise-value equality to approved input columns",
+    "validation_vocabulary": "all Validation values belong to frozen Discovery vocabulary",
+    "gamma_or_model_fit": false,
+    "record_width_validation": "strict header-derived field count; fail closed"
+  },
+  "sha256_approved_discovery_validation_outputs_only": {
+    "data/discovery_categorical_v2.parquet": "6dbe590c9857d26f6d5ef88e94c89b3720d622091c209e314946bfce08c4a65d",
+    "data/validation_categorical_v2.parquet": "39bbe4646daa4a184c4909c90aad1b4674bd0f46c10ba00951b7b22a1d33def6",
+    "data/discovery_mixed_v2.parquet": "91f8e743b26afed283e80bd1b3a5f36832596196c74e7806d77cedde1b768d03",
+    "data/validation_mixed_v2.parquet": "6cf8a7b5364511c601738dc78f433f2a5d2970a0394dcecb46576bd85a03576f",
+    "data/discovery_keys_v2.parquet": "0bd166dbf40b58f5de5f215a0a06b82cbfd6cb067a0fde220e0612842c1de156",
+    "data/validation_keys_v2.parquet": "df667c13c081f4419df88e2e58badafd7be5ecb3aac533c46b0b9de780be02ae",
+    "reports/discovery_category_mapping_v2.json": "16151e6776a56af25421a0b3eac0a4ab2e8ab540142a82a6f6ee346090866668",
+    "reports/discovery_categorical_distributions_v2.csv": "c04b143b57f5a5dd2f876818d6206c92cae2e25dd64564616c103254575c8219",
+    "reports/validation_categorical_distributions_v2.csv": "bcb2a4fefaf3427e7248da1566aaa1f9b8e058c7321abe88b7ccbf0b663a6629"
+  }
+}

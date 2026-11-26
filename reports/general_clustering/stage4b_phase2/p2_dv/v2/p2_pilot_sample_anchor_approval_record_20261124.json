@@ -1,0 +1,45 @@
+{
+  "record_schema_id": "schemematch_p2_pilot_sample_anchor_owner_approval_record_v1",
+  "record_schema_version": 1,
+  "recorded_utc": "2026-11-24T04:04:57.460166+00:00",
+  "experiment_id": "stage4b_p2_pilot_core6_v1",
+  "receipt": {
+    "path": "data/processed/general_clustering/stage4b_phase2/p2_pilot_v1/sample_positions_v1_anchor.json",
+    "size_bytes": 803,
+    "raw_bytes_sha256": "9f40e4444452a76ca98e30169fb85e17358e289b49b622bea5cade92a1220299",
+    "created_utc": "2026-11-24T04:04:41.922841+00:00",
+    "published_filesystem_write_utc": "2026-11-24T04:04:41.9258401Z",
+    "filesystem_last_write_utc": "2026-11-24T04:04:41.9258401Z",
+    "validation_result": "PASS"
+  },
+  "sample": {
+    "population_size": 463255,
+    "sample_size": 20000,
+    "sampling_method": "numpy_default_rng_choice_without_replacement_v1",
+    "seed": 20261120,
+    "bit_generator": "PCG64",
+    "replace": false,
+    "preserve_numpy_returned_order": true,
+    "ordered_positions_sha256": "db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900"
+  },
+  "approval": {
+    "approval_reference": "ARYAN-SCHEMEMATCH-P2PILOT-APPROVAL-20261124-01",
+    "approval_status": "approved",
+    "approval_kind": "project_owner_declaration",
+    "identity_authentication": false,
+    "digital_signature": false
+  },
+  "verification": {
+    "verified_utc": "2026-11-24T04:04:57.460166+00:00",
+    "python_version": "3.11.9",
+    "method": "reopen published receipt in binary mode; SHA-256 exact bytes; reload through load_sample_anchor_receipt using observed digest; regenerate frozen sample in memory and compare ordered digest",
+    "result": "PASS"
+  },
+  "retention_and_trust": {
+    "stored_separately_from_receipt": true,
+    "stored_in_experiment_output_directory": false,
+    "stored_in_same_local_project_repository": true,
+    "tamper_proof_or_independently_authenticated": false,
+    "owner_retention_note": "For stronger independent retention, preserve the reported receipt SHA-256 in a separately controlled location."
+  }
+}

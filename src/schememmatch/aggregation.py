@@ -35,7 +35,17 @@ import numpy as np
 import pandas as pd
 
 from .config import COMPOSITE_KEY, INTERIM_DIR, WEIGHT_COL
-from .io_utils import iter_csv_chunks, read_csv_safe, resolve_raw_path
+from .io_utils import (
+    _bind_derived_frame,
+    _bind_reader_key_filtered_frame,
+    current_strict_validation_trace,
+    iter_csv_chunks,
+    reader_scope_for_frame,
+    read_csv_safe,
+    resolve_raw_path,
+    _select_reader_key_matches,
+    strict_numeric_frame_column,
+)
 
 KEY: list[str] = list(COMPOSITE_KEY)
 
@@ -57,37 +67,89 @@ def _l2_key_strings(l2_keys: set[tuple]) -> set[str]:
 
 def _stream_filtered(stem: str, usecols: list[str],
                      l2_keys_str: set[str],
-                     chunksize: int = 200_000) -> pd.DataFrame:
+                     chunksize: int = 200_000,
+                     validation_scope_id: str | None = None) -> pd.DataFrame:
     """Stream the raw CSV in chunks, keeping only rows whose composite key
     matches an L2 key. Used for L6 (has orphans). Other tables have no
     orphans (verified) so can use read_csv_full for simplicity.
     """
     kept: list[pd.DataFrame] = []
-    for chunk in iter_csv_chunks(resolve_raw_path(stem),
-                                  chunksize=chunksize, usecols=usecols):
-        # Build the lookup key via a single pass of object-dtype addition
-        # (memory-efficient vs. 4 successive pandas str.cat operations).
-        a0 = chunk[KEY[0]].astype(str)
-        a1 = chunk[KEY[1]].astype(str)
-        a2 = chunk[KEY[2]].astype(str)
-        a3 = chunk[KEY[3]].astype(str)
-        key = a0 + "|" + a1 + "|" + a2 + "|" + a3
-        mask = key.isin(l2_keys_str)
-        if mask.any():
-            kept.append(chunk.loc[mask].copy())
-    return (pd.concat(kept, ignore_index=True)
-            if kept else pd.DataFrame(columns=usecols))
+    reader_scope_id = None
+    last_chunk = None
+    for chunk in iter_csv_chunks(
+        resolve_raw_path(stem), chunksize=chunksize, usecols=usecols,
+        preserve_nonempty_token_columns=tuple(column for column in usecols if column not in KEY),
+        validation_scope_id=(validation_scope_id
+                             if current_strict_validation_trace() is not None else None),
+    ):
+        scope = reader_scope_for_frame(chunk)
+        if scope is not None:
+            reader_scope_id = scope.reader_scope_id
+            last_chunk = chunk
+        if validation_scope_id is not None and current_strict_validation_trace() is not None:
+            selected = _select_reader_key_matches(
+                chunk, key_columns=KEY, accepted_keys=l2_keys_str
+            )
+        else:
+            # Preserve the non-provenance utility path while using the
+            # reader-owned selection contract for supervised aggregation.
+            a0 = chunk[KEY[0]].astype(str)
+            a1 = chunk[KEY[1]].astype(str)
+            a2 = chunk[KEY[2]].astype(str)
+            a3 = chunk[KEY[3]].astype(str)
+            mask = (a0 + "|" + a1 + "|" + a2 + "|" + a3).isin(l2_keys_str)
+            selected = chunk.loc[mask].copy()
+        if not selected.empty:
+            kept.append(selected)
+    result = (pd.concat(kept, ignore_index=True)
+              if kept else pd.DataFrame(columns=usecols))
+    if validation_scope_id is not None and current_strict_validation_trace() is not None:
+        completed_scope = reader_scope_for_frame(last_chunk) if last_chunk is not None else None
+        if (completed_scope is None or not completed_scope.complete
+                or reader_scope_id is None):
+            raise ValueError("filtered input reader did not complete its raw source scope")
+        return _bind_reader_key_filtered_frame(
+            result, source_reader_scope_id=reader_scope_id,
+            logical_scope_id=validation_scope_id,
+            source_ref=f"filtered:{Path(resolve_raw_path(stem)).resolve(strict=True).as_posix()}:l2_keyset",
+            expected_row_count=len(result),
+        )
+    return result
 
 
-def _read_filtered_full(stem: str, usecols: list[str]) -> pd.DataFrame:
+def _read_filtered_full(
+    stem: str, usecols: list[str], validation_scope_id: str | None = None
+) -> pd.DataFrame:
     """Read the raw CSV in full (chunked under the hood). Safe for tables
     with no orphan keys. Returns a DataFrame with the requested columns.
     """
     parts = []
-    for chunk in iter_csv_chunks(resolve_raw_path(stem),
-                                  chunksize=500_000, usecols=usecols):
+    input_scope_id = None
+    last_chunk = None
+    for chunk in iter_csv_chunks(
+        resolve_raw_path(stem), chunksize=500_000, usecols=usecols,
+        preserve_nonempty_token_columns=tuple(column for column in usecols if column not in KEY),
+        validation_scope_id=(validation_scope_id
+                             if current_strict_validation_trace() is not None else None),
+    ):
+        input_scope = reader_scope_for_frame(chunk)
+        if input_scope is not None:
+            input_scope_id = input_scope.reader_scope_id
+            last_chunk = chunk
         parts.append(chunk)
-    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=usecols)
+    result = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=usecols)
+    if validation_scope_id is not None and current_strict_validation_trace() is not None:
+        input_scope = reader_scope_for_frame(last_chunk) if last_chunk is not None else None
+        if (input_scope is None or not input_scope.complete
+                or input_scope_id is None or len(result) != input_scope.expected_row_count):
+            raise ValueError("CSV reader did not complete the declared validation scope")
+        return _bind_derived_frame(
+            result, source_reader_scope_id=input_scope_id,
+            logical_scope_id=validation_scope_id,
+            source_ref=input_scope.source_ref,
+            expected_row_count=len(result), scope_kind="csv_full_materialized",
+        )
+    return result
 
 
 def _presence(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
@@ -131,9 +193,9 @@ def aggregate_l5() -> pd.DataFrame:
       - opex_distinct_items_count          nunique(b4c2) over components
       - l5_record_present / l5_record_count
     """
-    df = _read_filtered_full("asuseL5", KEY + ["b4c2", "b4c3"])
-    df["b4c2_int"] = pd.to_numeric(df["b4c2"], errors="coerce").astype("Int64")
-    df["b4c3_num"] = pd.to_numeric(df["b4c3"], errors="coerce")
+    df = _read_filtered_full("asuseL5", KEY + ["b4c2", "b4c3"], "input:asuseL5")
+    df["b4c2_int"] = strict_numeric_frame_column(df, field_name="b4c2", scope_id="input:asuseL5").astype("Int64")
+    df["b4c3_num"] = strict_numeric_frame_column(df, field_name="b4c3", scope_id="input:asuseL5")
 
     is_component = df["b4c2_int"].notna() & (df["b4c2_int"] != _L5_SUBTOTAL)
 
@@ -187,9 +249,14 @@ def aggregate_l6(l2_keys: set[tuple]) -> pd.DataFrame:
     `data/interim/l6_orphan_rows.parquet`.
     """
     df = _stream_filtered("asuseL6", KEY + ["b5c2", "b5c4"],
-                           _l2_key_strings(l2_keys))
-    df["b5c2_int"] = pd.to_numeric(df["b5c2"], errors="coerce").astype("Int64")
-    df["b5c4_num"] = pd.to_numeric(df["b5c4"], errors="coerce")
+                          _l2_key_strings(l2_keys),
+                          validation_scope_id="filtered_input:asuseL6:l2_keyset")
+    df["b5c2_int"] = strict_numeric_frame_column(
+        df, field_name="b5c2", scope_id="filtered_input:asuseL6:l2_keyset"
+    ).astype("Int64")
+    df["b5c4_num"] = strict_numeric_frame_column(
+        df, field_name="b5c4", scope_id="filtered_input:asuseL6:l2_keyset"
+    )
 
     is_subtotal = (df["b5c2_int"].notna()) & (df["b5c2_int"] % 10 == 9)
     is_component = df["b5c2_int"].notna() & ~is_subtotal
@@ -238,9 +305,9 @@ def aggregate_l7() -> pd.DataFrame:
       - pct_receipts_761..764                   per-item percentage value (NOT summed with rupees)
       - l7_record_present / l7_record_count
     """
-    df = _read_filtered_full("asuseL7", KEY + ["b6c2", "b6c3"])
-    df["b6c2_int"] = pd.to_numeric(df["b6c2"], errors="coerce").astype("Int64")
-    df["b6c3_num"] = pd.to_numeric(df["b6c3"], errors="coerce")
+    df = _read_filtered_full("asuseL7", KEY + ["b6c2", "b6c3"], "input:asuseL7")
+    df["b6c2_int"] = strict_numeric_frame_column(df, field_name="b6c2", scope_id="input:asuseL7").astype("Int64")
+    df["b6c3_num"] = strict_numeric_frame_column(df, field_name="b6c3", scope_id="input:asuseL7")
 
     is_component = df["b6c2_int"].isin(_L7_COMPONENT_ITEMS)
     is_subtotal = df["b6c2_int"].isin(_L7_SUBTOTAL_ITEMS)
@@ -329,10 +396,14 @@ def aggregate_l8() -> pd.DataFrame:
       - 304,011 market establishments also report item 771 (taxes on production).
     """
     df = _read_filtered_full("asuseL8",
-                              KEY + ["b7pt1b7pt2c2", "b7pt1b7pt2c3"])
-    df["item_int"] = pd.to_numeric(df["b7pt1b7pt2c2"],
-                                     errors="coerce").astype("Int64")
-    df["val"] = pd.to_numeric(df["b7pt1b7pt2c3"], errors="coerce")
+                              KEY + ["b7pt1b7pt2c2", "b7pt1b7pt2c3"],
+                              "input:asuseL8")
+    df["item_int"] = strict_numeric_frame_column(
+        df, field_name="b7pt1b7pt2c2", scope_id="input:asuseL8"
+    ).astype("Int64")
+    df["val"] = strict_numeric_frame_column(
+        df, field_name="b7pt1b7pt2c3", scope_id="input:asuseL8"
+    )
 
     parts: list[pd.DataFrame] = []
     for item, newname in {**_L8_GVA_ITEMS, **_L8_NVA_ITEMS}.items():
@@ -404,11 +475,10 @@ def aggregate_l9() -> pd.DataFrame:
       - l9_record_present / l9_record_count
     """
     cols = KEY + [f"b8c{i}" for i in range(2, 10)]
-    df = _read_filtered_full("asuseL9", cols)
-    df["item_int"] = pd.to_numeric(df["b8c2"],
-                                     errors="coerce").astype("Int64")
+    df = _read_filtered_full("asuseL9", cols, "input:asuseL9")
+    df["item_int"] = strict_numeric_frame_column(df, field_name="b8c2", scope_id="input:asuseL9").astype("Int64")
     for c in ("b8c3", "b8c4", "b8c5", "b8c6", "b8c7", "b8c8", "b8c9"):
-        df[c + "_num"] = pd.to_numeric(df[c], errors="coerce")
+        df[c + "_num"] = strict_numeric_frame_column(df, field_name=c, scope_id="input:asuseL9")
 
     def _b8c9_of(item: int, newname: str) -> pd.DataFrame:
         return (df.loc[df["item_int"] == item]
@@ -495,10 +565,9 @@ def aggregate_l10() -> pd.DataFrame:
       - compensation_distinct_items_count         nunique over components
       - l10_record_present / l10_record_count
     """
-    df = _read_filtered_full("asuseL10", KEY + ["b9c2", "b8c3"])
-    df["item_int"] = pd.to_numeric(df["b9c2"],
-                                     errors="coerce").astype("Int64")
-    df["val"] = pd.to_numeric(df["b8c3"], errors="coerce")
+    df = _read_filtered_full("asuseL10", KEY + ["b9c2", "b8c3"], "input:asuseL10")
+    df["item_int"] = strict_numeric_frame_column(df, field_name="b9c2", scope_id="input:asuseL10").astype("Int64")
+    df["val"] = strict_numeric_frame_column(df, field_name="b8c3", scope_id="input:asuseL10")
 
     def _item(item: int, newname: str) -> pd.DataFrame:
         return (df.loc[df["item_int"] == item]
@@ -620,11 +689,19 @@ def aggregate_l11() -> pd.DataFrame:
         else:
             acc_dict[key_tup] = prev + float(val)
 
-    for chunk in iter_csv_chunks(resolve_raw_path("asuseL11"),
-                                   chunksize=200_000, usecols=cols_in):
-        chunk["item_int"] = pd.to_numeric(chunk["b10c2"], errors="coerce").astype("Int64")
+    for chunk in iter_csv_chunks(
+        resolve_raw_path("asuseL11"), chunksize=200_000, usecols=cols_in,
+        preserve_nonempty_token_columns=tuple(column for column in cols_in if column not in KEY),
+        validation_scope_id=("input:asuseL11"
+                             if current_strict_validation_trace() is not None else None),
+    ):
+        chunk["item_int"] = strict_numeric_frame_column(
+            chunk, field_name="b10c2", scope_id="input:asuseL11"
+        ).astype("Int64")
         for c in ("b10c3", "b10c4", "b10c5", "b10c6"):
-            chunk[c + "_num"] = pd.to_numeric(chunk[c], errors="coerce")
+            chunk[c + "_num"] = strict_numeric_frame_column(
+                chunk, field_name=c, scope_id="input:asuseL11"
+            )
 
         # Materialise per-row key tuples ONCE
         keys = list(zip(chunk["fsu"].astype(str),
@@ -731,11 +808,10 @@ def aggregate_l12() -> pd.DataFrame:
     Item 1120 is explicitly excluded from all monetary sums (its b11c3
     holds a code 1/2/3, not a rupee value).
     """
-    df = _read_filtered_full("asuseL12", KEY + ["b11c2", "b11c3", "b11c4"])
-    df["item_int"] = pd.to_numeric(df["b11c2"],
-                                     errors="coerce").astype("Int64")
-    df["b11c3_num"] = pd.to_numeric(df["b11c3"], errors="coerce")
-    df["b11c4_num"] = pd.to_numeric(df["b11c4"], errors="coerce")
+    df = _read_filtered_full("asuseL12", KEY + ["b11c2", "b11c3", "b11c4"], "input:asuseL12")
+    df["item_int"] = strict_numeric_frame_column(df, field_name="b11c2", scope_id="input:asuseL12").astype("Int64")
+    df["b11c3_num"] = strict_numeric_frame_column(df, field_name="b11c3", scope_id="input:asuseL12")
+    df["b11c4_num"] = strict_numeric_frame_column(df, field_name="b11c4", scope_id="input:asuseL12")
 
     out_sub = (df.loc[df["item_int"] == _L12_OUT_SUBTOTAL]
                  .groupby(KEY, as_index=False, sort=False)["b11c3_num"]
@@ -834,11 +910,11 @@ def aggregate_l15() -> pd.DataFrame:
     others preserved as NaN). Items 1325, 1326 are excluded (D9).
     """
     cols = KEY + list(_L15_BINARY_ITEMS.keys())
-    df = _read_filtered_full("asuseL15", cols)
+    df = _read_filtered_full("asuseL15", cols, "input:asuseL15")
 
     out = df[KEY].copy()
     for src, dst in _L15_BINARY_ITEMS.items():
-        raw = pd.to_numeric(df[src], errors="coerce").astype("Int64")
+        raw = strict_numeric_frame_column(df, field_name=src, scope_id="input:asuseL15").astype("Int64")
         # 1 → True; 2 → False; anything else (0, NaN) → NA.
         result = pd.Series(pd.NA, index=raw.index, dtype="boolean")
         result[raw == 1] = True
@@ -886,16 +962,16 @@ def derive_l2_features(l2: pd.DataFrame) -> pd.DataFrame:
     """
     out = l2[KEY].copy()
 
-    own_int = pd.to_numeric(l2["b2i204"], errors="coerce").astype("Int64")
+    own_int = strict_numeric_frame_column(l2, field_name="b2i204", scope_id="artifact:l2_base").astype("Int64")
     out["ownership_form"] = own_int.map(OWNERSHIP_MAP).astype("string")
 
-    exp_int = pd.to_numeric(l2["b2i220"], errors="coerce").astype("Int64")
+    exp_int = strict_numeric_frame_column(l2, field_name="b2i220", scope_id="artifact:l2_base").astype("Int64")
     is_exp = pd.Series(pd.NA, index=l2.index, dtype="boolean")
     is_exp[exp_int == 1] = True
     is_exp[exp_int == 2] = False
     out["is_exporter"] = is_exp
 
-    yr = pd.to_numeric(l2["b2i215"], errors="coerce")
+    yr = strict_numeric_frame_column(l2, field_name="b2i215", scope_id="artifact:l2_base")
     valid = yr.notna() & (yr >= 1900) & (yr <= SURVEY_YEAR)
     tenure = (SURVEY_YEAR - yr).astype("Float64")
     tenure[~valid] = pd.NA

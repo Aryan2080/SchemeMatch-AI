@@ -1,13 +1,18 @@
 """Stage 1B — Numerical matrix construction and preprocessing.
 
 Builds CORE_3 and CORE_6 numerical matrices for Discovery and Validation only.
-NO HOLDOUT ACCESS: holdout rows are identified via the split manifest but their
-feature values are NEVER loaded, transformed, scaled, or statistically profiled.
+Holdout assignments are present in the combined split manifest, but no Holdout
+matrix is produced and no Holdout values are transformed or profiled. The
+projected master reader retains only requested Discovery/Validation rows in
+separate frames; non-requested feature cells may be present transiently in a
+bounded Parquet batch because this file does not provide a split-partitioned
+row layout.
 
 Protocol:
 - Load Stage 1A split manifest.
 - Identify Discovery + Validation keys within GENERAL_CORE3 population_scope.
-- Load ONLY feature columns for those keys from the canonical master.
+- Stream only key and CORE_6 columns from the canonical master; retain only
+  requested Discovery/Validation keys in separate bounded outputs.
 - Fit RobustScaler (numpy median/IQR) on Discovery only; freeze parameters.
 - Apply frozen transforms + scaler to Validation.
 - Persist Discovery + Validation matrices (parquet), scaler params (JSON),
@@ -33,6 +38,13 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 pa.set_cpu_count(1)
 
 ROOT = Path(r"D:/Unsupervised")
+sys.path.insert(0, str(ROOT / "src"))
+from schememmatch.numerical_matrix_utils import (  # noqa: E402
+    RobustScalerNumPy,
+    apply_transform as _apply_transform,
+    read_partitioned_keyed_parquet,
+    select_ordered_split_keys,
+)
 MASTER = ROOT / "data/processed/master_establishment.parquet"
 SPLIT_MANIFEST = ROOT / "data/processed/general_clustering/general_clustering_split_manifest_v1.parquet"
 SPLIT_CONFIG = ROOT / "configs/splits/general_clustering_split_v1.json"
@@ -96,66 +108,6 @@ def _to_py(obj):
     return obj
 
 
-def _apply_transform(x: np.ndarray, kind: str) -> np.ndarray:
-    """Apply the named pre-transform. Expects a 1-D float64 array (NaN-free)."""
-    x = np.asarray(x, dtype=np.float64)
-    if kind == "log1p":
-        # Accept zero; validated non-negative at caller
-        assert (x >= 0).all(), "log1p requires non-negative input"
-        return np.log1p(x)
-    if kind == "sqrt_nonneg":
-        assert (x >= 0).all(), "sqrt_nonneg requires non-negative input"
-        return np.sqrt(x)
-    if kind == "signed_log1p":
-        # Preserves sign; zero maps to zero
-        return np.sign(x) * np.log1p(np.abs(x))
-    raise ValueError(kind)
-
-
-class RobustScalerNumPy:
-    """Minimal RobustScaler matching sklearn's defaults.
-
-    center_ = median
-    scale_  = Q75 - Q25 (quantile_range = (25.0, 75.0), sklearn default)
-
-    If scale_ is 0 (degenerate feature), we fall back to scale_ = 1 to avoid
-    division by zero — the validation-only path will log a warning. On the
-    general-eligible CORE_6 features this fallback is not triggered (all 6
-    features have strictly positive IQR on discovery).
-    """
-
-    def __init__(self):
-        self.center_ = None
-        self.scale_ = None
-        self.q25_ = None
-        self.q75_ = None
-        self.n_fit_ = None
-
-    def fit(self, x: np.ndarray) -> "RobustScalerNumPy":
-        x = np.asarray(x, dtype=np.float64).ravel()
-        self.n_fit_ = int(x.size)
-        self.center_ = float(np.median(x))
-        q25, q75 = np.percentile(x, [25.0, 75.0])
-        self.q25_ = float(q25); self.q75_ = float(q75)
-        iqr = float(q75 - q25)
-        self.scale_ = iqr if iqr > 0 else 1.0
-        self.iqr_ = iqr
-        return self
-
-    def transform(self, x: np.ndarray) -> np.ndarray:
-        return (np.asarray(x, dtype=np.float64) - self.center_) / self.scale_
-
-    def to_dict(self) -> dict:
-        return {
-            "center": self.center_,
-            "scale": self.scale_,
-            "q25": self.q25_,
-            "q75": self.q75_,
-            "iqr": self.iqr_,
-            "n_fit": self.n_fit_,
-        }
-
-
 # -----------------------------------------------------------------------------
 # Load inputs
 # -----------------------------------------------------------------------------
@@ -188,16 +140,41 @@ core3_eligible_mask = split_df["core3_eligible"].astype(bool)
 # Verify CORE_6 ⊂ CORE_3
 assert int((core6_eligible_mask & ~core3_eligible_mask).sum()) == 0
 
+# Resolve the requested Discovery/Validation key order before reading feature
+# columns. Only these keys are retained from the bounded master stream below.
+split_disc = split_df[discovery_mask]
+split_val = split_df[validation_mask]
+assert bool(split_disc["general_clustering_eligible"].all())
+assert bool(split_val["general_clustering_eligible"].all())
+split_key_partitions = select_ordered_split_keys(
+    split_df,
+    key_columns=KEY_COLS,
+    assignment_column="split_assignment",
+    assignments_by_partition={"DISCOVERY": "DISCOVERY", "VALIDATION": "VALIDATION"},
+    key_widths=(5, 1, 2, 3),
+)
+core3_disc_keys = pd.MultiIndex.from_tuples(split_key_partitions["DISCOVERY"], names=KEY_COLS)
+core3_val_keys = pd.MultiIndex.from_tuples(split_key_partitions["VALIDATION"], names=KEY_COLS)
+
 # -----------------------------------------------------------------------------
-# Load master slice: only the 4 keys + the 6 CORE_6 features
+# Stream the master slice, retaining only requested Discovery/Validation keys.
 # -----------------------------------------------------------------------------
 all_features = [f for f, _ in CORE_6]
 NEED = KEY_COLS + all_features
-print(f"\nloading master slice ({len(NEED)} cols) ...")
-master_slice = pq.read_table(MASTER, columns=NEED).to_pandas()
-for col, w in zip(KEY_COLS, (5, 1, 2, 3)):
-    master_slice[col] = master_slice[col].astype(str).str.zfill(w)
-master_slice = master_slice.set_index(KEY_COLS, drop=False)
+print(f"\nstreaming master slice ({len(NEED)} projected cols) into separate split frames ...")
+master_by_split = read_partitioned_keyed_parquet(
+    MASTER,
+    requested_keys_by_partition={
+        "DISCOVERY": core3_disc_keys.tolist(),
+        "VALIDATION": core3_val_keys.tolist(),
+    },
+    key_columns=KEY_COLS,
+    feature_columns=all_features,
+    key_widths=(5, 1, 2, 3),
+    batch_size=65_536,
+)
+master_discovery = master_by_split["DISCOVERY"]
+master_validation = master_by_split["VALIDATION"]
 
 # -----------------------------------------------------------------------------
 # Build CORE_3 Discovery + Validation matrices
@@ -206,20 +183,10 @@ print("\n=== CORE_3 matrices ===")
 # Discovery rows (must be general-eligible and core3-eligible; by construction
 # the split assignment DISCOVERY implies general_clustering_eligible = True,
 # which implies core3_eligible = True)
-split_disc = split_df[discovery_mask].copy()
-split_val = split_df[validation_mask].copy()
-assert bool(split_disc["general_clustering_eligible"].all())
-assert bool(split_val["general_clustering_eligible"].all())
-# Join keys by setting index
-split_disc = split_disc.set_index(KEY_COLS, drop=False)
-split_val = split_val.set_index(KEY_COLS, drop=False)
-
-core3_disc_keys = split_disc.index
-core3_val_keys = split_val.index
 
 # Fetch raw CORE_3 features for Discovery
-core3_disc_raw = master_slice.loc[core3_disc_keys, [f for f, _ in CORE_3]].copy()
-core3_val_raw = master_slice.loc[core3_val_keys, [f for f, _ in CORE_3]].copy()
+core3_disc_raw = master_discovery.loc[core3_disc_keys, [f for f, _ in CORE_3]].copy()
+core3_val_raw = master_validation.loc[core3_val_keys, [f for f, _ in CORE_3]].copy()
 # No NaN by construction of general_clustering_eligible
 assert core3_disc_raw.notna().all().all(), "CORE_3 Discovery has unexpected NaN"
 assert core3_val_raw.notna().all().all(), "CORE_3 Validation has unexpected NaN"
@@ -312,8 +279,8 @@ c3_val_keys_set = set(core3_val_raw.index.tolist())
 assert set(c6_disc_keys.tolist()).issubset(c3_disc_keys_set)
 assert set(c6_val_keys.tolist()).issubset(c3_val_keys_set)
 
-core6_disc_raw = master_slice.loc[c6_disc_keys, [f for f, _ in CORE_6]].copy()
-core6_val_raw = master_slice.loc[c6_val_keys, [f for f, _ in CORE_6]].copy()
+core6_disc_raw = master_discovery.loc[c6_disc_keys, [f for f, _ in CORE_6]].copy()
+core6_val_raw = master_validation.loc[c6_val_keys, [f for f, _ in CORE_6]].copy()
 assert core6_disc_raw.notna().all().all(), "CORE_6 Discovery has unexpected NaN"
 assert core6_val_raw.notna().all().all(), "CORE_6 Validation has unexpected NaN"
 # GVA can be negative — do NOT assert non-negativity for that feature
@@ -502,11 +469,9 @@ for p in (CORE3_DISC_PATH, CORE3_VAL_PATH, CORE6_DISC_PATH, CORE6_VAL_PATH):
     assert df_check.drop_duplicates().shape[0] == len(df_check), f"{p} has duplicate keys"
 print("composite keys unique in all 4 matrices ✓")
 
-# 4. Holdout feature values were NEVER loaded (verify master_slice only
-#    accessed rows with discovery OR validation keys)
-non_holdout_mask = discovery_mask | validation_mask | split_df["split_assignment"].str.startswith("N/A_")
-# All master_slice fetches were via .loc on discovery/validation keys; holdout
-# keys never appeared. Verify programmatically by replaying index membership.
+# 4. Holdout keys are absent from every published matrix. This output check does
+#    not assert that Parquet pages or transient reader batches contained no
+#    non-Discovery/Validation feature cells.
 holdout_keys = split_df[holdout_mask].set_index(KEY_COLS).index
 # The holdout keys MUST NOT appear in any of our outputs
 for p in (CORE3_DISC_PATH, CORE3_VAL_PATH, CORE6_DISC_PATH, CORE6_VAL_PATH):
