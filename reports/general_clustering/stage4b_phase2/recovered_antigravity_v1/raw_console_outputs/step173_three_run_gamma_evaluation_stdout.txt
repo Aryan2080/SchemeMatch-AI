@@ -1,0 +1,55 @@
+================ stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1 ================
+manifest_keys: ['artifacts_sha256', 'config_sha256', 'convergence', 'created_utc', 'experiment_id', 'fit_status', 'input_manifest_id', 'input_sha256', 'manifest_schema_id', 'mapping_sha256', 'model_sha256', 'operator_approval', 'operator_approval_id', 'process', 'run_id', 'sample_anchor_receipt_id', 'sample_anchor_receipt_sha256', 'sample_positions_artifact', 'sample_positions_artifact_sha256', 'sample_positions_sha256', 'sample_positions_source', 'source_bundle_sha256', 'source_identity']
+manifest_artifact_hashes_ok: True count: 0
+manifest_run_status: None publication_status: None
+assign_shape: (20000, 2) pos_sha256: db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900
+model_type: KPrototypes model_gamma: 0.23389453169200727 model_cost: 61144.47733632397 model_n_iter: 29
+model_labels_match_parquet: True
+fit_seconds: 60.98 gamma_ref: 0.46778906338401455 resolved_gamma: 0.23389453169200727
+cost_: 61144.47733632397 cost_decomp: {'absolute_difference': 1.8917489796876907e-10, 'absolute_tolerance': 1e-06, 'categorical_gamma_weighted_cost': 6419.469316818831, 'categorical_mismatch_count': 27446, 'estimator_cost': 61144.47733632397, 'numeric_squared_distance_cost': 54725.00801950495, 'reconstructed_total_cost': 61144.477336323784, 'relative_tolerance': 1e-06}
+n_iter_: 29 convergence: package_stopped_before_iteration_limit
+epoch_costs_: [78262.64, 65705.01, 63415.87, 62895.58, 62526.17, 62228.54, 61934.66, 61631.18, 61413.3, 61308.38, 61233.4, 61204.64, 61187.17, 61178.01, 61168.92, 61161.53, 61153.74, 61148.02, 61146.1, 61145.29, 61144.99, 61144.83, 61144.7, 61144.61, 61144.55, 61144.52, 61144.49, 61144.48, 61144.48, 61144.48]
+cluster_counts: [903, 10018, 4887, 4192]
+cluster_shares: [0.0452, 0.5009, 0.2444, 0.2096]
+supervision_status: worker_succeeded_fit_result_required peak_ws_MiB: 455.2 job_peak_MiB: 1479.7 sys_warn: False
+num_silhouette: 0.2045, CH: 6194.9, DB: 1.4440
+avg_cat_mismatch_per_row (of 5): 1.3723 (27.45% mismatch rate)
+cat_mode_purities: {'ownership_form': 0.9798, 'nic_section': 0.3429, 'b2i227': 0.7045, 'b2i222': 0.9304, 'b2i223': 0.6701}
+================ stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1 ================
+manifest_keys: ['artifacts_sha256', 'config_sha256', 'convergence', 'created_utc', 'experiment_id', 'fit_status', 'input_manifest_id', 'input_sha256', 'manifest_schema_id', 'mapping_sha256', 'model_sha256', 'operator_approval', 'operator_approval_id', 'process', 'run_id', 'sample_anchor_receipt_id', 'sample_anchor_receipt_sha256', 'sample_positions_artifact', 'sample_positions_artifact_sha256', 'sample_positions_sha256', 'sample_positions_source', 'source_bundle_sha256', 'source_identity']
+manifest_artifact_hashes_ok: True count: 0
+manifest_run_status: None publication_status: None
+assign_shape: (20000, 2) pos_sha256: db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900
+model_type: KPrototypes model_gamma: 0.46778906338401455 model_cost: 67459.98644230631 model_n_iter: 25
+model_labels_match_parquet: True
+fit_seconds: 12.11 gamma_ref: 0.46778906338401455 resolved_gamma: 0.46778906338401455
+cost_: 67459.98644230631 cost_decomp: {'absolute_difference': 2.1827872842550278e-10, 'absolute_tolerance': 1e-06, 'categorical_gamma_weighted_cost': 12407.169328134218, 'categorical_mismatch_count': 26523, 'estimator_cost': 67459.98644230631, 'numeric_squared_distance_cost': 55052.81711417231, 'reconstructed_total_cost': 67459.98644230653, 'relative_tolerance': 1e-06}
+n_iter_: 25 convergence: package_stopped_before_iteration_limit
+epoch_costs_: [85028.23, 72972.12, 70365.87, 69035.1, 68646.19, 68364.22, 68142.22, 67949.9, 67765.41, 67651.68, 67590.95, 67521.76, 67491.19, 67475.58, 67466.98, 67463.75, 67461.86, 67460.65, 67460.18, 67460.06, 67460.03, 67460.01, 67459.99, 67459.99, 67459.99, 67459.99]
+cluster_counts: [913, 9585, 5136, 4366]
+cluster_shares: [0.0457, 0.4793, 0.2568, 0.2183]
+supervision_status: worker_succeeded_fit_result_required peak_ws_MiB: 435.6 job_peak_MiB: 1473.7 sys_warn: False
+num_silhouette: 0.1932, CH: 6118.3, DB: 1.4687
+avg_cat_mismatch_per_row (of 5): 1.3261 (26.52% mismatch rate)
+cat_mode_purities: {'ownership_form': 0.9798, 'nic_section': 0.3508, 'b2i227': 0.7223, 'b2i222': 0.9308, 'b2i223': 0.6902}
+================ stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1 ================
+manifest_keys: ['artifacts_sha256', 'config_sha256', 'convergence', 'created_utc', 'experiment_id', 'fit_status', 'input_manifest_id', 'input_sha256', 'manifest_schema_id', 'mapping_sha256', 'model_sha256', 'operator_approval', 'operator_approval_id', 'process', 'run_id', 'sample_anchor_receipt_id', 'sample_anchor_receipt_sha256', 'sample_positions_artifact', 'sample_positions_artifact_sha256', 'sample_positions_sha256', 'sample_positions_source', 'source_bundle_sha256', 'source_identity']
+manifest_artifact_hashes_ok: True count: 0
+manifest_run_status: None publication_status: None
+assign_shape: (20000, 2) pos_sha256: db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900
+model_type: KPrototypes model_gamma: 0.9355781267680291 model_cost: 79308.0755568126 model_n_iter: 27
+model_labels_match_parquet: True
+fit_seconds: 43.7 gamma_ref: 0.46778906338401455 resolved_gamma: 0.9355781267680291
+cost_: 79308.0755568126 cost_decomp: {'absolute_difference': 3.2014213502407074e-10, 'absolute_tolerance': 1e-06, 'categorical_gamma_weighted_cost': 22059.996651063357, 'categorical_mismatch_count': 23579, 'estimator_cost': 79308.0755568126, 'numeric_squared_distance_cost': 57248.07890574957, 'reconstructed_total_cost': 79308.07555681292, 'relative_tolerance': 1e-06}
+n_iter_: 27 convergence: package_stopped_before_iteration_limit
+epoch_costs_: [98944.97, 87318.96, 82014.85, 80869.59, 80327.24, 80024.02, 79765.73, 79596.87, 79481.78, 79412.96, 79375.9, 79353.09, 79335.47, 79321.68, 79314.69, 79310.93, 79309.81, 79309.3, 79308.68, 79308.41, 79308.33, 79308.22, 79308.17, 79308.11, 79308.09, 79308.08, 79308.08, 79308.08]
+cluster_counts: [7709, 6273, 1208, 4810]
+cluster_shares: [0.3855, 0.3136, 0.0604, 0.2405]
+supervision_status: worker_succeeded_fit_result_required peak_ws_MiB: 458.2 job_peak_MiB: 1471.6 sys_warn: False
+num_silhouette: 0.1311, CH: 5628.1, DB: 1.7048
+avg_cat_mismatch_per_row (of 5): 1.1789 (23.58% mismatch rate)
+cat_mode_purities: {'ownership_form': 0.9798, 'nic_section': 0.3698, 'b2i227': 0.7845, 'b2i222': 0.9244, 'b2i223': 0.7627}
+================ PAIRWISE ARI / NMI ================
+stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1 vs stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1: ARI=0.9008, NMI=0.8767
+stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1 vs stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1: ARI=0.5771, NMI=0.6270
+stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1 vs stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1: ARI=0.6508, NMI=0.6803

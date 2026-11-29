@@ -1,0 +1,30 @@
+# PUBLICATION-REDACTED COPY of step220 raw console output. The internal sample locator (sample_idx, pos) on the smallest_margin line is replaced with [REDACTED]. Nothing else is changed. The original and both hashes are listed in PROVENANCE.md section 9.
+=== TASK 1: CATEGORICAL COVERAGE ===
+df_all columns: ['receipts_component_sum_rs__scaled', 'employment_total_headcount__scaled', 'tenure_under_current_owner_at_location__scaled', 'opex_total_rs__scaled', 'gross_value_added_market_rs__scaled', 'fixed_assets_owned_market_value_rs__scaled', 'ownership_form', 'nic_section', 'b2i227', 'b2i222', 'b2i223']
+ownership_form: full=6, map=6, sample=5, enc=5
+  absent_from_model=['OTHER']
+    OTHER: count=11 (0.0024%)
+nic_section: full=15, map=15, sample=14, enc=14
+  absent_from_model=['D — Electricity, gas, steam and air conditioning supply']
+    D — Electricity, gas, steam and air conditioning supply: count=17 (0.0037%)
+b2i227: full=2, map=2, sample=2, enc=2
+  absent_from_model=[]
+b2i222: full=2, map=2, sample=2, enc=2
+  absent_from_model=[]
+b2i223: full=2, map=2, sample=2, enc=2
+  absent_from_model=[]
+TOTAL_DISCOVERY_RECORDS_AFFECTED: 28 / 463255 (0.0060%)
+=== TASK 3: PROTOTYPE INTEGRITY ===
+proto_keys: ['categorical_centroids', 'categorical_indices', 'feature_order', 'numeric_centroids']
+feature_order_match: True
+cat_indices_match: True
+c_num_shape: (4, 6) c_cat_shape: (4, 5)
+num_centroids_max_abs_diff: 0.0
+cat_centroids_exact_match: True
+gamma_match: True
+=== TASK 4: PREDICTION PARITY (READ-ONLY) ===
+20k_sample_parity_exact: True mismatches: 0
+20k_sample_matches_saved_labels: True
+463k_full_parity_exact: True mismatches: 0
+smallest_margin_in_20k: 0.00029103142921060865 at sample_idx: [REDACTED] pos: [REDACTED]
+unknown_and_absent_cat_parity: True preds: [1, 3, 2]

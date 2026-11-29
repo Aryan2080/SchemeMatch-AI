@@ -1,0 +1,93 @@
+E:\SchemeMatch-AI\.venv_kprototypes\Scripts\python.exe -c "
+import json, sys
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, r'E:\SchemeMatch-AI\src')
+from schememmatch.p2_bench import NUMERICAL_FEATURES, CATEGORICAL_FEATURES, FEATURE_ORDER
+
+run_dir = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\runs\.stage4b_p2_pilot_core6_v1.six-run-staging-zrza1y7t\stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1')
+parquet_path = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_dv\v2\discovery_mixed_v2.parquet')
+mapping_path = Path(r'E:\SchemeMatch-AI\reports\general_clustering\stage4b_phase2\p2_dv\v2\discovery_category_mapping_v2.json')
+
+df_all = pd.read_parquet(parquet_path)
+mapping = json.loads(mapping_path.read_text(encoding='utf-8'))['categories']
+model = joblib.load(run_dir / 'model.joblib')
+proto = json.loads((run_dir / 'prototypes.json').read_text(encoding='utf-8'))
+wr = json.loads((run_dir / 'worker_result.json').read_text(encoding='utf-8'))
+assign = pd.read_parquet(run_dir / 'sample_assignments.parquet')
+pos = assign['sample_row_position'].to_numpy(dtype=np.int64)
+sample = df_all.iloc[pos].copy()
+
+print('=== TASK 1: CATEGORICAL COVERAGE ===')
+print('df_all columns:', list(df_all.columns))
+total_affected_mask = np.zeros(len(df_all), dtype=bool)
+for idx, feat in enumerate(CATEGORICAL_FEATURES):
+    full_vc = df_all[feat].value_counts()
+    full_set = set(full_vc.index)
+    map_set = set(mapping[feat])
+    samp_set = set(sample[feat].unique())
+    enc_set = set(model._enc_map[idx].keys())
+    absent_from_model = sorted(full_set - enc_set)
+    affected_cnt = int(df_all[feat].isin(absent_from_model).sum()) if absent_from_model else 0
+    total_affected_mask |= df_all[feat].isin(absent_from_model).to_numpy()
+    print(f'{feat}: full={len(full_set)}, map={len(map_set)}, sample={len(samp_set)}, enc={len(enc_set)}')
+    print(f'  absent_from_model={absent_from_model}')
+    for c in absent_from_model:
+        print(f'    {c}: count={int(full_vc[c])} ({full_vc[c]/len(df_all)*100:.4f}%)')
+print(f'TOTAL_DISCOVERY_RECORDS_AFFECTED: {int(total_affected_mask.sum())} / {len(df_all)} ({total_affected_mask.sum()/len(df_all)*100:.4f}%)')
+
+print('=== TASK 3: PROTOTYPE INTEGRITY ===')
+c_num_json = np.asarray(proto['numeric_centroids'], dtype=np.float64)
+c_cat_json = np.asarray(proto['categorical_centroids'], dtype=object)
+c_num_model = np.asarray(model._enc_cluster_centroids[0], dtype=np.float64)
+c_cat_public = np.asarray(model.cluster_centroids_[:, 6:], dtype=object)
+print('proto_keys:', sorted(proto.keys()))
+print('feature_order_match:', proto['feature_order'] == list(FEATURE_ORDER))
+print('cat_indices_match:', proto['categorical_indices'] == [6, 7, 8, 9, 10])
+print('c_num_shape:', c_num_json.shape, 'c_cat_shape:', c_cat_json.shape)
+print('num_centroids_max_abs_diff:', float(np.max(np.abs(c_num_json - c_num_model))))
+print('cat_centroids_exact_match:', bool(np.array_equal(c_cat_json, c_cat_public)))
+print('gamma_match:', float(model.gamma) == float(wr['resolved_gamma']))
+
+print('=== TASK 4: PREDICTION PARITY (READ-ONLY) ===')
+gamma = float(wr['resolved_gamma'])
+def pure_numpy_predict(frame):
+    xn = frame.loc[:, list(NUMERICAL_FEATURES)].to_numpy(dtype=np.float64)
+    xc = frame.loc[:, list(CATEGORICAL_FEATURES)].to_numpy(dtype=object)
+    # shape (N, K)
+    d_num = np.sum((xn[:, None, :] - c_num_json[None, :, :]) ** 2, axis=2)
+    d_cat = np.sum(xc[:, None, :] != c_cat_json[None, :, :], axis=2)
+    costs = d_num + gamma * d_cat
+    return np.argmin(costs, axis=1), costs
+
+# 4a: All 20,000 sample records
+X_samp = sample.loc[:, list(FEATURE_ORDER)]
+pred_model_samp = model.predict(X_samp, categorical=[6, 7, 8, 9, 10])
+pred_np_samp, costs_samp = pure_numpy_predict(X_samp)
+print('20k_sample_parity_exact:', bool(np.array_equal(pred_model_samp, pred_np_samp)), 'mismatches:', int((pred_model_samp != pred_np_samp).sum()))
+print('20k_sample_matches_saved_labels:', bool(np.array_equal(pred_np_samp, assign['cluster_label'].to_numpy())))
+
+# 4b: Full 463,255 Discovery records (including OTHER and D!)
+X_full = df_all.loc[:, list(FEATURE_ORDER)]
+pred_model_full = model.predict(X_full, categorical=[6, 7, 8, 9, 10])
+pred_np_full, _ = pure_numpy_predict(X_full)
+print('463k_full_parity_exact:', bool(np.array_equal(pred_model_full, pred_np_full)), 'mismatches:', int((pred_model_full != pred_np_full).sum()))
+
+# 4c: Near-tie / boundary records in 20k sample
+sorted_costs = np.sort(costs_samp, axis=1)
+margins = sorted_costs[:, 1] - sorted_costs[:, 0]
+min_margin_idx = int(np.argmin(margins))
+print('smallest_margin_in_20k:', float(margins[min_margin_idx]), 'at sample_idx:', min_margin_idx, 'pos:', int(pos[min_margin_idx]))
+
+# 4d: Unknown category test
+test_unk = X_samp.iloc[:3].copy()
+test_unk.iloc[0, 6] = 'UNKNOWN_OWNERSHIP'
+test_unk.iloc[1, 7] = 'D — Electricity, gas, steam and air conditioning supply'
+test_unk.iloc[2, 6] = 'OTHER'
+pm_unk = model.predict(test_unk, categorical=[6, 7, 8, 9, 10])
+pn_unk, _ = pure_numpy_predict(test_unk)
+print('unknown_and_absent_cat_parity:', bool(np.array_equal(pm_unk, pn_unk)), 'preds:', pn_unk.tolist())
+"

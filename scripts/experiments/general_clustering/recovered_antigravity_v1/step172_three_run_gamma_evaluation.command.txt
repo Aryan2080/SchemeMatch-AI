@@ -1,0 +1,93 @@
+E:\SchemeMatch-AI\.venv_kprototypes\Scripts\python.exe -c "
+import hashlib, json, sys
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.metrics import silhouette_score, calinski_harabasz_score, davies_bouldin_score, adjusted_rand_score, normalized_mutual_info_score
+
+sys.path.insert(0, r'E:\SchemeMatch-AI\src')
+from schememmatch.p2_bench import sample_positions_sha256, NUMERICAL_FEATURES, CATEGORICAL_FEATURES
+
+stage = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\runs\.stage4b_p2_pilot_core6_v1.six-run-staging-zrza1y7t')
+runs = [
+    'stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1',
+    'stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1',
+    'stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1',
+]
+df_all = pd.read_parquet(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_dv\v2\discovery_mixed_v2.parquet')
+
+def sha256_file(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+labels_by_run = {}
+sample_df = None
+
+for r in runs:
+    rdir = stage / r
+    print(f'================ {r} ================')
+    manifest = json.loads((rdir / 'run_manifest.json').read_text(encoding='utf-8'))
+    wr = json.loads((rdir / 'worker_result.json').read_text(encoding='utf-8'))
+    sup = json.loads((rdir / 'supervision.json').read_text(encoding='utf-8'))
+    proto = json.loads((rdir / 'prototypes.json').read_text(encoding='utf-8'))
+    assign = pd.read_parquet(rdir / 'sample_assignments.parquet')
+    model = joblib.load(rdir / 'model.joblib')
+
+    # Verify manifest artifacts
+    art_hashes = manifest.get('artifact_sha256', {})
+    hash_ok = True
+    for fname, expected_h in art_hashes.items():
+        actual_h = sha256_file(rdir / fname)
+        if actual_h != expected_h:
+            print(f'  HASH MISMATCH for {fname}: {actual_h} != {expected_h}')
+            hash_ok = False
+    print('manifest_keys:', sorted(manifest.keys()))
+    print('manifest_artifact_hashes_ok:', hash_ok, 'count:', len(art_hashes))
+    print('manifest_run_status:', manifest.get('run_status'), 'publication_status:', manifest.get('publication_status'))
+
+    pos = assign['sample_row_position'].to_numpy(dtype=np.int64)
+    lbl = assign['cluster_label'].to_numpy(dtype=np.int64)
+    pos_sha = sample_positions_sha256(pos)
+    print('assign_shape:', assign.shape, 'pos_sha256:', pos_sha)
+    print('model_type:', type(model).__name__, 'model_gamma:', model.gamma, 'model_cost:', model.cost_, 'model_n_iter:', model.n_iter_)
+    print('model_labels_match_parquet:', bool(np.array_equal(model.labels_, lbl)))
+    print('fit_seconds:', round(wr['fit_seconds'], 2), 'gamma_ref:', wr['gamma_ref'], 'resolved_gamma:', wr['resolved_gamma'])
+    print('cost_:', wr['cost_'], 'cost_decomp:', wr['cost_decomposition'])
+    print('n_iter_:', wr['n_iter_'], 'convergence:', wr['convergence']['status'])
+    print('epoch_costs_:', [round(x, 2) for x in wr['epoch_costs_']])
+    print('cluster_counts:', wr['cluster_counts'])
+    print('cluster_shares:', [round(x, 4) for x in wr['cluster_shares']])
+    print('supervision_status:', sup['run_process_status'], 'peak_ws_MiB:', round(sup['peak_working_set_bytes']/(1024**2), 1), 'job_peak_MiB:', round(sup['job_peak_memory_bytes']/(1024**2), 1), 'sys_warn:', sup['system_memory_warning'])
+
+    if sample_df is None:
+        sample_df = df_all.iloc[pos].copy()
+    labels_by_run[r] = lbl
+
+    xnum = sample_df.loc[:, list(NUMERICAL_FEATURES)].to_numpy(dtype=np.float64)
+    xcat = sample_df.loc[:, list(CATEGORICAL_FEATURES)].to_numpy(dtype=object)
+    sil = silhouette_score(xnum, lbl, metric='euclidean')
+    ch = calinski_harabasz_score(xnum, lbl)
+    db = davies_bouldin_score(xnum, lbl)
+    mismatches = wr['cost_decomposition']['categorical_mismatch_count']
+    avg_mismatch = mismatches / len(lbl)
+    # Categorical mode purity per feature
+    purities = []
+    for c_idx in range(len(CATEGORICAL_FEATURES)):
+        correct = 0
+        for k in range(4):
+            mask = (lbl == k)
+            vals, cnts = np.unique(xcat[mask, c_idx], return_counts=True)
+            correct += int(cnts.max())
+        purities.append(correct / len(lbl))
+    print(f'num_silhouette: {sil:.4f}, CH: {ch:.1f}, DB: {db:.4f}')
+    print(f'avg_cat_mismatch_per_row (of 5): {avg_mismatch:.4f} ({avg_mismatch/5*100:.2f}% mismatch rate)')
+    print('cat_mode_purities:', dict(zip(CATEGORICAL_FEATURES, [round(p, 4) for p in purities])))
+
+print('================ PAIRWISE ARI / NMI ================')
+for i in range(len(runs)):
+    for j in range(i+1, len(runs)):
+        r1, r2 = runs[i], runs[j]
+        ari = adjusted_rand_score(labels_by_run[r1], labels_by_run[r2])
+        nmi = normalized_mutual_info_score(labels_by_run[r1], labels_by_run[r2])
+        print(f'{r1} vs {r2}: ARI={ari:.4f}, NMI={nmi:.4f}')
+"

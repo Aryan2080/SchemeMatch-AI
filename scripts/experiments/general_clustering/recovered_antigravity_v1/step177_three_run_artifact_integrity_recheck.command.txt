@@ -1,0 +1,22 @@
+E:\SchemeMatch-AI\.venv_kprototypes\Scripts\python.exe -c "
+import hashlib, json
+from pathlib import Path
+
+stage = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\runs\.stage4b_p2_pilot_core6_v1.six-run-staging-zrza1y7t')
+runs = [
+    'stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1',
+    'stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1',
+    'stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1',
+]
+for r in runs:
+    rdir = stage / r
+    m = json.loads((rdir / 'run_manifest.json').read_text(encoding='utf-8'))
+    art = m['artifacts_sha256']
+    mismatches = []
+    for k, exp in art.items():
+        act = hashlib.sha256((rdir / k).read_bytes()).hexdigest()
+        if act != exp:
+            mismatches.append((k, exp, act))
+    model_act = hashlib.sha256((rdir / 'model.joblib').read_bytes()).hexdigest()
+    print(r, 'fit_status:', m['fit_status'], 'artifacts_count:', len(art), 'keys:', sorted(art.keys()), 'mismatches:', mismatches, 'model_sha256_ok:', model_act == m['model_sha256'])
+"

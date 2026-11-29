@@ -1,0 +1,112 @@
+E:\SchemeMatch-AI\.venv_kprototypes\Scripts\python.exe -c "
+import json, sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, r'E:\SchemeMatch-AI\src')
+from schememmatch.p2_bench import NUMERICAL_FEATURES, CATEGORICAL_FEATURES
+
+run_dir = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\runs\.stage4b_p2_pilot_core6_v1.six-run-staging-zrza1y7t\stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1')
+parquet_path = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_dv\v2\discovery_mixed_v2.parquet')
+scaler_csv = Path(r'E:\SchemeMatch-AI\reports\general_clustering\stage1b_scaler_parameters.csv')
+out_dir = Path(r'E:\SchemeMatch-AI\reports\general_clustering\stage4b_phase2\p2_pilot_v1_original_unit_interpretation_gm1p0')
+out_dir.mkdir(parents=True, exist_ok=True)
+
+scaler_df = pd.read_csv(scaler_csv)
+core6_scaler = scaler_df[scaler_df['track'] == 'CORE_6'].set_index('feature')
+
+assign = pd.read_parquet(run_dir / 'sample_assignments.parquet')
+pos = assign['sample_row_position'].to_numpy(dtype=np.int64)
+lbl = assign['cluster_label'].to_numpy(dtype=np.int64)
+
+df_all = pd.read_parquet(parquet_path)
+sample = df_all.iloc[pos].copy()
+sample['cluster_label'] = lbl
+
+units = {
+    'receipts_component_sum_rs': 'INR (rupees)',
+    'employment_total_headcount': 'headcount (workers)',
+    'tenure_under_current_owner_at_location': 'years',
+    'opex_total_rs': 'INR (rupees)',
+    'gross_value_added_market_rs': 'INR (rupees)',
+    'fixed_assets_owned_market_value_rs': 'INR (rupees)',
+}
+
+def inv_transform(scaled_vals, pre_transform, center, scale):
+    z = scaled_vals * scale + center
+    if pre_transform == 'log1p':
+        return np.expm1(z)
+    elif pre_transform == 'sqrt_nonneg':
+        return np.square(np.maximum(z, 0.0))
+    elif pre_transform == 'signed_log1p':
+        return np.sign(z) * np.expm1(np.abs(z))
+    raise ValueError(pre_transform)
+
+orig_cols = {}
+for feat_scaled in NUMERICAL_FEATURES:
+    raw_name = feat_scaled.replace('__scaled', '')
+    row = core6_scaler.loc[raw_name]
+    orig_cols[raw_name] = inv_transform(
+        sample[feat_scaled].to_numpy(dtype=np.float64),
+        row['pre_transform'], float(row['center_median']), float(row['scale_iqr'])
+    )
+orig_df = pd.DataFrame(orig_cols, index=sample.index)
+orig_df['cluster_label'] = lbl
+
+# 1. Original-unit numerical profiles
+rows = []
+for k in range(4):
+    sub = orig_df[orig_df['cluster_label'] == k]
+    n_k = len(sub)
+    for raw_name in orig_cols:
+        s = sub[raw_name]
+        rows.append({
+            'cluster': k, 'n': n_k, 'pct': round(n_k / len(orig_df) * 100, 2),
+            'feature': raw_name, 'unit': units[raw_name],
+            'missing': int(s.isna().sum()),
+            'mean': round(float(s.mean()), 2),
+            'std': round(float(s.std(ddof=1)), 2),
+            'min': round(float(s.min()), 2),
+            'p25': round(float(s.quantile(0.25)), 2),
+            'p50': round(float(s.median()), 2),
+            'p75': round(float(s.quantile(0.75)), 2),
+            'p90': round(float(s.quantile(0.90)), 2),
+            'p95': round(float(s.quantile(0.95)), 2),
+            'max': round(float(s.max()), 2),
+        })
+prof_df = pd.DataFrame(rows)
+prof_df.to_csv(out_dir / 'original_unit_cluster_profiles.csv', index=False)
+
+# 2. Employment distribution investigation
+emp_rows = []
+for k in range(4):
+    e = orig_df.loc[orig_df['cluster_label'] == k, 'employment_total_headcount'].to_numpy()
+    e_round = np.rint(e).astype(np.int64)
+    max_round_err = float(np.max(np.abs(e - e_round)))
+    n_k = len(e)
+    n_zero = int((e_round == 0).sum())
+    n_one = int((e_round == 1).sum())
+    n_two = int((e_round == 2).sum())
+    n_ge3 = int((e_round >= 3).sum())
+    pos_e = e_round[e_round > 0]
+    emp_rows.append({
+        'cluster': k, 'n': n_k,
+        'max_int_round_err': round(max_round_err, 6),
+        'zero_count': n_zero, 'zero_pct': round(n_zero/n_k*100, 2),
+        'one_count': n_one, 'one_pct': round(n_one/n_k*100, 2),
+        'two_count': n_two, 'two_pct': round(n_two/n_k*100, 2),
+        'ge3_count': n_ge3, 'ge3_pct': round(n_ge3/n_k*100, 2),
+        'min': int(e_round.min()), 'p50': float(np.median(e_round)), 'max': int(e_round.max()),
+        'pos_min': int(pos_e.min()) if len(pos_e) else None,
+        'pos_p50': float(np.median(pos_e)) if len(pos_e) else None,
+        'pos_max': int(pos_e.max()) if len(pos_e) else None,
+    })
+emp_df = pd.DataFrame(emp_rows)
+emp_df.to_csv(out_dir / 'employment_distribution_analysis.csv', index=False)
+
+print('=== ORIGINAL-UNIT PROFILES ===')
+print(prof_df.to_string(index=False))
+print('=== EMPLOYMENT DISTRIBUTION ===')
+print(emp_df.to_string(index=False))
+"

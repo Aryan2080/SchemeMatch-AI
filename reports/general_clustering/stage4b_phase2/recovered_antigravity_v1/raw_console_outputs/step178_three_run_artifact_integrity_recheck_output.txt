@@ -1,0 +1,8 @@
+Created At: 2026-11-27T06:30:26+05:30
+Completed At: 2026-11-27T06:30:35+05:30
+Command exited with code 0.
+
+Command output:
+stage4b_p2_pilot_kproto_k4_gm0p5_seed20261109_v1 fit_status: fit_completed artifacts_count: 12 keys: ['confirm_used.json', 'model.joblib', 'operator_approval.json', 'prototypes.json', 'run_config.json', 'sample_assignments.parquet', 'source_identity.json', 'supervision.json', 'worker_operator_confirmation.json', 'worker_result.json', 'worker_stderr.log', 'worker_stdout.log'] mismatches: [] model_sha256_ok: True
+stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1 fit_status: fit_completed artifacts_count: 12 keys: ['confirm_used.json', 'model.joblib', 'operator_approval.json', 'prototypes.json', 'run_config.json', 'sample_assignments.parquet', 'source_identity.json', 'supervision.json', 'worker_operator_confirmation.json', 'worker_result.json', 'worker_stderr.log', 'worker_stdout.log'] mismatches: [] model_sha256_ok: True
+stage4b_p2_pilot_kproto_k4_gm2p0_seed20261109_v1 fit_status: fit_completed artifacts_count: 12 keys: ['confirm_used.json', 'model.joblib', 'operator_approval.json', 'prototypes.json', 'run_config.json', 'sample_assignments.parquet', 'source_identity.json', 'supervision.json', 'worker_operator_confirmation.json', 'worker_result.json', 'worker_stderr.log', 'worker_stdout.log'] mismatches: [] model_sha256_ok: True

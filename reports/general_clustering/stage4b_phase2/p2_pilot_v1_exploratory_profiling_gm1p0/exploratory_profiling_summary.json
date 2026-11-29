@@ -1,0 +1,119 @@
+{
+  "run_id": "stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1",
+  "gamma_multiplier": 1.0,
+  "resolved_gamma": 0.46778906338401455,
+  "estimator_seed": 20261109,
+  "sample_size": 20000,
+  "integrity": {
+    "hash_checks": {
+      "model.joblib": true,
+      "sample_assignments.parquet": true,
+      "prototypes.json": true,
+      "worker_result.json": true,
+      "model_sha256_field": true,
+      "parquet_sha256": true,
+      "mapping_sha256": true
+    },
+    "all_hashes_ok": true,
+    "assign_rows": 20000,
+    "unique_positions": 20000,
+    "pos_min": 13,
+    "pos_max": 463248,
+    "pos_sha256": "db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900",
+    "anchor_ordered_positions_sha256": "db4e98ffd9e2465ff9df7431dfe8844ae153c5eb351c46a50cd0237d676bf900",
+    "anchor_match": true,
+    "model_labels_equal_assignments": true
+  },
+  "cluster_sizes": {
+    "0": 913,
+    "1": 9585,
+    "2": 5136,
+    "3": 4366
+  },
+  "prototypes": {
+    "categorical_centroids": [
+      [
+        "PROPRIETARY",
+        "C \u2014 Manufacturing",
+        "1 \u2014 Yes",
+        "1 \u2014 Yes",
+        "1 \u2014 Yes"
+      ],
+      [
+        "PROPRIETARY",
+        "G \u2014 Wholesale and retail trade; repair of motor vehicles",
+        "2 \u2014 No",
+        "2 \u2014 No",
+        "2 \u2014 No"
+      ],
+      [
+        "PROPRIETARY",
+        "G \u2014 Wholesale and retail trade; repair of motor vehicles",
+        "1 \u2014 Yes",
+        "2 \u2014 No",
+        "1 \u2014 Yes"
+      ],
+      [
+        "PROPRIETARY",
+        "C \u2014 Manufacturing",
+        "2 \u2014 No",
+        "2 \u2014 No",
+        "2 \u2014 No"
+      ]
+    ],
+    "categorical_indices": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "feature_order": [
+      "receipts_component_sum_rs__scaled",
+      "employment_total_headcount__scaled",
+      "tenure_under_current_owner_at_location__scaled",
+      "opex_total_rs__scaled",
+      "gross_value_added_market_rs__scaled",
+      "fixed_assets_owned_market_value_rs__scaled",
+      "ownership_form",
+      "nic_section",
+      "b2i227",
+      "b2i222",
+      "b2i223"
+    ],
+    "numeric_centroids": [
+      [
+        1.236066005818605,
+        4.16844323731048,
+        0.36377099276724323,
+        1.4812711848294269,
+        2.0723229626465756,
+        1.343177826078971
+      ],
+      [
+        0.004244526041104255,
+        0.14974643638922222,
+        0.09715699769689418,
+        -0.13465388094424896,
+        -0.12568495293587936,
+        -0.13021199294625
+      ],
+      [
+        0.6429138144842649,
+        1.2494707522585717,
+        0.12442799952744032,
+        0.564195868443164,
+        0.6613302946059205,
+        0.26201943465812866
+      ],
+      [
+        -1.558381768694787,
+        0.11554033773972681,
+        0.022391978042760864,
+        -0.8372029959945118,
+        -0.9699114785973915,
+        -0.3021999283371386
+      ]
+    ]
+  }
+}

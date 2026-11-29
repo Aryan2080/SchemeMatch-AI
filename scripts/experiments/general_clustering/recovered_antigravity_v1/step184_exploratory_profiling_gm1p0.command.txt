@@ -1,0 +1,162 @@
+E:\SchemeMatch-AI\.venv_kprototypes\Scripts\python.exe -c "
+import hashlib, json, math, sys
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, r'E:\SchemeMatch-AI\src')
+from schememmatch.p2_bench import sample_positions_sha256, NUMERICAL_FEATURES, CATEGORICAL_FEATURES, FEATURE_ORDER
+
+run_dir = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\runs\.stage4b_p2_pilot_core6_v1.six-run-staging-zrza1y7t\stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1')
+parquet_path = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_dv\v2\discovery_mixed_v2.parquet')
+anchor_path = Path(r'E:\SchemeMatch-AI\data\processed\general_clustering\stage4b_phase2\p2_pilot_v1\sample_positions_v1_anchor.json')
+mapping_path = Path(r'E:\SchemeMatch-AI\reports\general_clustering\stage4b_phase2\p2_dv\v2\discovery_category_mapping_v2.json')
+out_dir = Path(r'E:\SchemeMatch-AI\reports\general_clustering\stage4b_phase2\p2_pilot_v1_exploratory_profiling_gm1p0')
+out_dir.mkdir(parents=True, exist_ok=True)
+
+def sha256_file(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+manifest = json.loads((run_dir / 'run_manifest.json').read_text(encoding='utf-8'))
+anchor = json.loads(anchor_path.read_text(encoding='utf-8'))
+proto = json.loads((run_dir / 'prototypes.json').read_text(encoding='utf-8'))
+wr = json.loads((run_dir / 'worker_result.json').read_text(encoding='utf-8'))
+mapping = json.loads(mapping_path.read_text(encoding='utf-8'))['categories']
+
+# 1. Input consistency checks
+art_hashes = manifest['artifacts_sha256']
+checked_files = ['model.joblib', 'sample_assignments.parquet', 'prototypes.json', 'worker_result.json']
+hash_checks = {f: (sha256_file(run_dir / f) == art_hashes[f]) for f in checked_files}
+hash_checks['model_sha256_field'] = (sha256_file(run_dir / 'model.joblib') == manifest['model_sha256'])
+hash_checks['parquet_sha256'] = (sha256_file(parquet_path) == manifest['input_sha256'])
+hash_checks['mapping_sha256'] = (sha256_file(mapping_path) == manifest['mapping_sha256'])
+
+assign = pd.read_parquet(run_dir / 'sample_assignments.parquet')
+model = joblib.load(run_dir / 'model.joblib')
+pos = assign['sample_row_position'].to_numpy(dtype=np.int64)
+lbl = assign['cluster_label'].to_numpy(dtype=np.int64)
+pos_sha = sample_positions_sha256(pos)
+
+integrity = {
+    'hash_checks': hash_checks,
+    'all_hashes_ok': all(hash_checks.values()),
+    'assign_rows': int(len(assign)),
+    'unique_positions': int(len(np.unique(pos))),
+    'pos_min': int(pos.min()),
+    'pos_max': int(pos.max()),
+    'pos_sha256': pos_sha,
+    'anchor_ordered_positions_sha256': anchor['ordered_positions_sha256'],
+    'anchor_match': (pos_sha == anchor['ordered_positions_sha256']),
+    'model_labels_equal_assignments': bool(np.array_equal(model.labels_, lbl)),
+}
+print('INTEGRITY:', json.dumps(integrity, indent=2))
+assert integrity['all_hashes_ok'] and integrity['anchor_match'] and integrity['model_labels_equal_assignments']
+
+# Index Discovery dataset strictly by sample_row_position
+df_all = pd.read_parquet(parquet_path)
+sample = df_all.iloc[pos].copy()
+sample['cluster_label'] = lbl
+sample['sample_row_position'] = pos
+
+# 2. Numerical profiles
+num_rows = []
+for k in range(4):
+    sub = sample[sample['cluster_label'] == k]
+    n_k = len(sub)
+    for feat in NUMERICAL_FEATURES:
+        s = sub[feat]
+        num_rows.append({
+            'cluster': k,
+            'n': n_k,
+            'pct': round(n_k / len(sample) * 100, 2),
+            'feature': feat,
+            'missing': int(s.isna().sum()),
+            'mean': round(float(s.mean()), 4),
+            'std': round(float(s.std(ddof=1)), 4),
+            'p25': round(float(s.quantile(0.25)), 4),
+            'p50': round(float(s.median()), 4),
+            'p75': round(float(s.quantile(0.75)), 4),
+        })
+num_df = pd.DataFrame(num_rows)
+num_df.to_csv(out_dir / 'numerical_cluster_profiles.csv', index=False)
+
+# 3. Categorical profiles
+cat_rows = []
+for k in range(4):
+    sub = sample[sample['cluster_label'] == k]
+    n_k = len(sub)
+    for feat in CATEGORICAL_FEATURES:
+        vc = sub[feat].value_counts(dropna=False)
+        probs = vc / n_k
+        entropy = -float((probs * np.log2(probs)).sum())
+        max_ent = math.log2(len(mapping[feat]))
+        norm_ent = entropy / max_ent if max_ent > 0 else 0.0
+        top3 = '; '.join([f'{idx} ({cnt/n_k*100:.2f}%)' for idx, cnt in vc.head(3).items()])
+        cat_rows.append({
+            'cluster': k,
+            'n': n_k,
+            'feature': feat,
+            'missing': int(sub[feat].isna().sum()),
+            'distinct_cats': int(len(vc)),
+            'vocab_size': len(mapping[feat]),
+            'norm_entropy': round(norm_ent, 4),
+            'dominant_cat': str(vc.index[0]),
+            'dominant_count': int(vc.iloc[0]),
+            'dominant_pct': round(float(vc.iloc[0] / n_k * 100), 2),
+            'top3': top3,
+        })
+cat_df = pd.DataFrame(cat_rows)
+cat_df.to_csv(out_dir / 'categorical_cluster_profiles.csv', index=False)
+
+# 4. Representative records (top 2 closest to mixed prototype per cluster)
+gamma = float(wr['resolved_gamma'])
+c_num = np.asarray(proto['numeric_centroids'], dtype=np.float64)
+c_cat = np.asarray(proto['categorical_centroids'], dtype=object)
+x_num = sample.loc[:, list(NUMERICAL_FEATURES)].to_numpy(dtype=np.float64)
+x_cat = sample.loc[:, list(CATEGORICAL_FEATURES)].to_numpy(dtype=object)
+
+rep_rows = []
+for k in range(4):
+    mask = (lbl == k)
+    idxs = np.where(mask)[0]
+    d_num = np.square(x_num[idxs] - c_num[k]).sum(axis=1)
+    mismatches = np.not_equal(x_cat[idxs], c_cat[k]).sum(axis=1)
+    d_total = d_num + gamma * mismatches
+    order = np.argsort(d_total)[:2]
+    for rank, o in enumerate(order, start=1):
+        row_i = idxs[o]
+        rec = {
+            'cluster': k,
+            'rank': rank,
+            'sample_row_position': int(pos[row_i]),
+            'mixed_distance': round(float(d_total[o]), 4),
+            'num_sq_dist': round(float(d_num[o]), 4),
+            'cat_mismatches': int(mismatches[o]),
+        }
+        for f in FEATURE_ORDER:
+            val = sample.iloc[row_i][f]
+            rec[f] = round(float(val), 4) if f in NUMERICAL_FEATURES else str(val)
+        rep_rows.append(rec)
+rep_df = pd.DataFrame(rep_rows)
+rep_df.to_csv(out_dir / 'representative_records.csv', index=False)
+
+summary = {
+    'run_id': 'stage4b_p2_pilot_kproto_k4_gm1p0_seed20261109_v1',
+    'gamma_multiplier': 1.0,
+    'resolved_gamma': gamma,
+    'estimator_seed': 20261109,
+    'sample_size': int(len(sample)),
+    'integrity': integrity,
+    'cluster_sizes': {int(k): int((lbl == k).sum()) for k in range(4)},
+    'prototypes': proto,
+}
+(out_dir / 'exploratory_profiling_summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+
+print('=== NUMERICAL PROFILES ===')
+print(num_df.to_string(index=False))
+print('=== CATEGORICAL PROFILES ===')
+print(cat_df.to_string(index=False))
+print('=== REPRESENTATIVE RECORDS ===')
+print(rep_df.to_string(index=False))
+"

@@ -1,0 +1,37 @@
+Created At: 2026-11-27T06:43:54+05:30
+Completed At: 2026-11-27T06:44:06+05:30
+Command exited with code 0.
+
+Command output:
+=== ORIGINAL-UNIT PROFILES ===
+ cluster    n   pct                                feature                unit  missing       mean         std       min       p25        p50        p75        p90         p95          max
+       0  913  4.57              receipts_component_sum_rs        INR (rupees)        0 6351597.66 31754637.54     -0.00 219340.09  485600.27 1899201.60 7945848.96 20720974.76 443852460.44
+       0  913  4.57             employment_total_headcount headcount (workers)        0      11.99       10.78      3.00      6.00       9.00      14.00      21.00       28.00       120.00
+       0  913  4.57 tenure_under_current_owner_at_location               years        0      12.61       11.06      0.00      5.00      10.00      17.00      26.00       36.00        75.00
+       0  913  4.57                          opex_total_rs        INR (rupees)        0  336684.23  1964841.18   1000.00  16030.00   33810.00   75417.00  259832.16   961745.89  42170496.73
+       0  913  4.57            gross_value_added_market_rs        INR (rupees)        0  672516.24  2366979.68  21660.99 103108.03  159821.07  306700.20  878017.88  2848179.20  39671853.57
+       0  913  4.57     fixed_assets_owned_market_value_rs        INR (rupees)        0 3981401.55  9186409.88  10999.99 570999.84 1452999.78 4200099.97 8918800.84 12803279.83 142520066.49
+       1 9585 47.93              receipts_component_sum_rs        INR (rupees)        0   51167.24    73592.50    200.00  15000.00   26500.00   53069.01  122994.04   182038.07   1499101.19
+       1 9585 47.93             employment_total_headcount headcount (workers)        0       1.15        0.38      1.00      1.00       1.00       1.00       2.00        2.00         5.00
+       1 9585 47.93 tenure_under_current_owner_at_location               years        0       9.38        8.07      0.00      4.00       7.00      12.00      20.00       25.00        66.00
+       1 9585 47.93                          opex_total_rs        INR (rupees)        0    2427.92     2332.61     14.00    900.00    1679.00    3218.00    5307.40     6814.00     29800.00
+       1 9585 47.93            gross_value_added_market_rs        INR (rupees)        0   12350.69     6720.82    715.00   7510.00   11146.99   15713.99   20779.99    24395.99    112435.03
+       1 9585 47.93     fixed_assets_owned_market_value_rs        INR (rupees)        0  260967.21   604620.86     75.00  49499.97  112299.94  248999.90  497601.25   854419.81   9552800.99
+       2 5136 25.68              receipts_component_sum_rs        INR (rupees)        0  341472.43  1069783.86     -0.00  61265.01  125531.04  312400.15  746650.49  1195429.39  50430075.61
+       2 5136 25.68             employment_total_headcount headcount (workers)        0       2.46        1.02      1.00      2.00       2.00       3.00       4.00        4.00        10.00
+       2 5136 25.68 tenure_under_current_owner_at_location               years        0       9.81        8.62      0.00      4.00       7.00      13.00      21.00       27.00        70.00
+       2 5136 25.68                          opex_total_rs        INR (rupees)        0    9538.02    11159.64     95.00   3857.00    6640.00   11402.50   18771.50    25816.25    247644.96
+       2 5136 25.68            gross_value_added_market_rs        INR (rupees)        0   38056.59    30513.15    750.00  20719.74   30850.00   47007.50   68332.51    86161.52    724479.68
+       2 5136 25.68     fixed_assets_owned_market_value_rs        INR (rupees)        0  486493.58  1113201.10   2900.00  84499.96  210749.91  497699.85 1046299.80  1743724.78  40022011.84
+       3 4366 21.83              receipts_component_sum_rs        INR (rupees)        0    3517.81     9182.57     -0.00   1200.00    3120.00    5000.00    6700.00     8000.00    580578.35
+       3 4366 21.83             employment_total_headcount headcount (workers)        0       1.14        0.76      1.00      1.00       1.00       1.00       1.00        2.00        35.00
+       3 4366 21.83 tenure_under_current_owner_at_location               years        0       8.85        8.25      0.00      3.00       6.00      12.00      20.00       25.00        68.00
+       3 4366 21.83                          opex_total_rs        INR (rupees)        0    1225.34     4083.72      9.00    160.00     380.00     820.00    2649.00     5048.75    165179.98
+       3 4366 21.83            gross_value_added_market_rs        INR (rupees)        0    5789.29     9092.80 -28850.21   2000.00    3350.00    5440.00   12939.99    20442.49    196440.10
+       3 4366 21.83     fixed_assets_owned_market_value_rs        INR (rupees)        0  218393.75   469320.04      4.00  38504.98   88259.95  204399.92  475974.86   828337.31   8137500.67
+=== EMPLOYMENT DISTRIBUTION ===
+ cluster    n  max_int_round_err  zero_count  zero_pct  one_count  one_pct  two_count  two_pct  ge3_count  ge3_pct  min  p50  max  pos_min  pos_p50  pos_max
+       0  913           0.000154           0       0.0          0     0.00          0     0.00        913   100.00    3  9.0  120        3      9.0      120
+       1 9585           0.000003           0       0.0       8200    85.55       1320    13.77         65     0.68    1  1.0    5        1      1.0        5
+       2 5136           0.000007           0       0.0        619    12.05       2585    50.33       1932    37.62    1  2.0   10        1      2.0       10
+       3 4366           0.000034           0       0.0       3985    91.27        281     6.44        100     2.29    1  1.0   35        1      1.0       35
